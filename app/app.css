@@ -77,3 +77,8 @@ body.lz{background:var(--bg);margin:0;padding:16px;color:var(--ink);font-family:
 .official p{margin:.45em 0}
 .official.missing{border-style:dashed}
 .attrib{font-size:.75rem;color:var(--muted);margin-top:24px;border-top:1px solid var(--rule);padding-top:8px}
+.b-pact{background:#2b4a2b;color:#fff}
+.b-cleric{background:#7a6a2a;color:#fff}
+.b-free{background:#e6dabf;color:#1d1a17;border:1px solid #cdbf9f}
+.slotbox{background:#2b4a2b0d;border-left:3px solid #2b4a2b;padding:4px 10px;margin:6px 0;font-size:.92rem}
+.slotbox p{margin:.3em 0}

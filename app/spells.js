@@ -4,6 +4,7 @@
 // ritual (true/false), range, effect (one line), tags (heal, damage, buff, control, utility).
 // numbers: [{slot, value, average}] = Lazaret's own numbers with class bonuses; numbersNote = rule caveat.
 // full = verbatim SRD 5.2.1 text (CC-BY-4.0, see attribution on the page); fullMissing = not in the free SRD.
+// castsAs = class the spell is prepared from (decides ability/DC/attack); slots = {tag, text} which slots can cast it.
 // Each spell: name, group, meta, look (what it looks like), rules, when, ideas[], says.
 window.SPELL_GROUPS = {
  "Cantrips": "Unlimited casts. They need no slot, so you can always cast one on the same turn as a bonus-action spell.",
@@ -48,7 +49,12 @@ window.SPELLS = [
     "average": "avg 13"
    }
   ],
-  "fullMissing": true
+  "fullMissing": true,
+  "castsAs": "Cleric spell: Wisdom (save DC 15, attack +7)",
+  "slots": {
+   "tag": "No slot",
+   "text": "Cantrip: no slot needed."
+  }
  },
  {
   "name": "Eldritch Blast",
@@ -100,6 +106,11 @@ window.SPELLS = [
     "You hurl a beam of crackling energy. Make a ranged spell attack against one creature or object in range. On a hit, the target takes 1d10 Force damage.",
     "**Cantrip Upgrade.** The spell creates two beams at level 5, three beams at level 11, and four beams at level 17. You can direct the beams at the same target or at different ones. Make a separate attack roll for each beam."
    ]
+  },
+  "castsAs": "Warlock spell: Charisma (save DC 12, attack +4)",
+  "slots": {
+   "tag": "No slot",
+   "text": "Cantrip: no slot needed."
   }
  },
  {
@@ -136,6 +147,11 @@ window.SPELLS = [
     "Choose a creature within range that has 0 Hit Points and isn’t dead. The creature becomes Stable.",
     "**Cantrip Upgrade.** The range doubles when you reach levels 5 (30 feet), 11 (60 feet), and 17 (120 feet)."
    ]
+  },
+  "castsAs": "Cleric spell: Wisdom (save DC 15, attack +7)",
+  "slots": {
+   "tag": "No slot",
+   "text": "Cantrip: no slot needed."
   }
  },
  {
@@ -170,6 +186,11 @@ window.SPELLS = [
    "text": [
     "You touch a willing creature and choose a skill. Until the spell ends, the creature adds 1d4 to any ability check using the chosen skill."
    ]
+  },
+  "castsAs": "Cleric spell: Wisdom (save DC 15, attack +7)",
+  "slots": {
+   "tag": "No slot",
+   "text": "Cantrip: no slot needed."
   }
  },
  {
@@ -211,6 +232,11 @@ window.SPELLS = [
     "**Phantom Sound.** You create an instantaneous sound that originates from a point of your choice within range, such as a rumble of thunder, the cry of a raven, or ominous whispers.",
     "**Tremors.** You cause harmless tremors in the ground for 1 minute."
    ]
+  },
+  "castsAs": "Cleric spell: Wisdom (save DC 15, attack +7)",
+  "slots": {
+   "tag": "No slot",
+   "text": "Cantrip: no slot needed."
   }
  },
  {
@@ -248,6 +274,11 @@ window.SPELLS = [
     "**Sound.** If you create a sound, its volume can range from a whisper to a scream. It can be your voice, someone else’s voice, a lion’s roar, a beating of drums, or any other sound you choose. The sound continues unabated throughout the duration, or you can make discrete sounds at different times before the spell ends.",
     "**Image.** If you create an image of an object—such as a chair, muddy footprints, or a small chest—it must be no larger than a 5-foot Cube. The image can’t create sound, light, smell, or any other sensory effect. Physical interaction with the image reveals it to be an illusion, since things can pass through it."
    ]
+  },
+  "castsAs": "Magic Initiate spell: Wisdom (save DC 15, attack +7)",
+  "slots": {
+   "tag": "No slot",
+   "text": "Cantrip: no slot needed."
   }
  },
  {
@@ -283,6 +314,11 @@ window.SPELLS = [
    "text": [
     "A spectral, floating hand appears at a point you choose within range. The hand lasts for the duration. The hand vanishes if it is ever more than 30 feet away from you or if you cast this spell again. When you cast the spell, you can use the hand to manipulate an object, open an unlocked door or container, stow or retrieve an item from an open container, or pour the contents out of a vial. As a Magic action on your later turns, you can control the hand thus again. As part of that action, you can move the hand up to 30 feet. The hand can’t attack, activate magic items, or carry more than 10 pounds."
    ]
+  },
+  "castsAs": "Magic Initiate spell: Wisdom (save DC 15, attack +7)",
+  "slots": {
+   "tag": "No slot",
+   "text": "Cantrip: no slot needed."
   }
  },
  {
@@ -310,7 +346,12 @@ window.SPELLS = [
    "Any damage, attack roll or saving throw you cause ends it, so keep Armor of Agathys and Toll the Dead out of the conversation.",
    "It uses Concentration, so casting it ends Spirit Guardians, Bless or Hex."
   ],
-  "fullMissing": true
+  "fullMissing": true,
+  "castsAs": "Warlock spell: Charisma (save DC 12, attack +4)",
+  "slots": {
+   "tag": "No slot",
+   "text": "Cantrip: no slot needed."
+  }
  },
  {
   "name": "Prestidigitation",
@@ -351,6 +392,11 @@ window.SPELLS = [
     "**Magic Mark.** You make a color, a small mark, or a symbol appear on an object or a surface for 1 hour.",
     "**Minor Creation.** You create a nonmagical trinket or an illusory image that can fit in your hand. It lasts until the end of your next turn. A trinket can deal no damage and has no monetary worth."
    ]
+  },
+  "castsAs": "Warlock spell (Book of Shadows): Charisma (save DC 12, attack +4)",
+  "slots": {
+   "tag": "No slot",
+   "text": "Cantrip: no slot needed."
   }
  },
  {
@@ -386,6 +432,11 @@ window.SPELLS = [
    "text": [
     "This spell repairs a single break or tear in an object you touch, such as a broken chain link, two halves of a broken key, a torn cloak, or a leaking wineskin. As long as the break or tear is no larger than 1 foot in any dimension, you mend it, leaving no trace of the former damage. This spell can physically repair a magic item, but it can’t restore magic to such an object."
    ]
+  },
+  "castsAs": "Warlock spell (Book of Shadows): Charisma (save DC 12, attack +4)",
+  "slots": {
+   "tag": "No slot",
+   "text": "Cantrip: no slot needed."
   }
  },
  {
@@ -420,6 +471,11 @@ window.SPELLS = [
    "text": [
     "You point toward a creature within range and whisper a message. The target (and only the target) hears the message and can reply in a whisper that only you can hear. You can cast this spell through solid objects if you are familiar with the target and know it is beyond the barrier. Magical silence; 1 foot of stone, metal, or wood; or a thin sheet of lead blocks the spell."
    ]
+  },
+  "castsAs": "Warlock spell (Book of Shadows): Charisma (save DC 12, attack +4)",
+  "slots": {
+   "tag": "No slot",
+   "text": "Cantrip: no slot needed."
   }
  },
  {
@@ -472,6 +528,11 @@ window.SPELLS = [
     "You bless up to three creatures within range. Whenever a target makes an attack roll or a saving throw before the spell ends, the target adds 1d4 to the attack roll or save.",
     "**Using a Higher-Level Spell Slot.** You can target one additional creature for each spell slot level above 1."
    ]
+  },
+  "castsAs": "Cleric spell (Life Domain, always prepared): Wisdom (save DC 15, attack +7)",
+  "slots": {
+   "tag": "Pact or Cleric",
+   "text": "Pact slot (level 1, back on a Short Rest) or Cleric slot (level 1–3). A pact slot casts it at level 1, the same as a level 1 Cleric slot, so spend pact slots first. Use a Cleric level 2–3 slot only to upcast."
   }
  },
  {
@@ -524,6 +585,11 @@ window.SPELLS = [
     "A creature you touch regains a number of Hit Points equal to 2d8 plus your spellcasting ability modifier.",
     "**Using a Higher-Level Spell Slot.** The healing increases by 2d8 for each spell slot level above 1."
    ]
+  },
+  "castsAs": "Cleric spell (Life Domain, always prepared): Wisdom (save DC 15, attack +7)",
+  "slots": {
+   "tag": "Pact or Cleric",
+   "text": "Pact slot (level 1, back on a Short Rest) or Cleric slot (level 1–3). A pact slot casts it at level 1, the same as a level 1 Cleric slot, so spend pact slots first. Use a Cleric level 2–3 slot only to upcast."
   }
  },
  {
@@ -576,6 +642,11 @@ window.SPELLS = [
     "A creature of your choice that you can see within range regains Hit Points equal to 2d4 plus your spellcasting ability modifier.",
     "**Using a Higher-Level Spell Slot.** The healing increases by 2d4 for each spell slot level above 1."
    ]
+  },
+  "castsAs": "Cleric spell: Wisdom (save DC 15, attack +7)",
+  "slots": {
+   "tag": "Pact or Cleric",
+   "text": "Pact slot (level 1, back on a Short Rest) or Cleric slot (level 1–3). A pact slot casts it at level 1, the same as a level 1 Cleric slot, so spend pact slots first. Use a Cleric level 2–3 slot only to upcast."
   }
  },
  {
@@ -628,6 +699,11 @@ window.SPELLS = [
     "You hurl a bolt of light toward a creature within range. Make a ranged spell attack against the target. On a hit, it takes 4d6 Radiant damage, and the next attack roll made against it before the end of your next turn has Advantage.",
     "**Using a Higher-Level Spell Slot.** The damage increases by 1d6 for each spell slot level above 1."
    ]
+  },
+  "castsAs": "Cleric spell: Wisdom (save DC 15, attack +7)",
+  "slots": {
+   "tag": "Pact or Cleric",
+   "text": "Pact slot (level 1, back on a Short Rest) or Cleric slot (level 1–3). A pact slot casts it at level 1, the same as a level 1 Cleric slot, so spend pact slots first. Use a Cleric level 2–3 slot only to upcast."
   }
  },
  {
@@ -680,6 +756,11 @@ window.SPELLS = [
     "A creature you touch makes a Constitution saving throw, taking 2d10 Necrotic damage on a failed save or half as much damage on a successful one.",
     "**Using a Higher-Level Spell Slot.** The damage increases by 1d10 for each spell slot level above 1."
    ]
+  },
+  "castsAs": "Cleric spell: Wisdom (save DC 15, attack +7)",
+  "slots": {
+   "tag": "Pact or Cleric",
+   "text": "Pact slot (level 1, back on a Short Rest) or Cleric slot (level 1–3). A pact slot casts it at level 1, the same as a level 1 Cleric slot, so spend pact slots first. Use a Cleric level 2–3 slot only to upcast."
   }
  },
  {
@@ -714,6 +795,11 @@ window.SPELLS = [
    "text": [
     "You ward a creature within range. Until the spell ends, any creature who targets the warded creature with an attack roll or a damaging spell must succeed on a Wisdom saving throw or either choose a new target or lose the attack or spell. This spell doesn’t protect the warded creature from areas of effect. The spell ends if the warded creature makes an attack roll, casts a spell, or deals damage."
    ]
+  },
+  "castsAs": "Cleric spell: Wisdom (save DC 15, attack +7)",
+  "slots": {
+   "tag": "Pact or Cleric",
+   "text": "Pact slot (level 1, back on a Short Rest) or Cleric slot (level 1–3). A pact slot casts it at level 1, the same as a level 1 Cleric slot, so spend pact slots first. Use a Cleric level 2–3 slot only to upcast."
   }
  },
  {
@@ -748,6 +834,11 @@ window.SPELLS = [
    "text": [
     "For the duration, you sense the presence of magical effects within 30 feet of yourself. If you sense such effects, you can take the Magic action to see a faint aura around any visible creature or object in the area that bears the magic, and if an effect was created by a spell, you learn the spell’s school of magic. The spell is blocked by 1 foot of stone, dirt, or wood; 1 inch of metal; or a thin sheet of lead."
    ]
+  },
+  "castsAs": "Cleric spell: Wisdom (save DC 15, attack +7)",
+  "slots": {
+   "tag": "Pact or Cleric",
+   "text": "Pact slot (level 1, back on a Short Rest) or Cleric slot (level 1–3). A pact slot casts it at level 1, the same as a level 1 Cleric slot, so spend pact slots first. Use a Cleric level 2–3 slot only to upcast. Or cast it as a Ritual (+10 minutes, no slot)."
   }
  },
  {
@@ -788,6 +879,11 @@ window.SPELLS = [
     "**Disappearance of the Familiar.** When the familiar drops to 0 Hit Points, it disappears. It reappears after you cast this spell again. As a Magic action, you can temporarily dismiss the familiar to a pocket dimension. Alternatively, you can dismiss it forever. As a Magic action while it is temporarily dismissed, you can cause it to reappear in an unoccupied space within 30 feet of you. Whenever the familiar drops to 0 Hit Points or disappears into the pocket dimension, it leaves behind in its space anything it was wearing or carrying.",
     "**One Familiar Only.** You can’t have more than one familiar at a time. If you cast this spell while you have a familiar, you instead cause it to adopt a new eligible form."
    ]
+  },
+  "castsAs": "Magic Initiate spell: Wisdom (save DC 15, attack +7)",
+  "slots": {
+   "tag": "Free 1/day",
+   "text": "Free once per Long Rest (Magic Initiate), or any slot. As a Ritual it costs no slot."
   }
  },
  {
@@ -831,7 +927,12 @@ window.SPELLS = [
     "average": "–"
    }
   ],
-  "fullMissing": true
+  "fullMissing": true,
+  "castsAs": "Warlock spell: Charisma (save DC 12, attack +4)",
+  "slots": {
+   "tag": "Pact or Cleric",
+   "text": "Pact slot (level 1, back on a Short Rest) or Cleric slot (level 1–3). A pact slot casts it at level 1, the same as a level 1 Cleric slot, so spend pact slots first. Use a Cleric level 2–3 slot only to upcast."
+  }
  },
  {
   "name": "Hex",
@@ -884,6 +985,11 @@ window.SPELLS = [
     "You place a curse on a creature that you can see within range. Until the spell ends, you deal an extra 1d6 Necrotic damage to the target whenever you hit it with an attack roll. Also, choose one ability when you cast the spell. The target has Disadvantage on ability checks made with the chosen ability. If the target drops to 0 Hit Points before this spell ends, you can take a Bonus Action on a later turn to curse a new creature.",
     "**Using a Higher-Level Spell Slot.** Your Concentration can last longer with a spell slot of level 2 (up to 4 hours), 3–4 (up to 8 hours), or 5+ (24 hours)."
    ]
+  },
+  "castsAs": "Warlock spell: Charisma (save DC 12, attack +4)",
+  "slots": {
+   "tag": "Pact or Cleric",
+   "text": "Pact slot (level 1, back on a Short Rest) or Cleric slot (level 1–3). A pact slot casts it at level 1, the same as a level 1 Cleric slot, so spend pact slots first. Use a Cleric level 2–3 slot only to upcast."
   }
  },
  {
@@ -935,6 +1041,11 @@ window.SPELLS = [
     "The creature that damaged you is momentarily surrounded by green flames. It makes a Dexterity saving throw, taking 2d10 Fire damage on a failed save or half as much damage on a successful one.",
     "**Using a Higher-Level Spell Slot.** The damage increases by 1d10 for each spell slot level above 1."
    ]
+  },
+  "castsAs": "Warlock spell: Charisma (save DC 12, attack +4)",
+  "slots": {
+   "tag": "Pact or Cleric",
+   "text": "Pact slot (level 1, back on a Short Rest) or Cleric slot (level 1–3). A pact slot casts it at level 1, the same as a level 1 Cleric slot, so spend pact slots first. Use a Cleric level 2–3 slot only to upcast."
   }
  },
  {
@@ -969,6 +1080,11 @@ window.SPELLS = [
    "text": [
     "You touch an object throughout the spell’s casting. If the object is a magic item or some other magical object, you learn its properties and how to use them, whether it requires Attunement, and how many charges it has, if any. You learn whether any ongoing spells are affecting the item and what they are. If the item was created by a spell, you learn that spell’s name. If you instead touch a creature throughout the casting, you learn which ongoing spells, if any, are currently affecting it."
    ]
+  },
+  "castsAs": "Warlock spell (Book of Shadows): Charisma (save DC 12, attack +4)",
+  "slots": {
+   "tag": "Pact or Cleric",
+   "text": "Pact slot (level 1, back on a Short Rest) or Cleric slot (level 1–3). A pact slot casts it at level 1, the same as a level 1 Cleric slot, so spend pact slots first. Use a Cleric level 2–3 slot only to upcast. Or cast it as a Ritual (+10 minutes, no slot)."
   }
  },
  {
@@ -1003,6 +1119,11 @@ window.SPELLS = [
    "text": [
     "For the duration, you understand the literal meaning of any language that you hear or see signed. You also understand any written language that you see, but you must be touching the surface on which the words are written. It takes about 1 minute to read one page of text. This spell doesn’t decode symbols or secret messages."
    ]
+  },
+  "castsAs": "Warlock spell (Book of Shadows): Charisma (save DC 12, attack +4)",
+  "slots": {
+   "tag": "Pact or Cleric",
+   "text": "Pact slot (level 1, back on a Short Rest) or Cleric slot (level 1–3). A pact slot casts it at level 1, the same as a level 1 Cleric slot, so spend pact slots first. Use a Cleric level 2–3 slot only to upcast. Or cast it as a Ritual (+10 minutes, no slot)."
   }
  },
  {
@@ -1051,6 +1172,11 @@ window.SPELLS = [
     "Choose up to three creatures within range. Each target’s Hit Point maximum and current Hit Points increase by 5 for the duration.",
     "**Using a Higher-Level Spell Slot.** Each target’s Hit Points increase by 5 for each spell slot level above 2."
    ]
+  },
+  "castsAs": "Cleric spell (Life Domain, always prepared): Wisdom (save DC 15, attack +7)",
+  "slots": {
+   "tag": "Cleric slot",
+   "text": "Cleric slot only (level 2 or 3). Your pact slots are level 1, too low for this spell."
   }
  },
  {
@@ -1084,6 +1210,11 @@ window.SPELLS = [
    "text": [
     "You touch a creature and end one condition on it: Blinded, Deafened, Paralyzed, or Poisoned."
    ]
+  },
+  "castsAs": "Cleric spell (Life Domain, always prepared): Wisdom (save DC 15, attack +7)",
+  "slots": {
+   "tag": "Cleric slot",
+   "text": "Cleric slot only (level 2 or 3). Your pact slots are level 1, too low for this spell."
   }
  },
  {
@@ -1119,6 +1250,11 @@ window.SPELLS = [
    "text": [
     "You touch a corpse or other remains. For the duration, the target is protected from decay and can’t become Undead. The spell also effectively extends the time limit on raising the target from the dead, since days spent under the influence of this spell don’t count against the time limit of spells such as Raise Dead."
    ]
+  },
+  "castsAs": "Cleric spell: Wisdom (save DC 15, attack +7)",
+  "slots": {
+   "tag": "Cleric slot",
+   "text": "Cleric slot only (level 2 or 3). Your pact slots are level 1, too low for this spell. Or cast it as a Ritual (+10 minutes, no slot)."
   }
  },
  {
@@ -1162,6 +1298,11 @@ window.SPELLS = [
     "Protective spirits flit around you in a 15-foot Emanation for the duration. If you are good or neutral, their spectral form appears angelic or fey (your choice). If you are evil, they appear fiendish. When you cast this spell, you can designate creatures to be unaffected by it. Any other creature’s Speed is halved in the Emanation, and whenever the Emanation enters a creature’s space and whenever a creature enters the Emanation or ends its turn there, the creature must make a Wisdom saving throw. On a failed save, the creature takes 3d8 Radiant damage (if you are good or neutral) or 3d8 Necrotic damage (if you are evil). On a successful save, the creature takes half as much damage. A creature makes this save only once per turn.",
     "**Using a Higher-Level Spell Slot.** The damage increases by 1d8 for each spell slot level above 3."
    ]
+  },
+  "castsAs": "Cleric spell: Wisdom (save DC 15, attack +7)",
+  "slots": {
+   "tag": "Cleric L3",
+   "text": "Cleric level 3 slot only (you have 2). Your pact slots are level 1, too low for this spell."
   }
  },
  {
@@ -1203,6 +1344,11 @@ window.SPELLS = [
     "Up to six creatures of your choice that you can see within range regain Hit Points equal to 2d4 plus your spellcasting ability modifier.",
     "**Using a Higher-Level Spell Slot.** The healing increases by 1d4 for each spell slot level above 3."
    ]
+  },
+  "castsAs": "Cleric spell (Life Domain, always prepared): Wisdom (save DC 15, attack +7)",
+  "slots": {
+   "tag": "Cleric L3",
+   "text": "Cleric level 3 slot only (you have 2). Your pact slots are level 1, too low for this spell."
   }
  },
  {
@@ -1238,6 +1384,11 @@ window.SPELLS = [
    "text": [
     "You touch a creature that has died within the last minute. That creature revives with 1 Hit Point. This spell can’t revive a creature that has died of old age, nor does it restore any missing body parts."
    ]
+  },
+  "castsAs": "Cleric spell (Life Domain, always prepared): Wisdom (save DC 15, attack +7)",
+  "slots": {
+   "tag": "Cleric L3",
+   "text": "Cleric level 3 slot only (you have 2). Your pact slots are level 1, too low for this spell."
   }
  },
  {
@@ -1282,6 +1433,11 @@ window.SPELLS = [
     "Choose a pile of bones or a corpse of a Medium or Small Humanoid within range. The target becomes an Undead creature: a Skeleton if you chose bones or a Zombie if you chose a corpse (see “Monsters” for the stat blocks). On each of your turns, you can take a Bonus Action to mentally command any creature you made with this spell if the creature is within 60 feet of you (if you control multiple creatures, you can command any of them at the same time, issuing the same command to each one). You decide what action the creature will take and where it will move on its next turn, or you can issue a general command, such as to guard a chamber or corridor. If you issue no commands, the creature takes the Dodge action and moves only to avoid harm. Once given an order, the creature continues to follow it until its task is complete. The creature is under your control for 24 hours, after which it stops obeying any command you’ve given it. To maintain control of the creature for another 24 hours, you must cast this spell on the creature again before the current 24-hour period ends. This use of the spell reasserts your control over up to four creatures you have animated with this spell rather than animating a new creature.",
     "**Using a Higher-Level Spell Slot.** You animate or reassert control over two additional Undead creatures for each spell slot level above 3. Each of the creatures must come from a different corpse or pile of bones."
    ]
+  },
+  "castsAs": "Cleric spell: Wisdom (save DC 15, attack +7)",
+  "slots": {
+   "tag": "Cleric L3",
+   "text": "Cleric level 3 slot only (you have 2). Your pact slots are level 1, too low for this spell."
   }
  },
  {
@@ -1316,6 +1472,11 @@ window.SPELLS = [
    "text": [
     "You grant the semblance of life to a corpse of your choice within range, allowing it to answer questions you pose. The corpse must have a mouth, and this spell fails if the deceased creature was Undead when it died. The spell also fails if the corpse was the target of this spell within the past 10 days. Until the spell ends, you can ask the corpse up to five questions. The corpse knows only what it knew in life, including the languages it knew. Answers are usually brief, cryptic, or repetitive, and the corpse is under no compulsion to offer a truthful answer if you are antagonistic toward it or it recognizes you as an enemy. This spell doesn’t return the creature’s soul to its body, only its animating spirit. Thus, the corpse can’t learn new information, doesn’t comprehend anything that has happened since it died, and can’t speculate about future events."
    ]
+  },
+  "castsAs": "Cleric spell: Wisdom (save DC 15, attack +7)",
+  "slots": {
+   "tag": "Cleric L3",
+   "text": "Cleric level 3 slot only (you have 2). Your pact slots are level 1, too low for this spell."
   }
  },
  {
@@ -1358,6 +1519,10 @@ window.SPELLS = [
     "You roll an additional d8 when you reach Cleric levels 7 (2d8), 13 (3d8), and 18 (4d8).",
     "**Channel Divinity.** You can use this class’s Channel Divinity twice. You regain one of its expended uses when you finish a Short Rest, and you regain all expended uses when you finish a Long Rest. You gain additional uses when you reach certain Cleric levels, as shown in the Channel Divinity column of the Cleric Features table. If a Channel Divinity effect requires a saving throw, the DC equals the spell save DC from this class’s Spellcasting feature."
    ]
+  },
+  "slots": {
+   "tag": "Channel Divinity",
+   "text": "No spell slot: spends 1 Channel Divinity use (2 per Long Rest, 1 back on a Short Rest)."
   }
  },
  {
@@ -1390,6 +1555,10 @@ window.SPELLS = [
     "As a Magic action, you present your Holy Symbol and censure Undead creatures. Each Undead of your choice within 30 feet of you must make a Wisdom saving throw. If the creature fails its save, it has the Frightened and Incapacitated conditions for 1 minute. For that duration, it tries to move as far from you as it can on its turns. This effect ends early on the creature if it takes any damage, if you have the Incapacitated condition, or if you die.",
     "**Channel Divinity.** You can use this class’s Channel Divinity twice. You regain one of its expended uses when you finish a Short Rest, and you regain all expended uses when you finish a Long Rest. You gain additional uses when you reach certain Cleric levels, as shown in the Channel Divinity column of the Cleric Features table. If a Channel Divinity effect requires a saving throw, the DC equals the spell save DC from this class’s Spellcasting feature."
    ]
+  },
+  "slots": {
+   "tag": "Channel Divinity",
+   "text": "No spell slot: spends 1 Channel Divinity use (2 per Long Rest, 1 back on a Short Rest)."
   }
  },
  {
@@ -1426,6 +1595,10 @@ window.SPELLS = [
    "text": [
     "Whenever you use Turn Undead, you can roll a number of d8s equal to your Wisdom modifier (minimum of 1d8) and add the rolls together. Each Undead that fails its saving throw against that use of Turn Undead takes Radiant damage equal to the roll’s total. This damage doesn’t end the turn effect."
    ]
+  },
+  "slots": {
+   "tag": "Channel Divinity",
+   "text": "No spell slot: spends 1 Channel Divinity use (2 per Long Rest, 1 back on a Short Rest)."
   }
  },
  {
@@ -1462,6 +1635,10 @@ window.SPELLS = [
    "text": [
     "As a Magic action, you present your Holy Symbol and expend a use of your Channel Divinity to evoke healing energy that can restore a number of Hit Points equal to five times your Cleric level. Choose Bloodied creatures within 30 feet of yourself (which can include you), and divide those Hit Points among them. This feature can restore a creature to no more than half its Hit Point maximum."
    ]
+  },
+  "slots": {
+   "tag": "Channel Divinity",
+   "text": "No spell slot: spends 1 Channel Divinity use (2 per Long Rest, 1 back on a Short Rest)."
   }
  },
  {

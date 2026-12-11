@@ -13,6 +13,30 @@ window.PLAYBOOK = {
 3. **Any slot casts any of your spells.** Pact slots can cast Cleric spells, and Cleric slots can cast Warlock spells. A level 3 Cleric slot makes Armor of Agathys 15/15.
 4. **Pact slots come back on a Short Rest; Cleric slots don't.** Spend pact slots first, on Hex, Armor of Agathys, Healing Word or Hellish Rebuke.
 
+## Warlock slot or Cleric slot?
+
+| | Pact (Warlock) slots | Cleric slots |
+|---|---|---|
+| How many | 2 | 4 × level 1, 3 × level 2, 2 × level 3 |
+| Slot level | **always level 1** (Warlock 2) | level 1, 2 or 3 |
+| Comes back | **Short or Long Rest** | Long Rest only |
+| Can cast | any level 1 spell you have, Cleric or Warlock | any spell you have, Cleric or Warlock, up to level 3 |
+
+**What the slot does *not* change: your ability score, save DC and attack bonus.** These depend on the class you prepared the spell from, not on the slot. From the SRD 5.2.1 multiclassing rules:
+
+> "Each spell you prepare is associated with one of your classes, and you use the spellcasting ability of that class when you cast the spell."
+
+> "You can use the spell slots you gain from Pact Magic to cast spells you have prepared from classes with the Spellcasting feature, and you can use the spell slots you gain from the Spellcasting feature to cast Warlock spells you have prepared."
+
+| Spell comes from | Ability | Save DC | Attack |
+|---|---|---|---|
+| Cleric (incl. Life Domain), Magic Initiate | Wisdom | 15 | +7 |
+| Warlock (incl. Book of Shadows) | Charisma | 12 | +4 |
+
+So **Healing Word from a pact slot** still adds your Wisdom (+4) and Disciple of Life (+3, because a pact slot is a spell slot). **Hellish Rebuke from a Cleric level 3 slot** does 4d10, but its save DC is still 12, because it's a Warlock spell.
+
+**Rule of thumb:** for a level 1 spell, a pact slot and a level 1 Cleric slot give exactly the same result, so use the pact slot (it comes back on a Short Rest). Spend Cleric level 2–3 slots only to upcast, or on level 2–3 spells, which pact slots can't cast.
+
 ## Which Concentration spell?
 
 | Situation | Concentrate on |
