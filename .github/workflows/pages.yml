@@ -1,4 +1,4 @@
-# Rebuilds the character sheet, token and book on every push, then publishes the site.
+# Publishes the Lazaret site on every push to main.
 name: Publish site
 on:
   push:
@@ -19,23 +19,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
       # The framework template is kept out of the repo (it holds another player's token),
       # so the committed sheet and token are published as they are when it's missing.
+      - uses: actions/setup-python@v5
+        if: hashFiles('maptool/template_token_simple5e.xml') != ''
+        with:
+          python-version: "3.12"
       - name: Build sheet and MapTool token
         if: hashFiles('maptool/template_token_simple5e.xml') != ''
         run: |
           pip install pillow
           python maptool/build_lazaret.py
-      - uses: quarto-dev/quarto-actions/setup@v2
-      - name: Render book
-        run: quarto render lazaret-book
       - name: Assemble site
         run: |
           mkdir _site
-          cp -r index.html Lazaret_sheet.html Lazaret_lines.html Lazaret.rptok art book _site/
+          cp -r index.html *.html manifest.webmanifest sw.js Lazaret.rptok app art _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

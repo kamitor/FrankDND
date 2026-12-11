@@ -26,18 +26,17 @@ Advantage (Eldritch Mind).
 **Short-rest caveat:** the framework refills *all* Short Rest counters, but in 2024 Channel Divinity
 regains only **1** use on a Short Rest. Correct it with *Restore a Slot / Use* (−1).
 
-## Website
-`index.html` links everything: the sheet, the lines page (`Lazaret_lines.html`) and the
-**Combat & Spells** Quarto book (`lazaret-book/`, rendered to `book/`).
+## Website / app
+Live at **https://kamitor.github.io/FrankDND/**. On a phone, use "Add to Home Screen" and it opens
+like an app and works offline at the table.
 
-On GitHub, every push to `main` runs `.github/workflows/pages.yml`. It rebuilds the sheet and
-token from `maptool/build_lazaret.py`, renders the book and publishes the site to GitHub Pages.
-To edit from your phone, change a file in the GitHub app or on github.com and commit. The site
-updates in about a minute.
+| Tab | File | What to edit |
+|---|---|---|
+| Sheet | `Lazaret_sheet.html` | Generated. Change the CHARACTER DATA block in `maptool/build_lazaret.py` and run it on your computer (the MapTool template it needs is kept off GitHub because it holds another player's token). |
+| Things he says | `Lazaret_lines.html` | The `LINES` block. Every line shows a # number on the page. |
+| Spells | `app/spells.js` | One entry per spell: `look`, `rules`, `when`, `ideas`, `says`. |
+| Combos / Rules & situations | `app/playbook.js` | Markdown text. |
 
-- Voice lines: `Lazaret_lines.html`, the `LINES` block (every line shows a # on the page)
-- Combos and spell notes: `lazaret-book/*.qmd`
-- Stats: edit the CHARACTER DATA block in `maptool/build_lazaret.py` on your computer and run it.
-  The MapTool template it needs is not on GitHub, because it holds another player's token.
-
-Local preview of the book: `quarto preview lazaret-book`
+The tab bar is in `app/nav.js`, and the shared look is in `app/app.css`. Every push to `main` republishes
+the site (`.github/workflows/pages.yml`). To edit from your phone, open the file in the GitHub app or on
+github.com, tap the pencil and commit. The site updates in about a minute.

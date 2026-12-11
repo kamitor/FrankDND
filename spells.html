@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lazaret · Spells</title><meta name="theme-color" content="#1d1a17">
+<link rel="stylesheet" href="app/app.css"><link rel="icon" href="app/icon-192.png">
+<script src="app/nav.js"></script>
+</head><body class="lz"><main class="lz-page">
+<h1>Spells</h1>
+<p class="lz-sub">What it looks like, the 2024 rules in short, when to use it, and interesting ways to use it. Tap a spell to open it. Tap "He says" to copy the line.</p>
+<input class="search" id="q" type="search" placeholder="Search spells, effects, ideas… (e.g. undead, bonus action, heal)" autocomplete="off">
+<div class="lz-toc" id="groups"></div>
+<div id="list"></div>
+</main>
+<script src="app/page.js"></script><script src="app/spells.js"></script>
+<script>
+const list = document.getElementById('list'), q = document.getElementById('q'), groupsEl = document.getElementById('groups');
+let group = 'All';
+['All', ...Object.keys(SPELL_GROUPS)].forEach(g => {
+  const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.textContent = g;
+  b.setAttribute('aria-pressed', g === group);
+  b.onclick = () => { group = g; groupsEl.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); };
+  groupsEl.append(b);
+});
+function card(s){
+  const d = document.createElement('details'); d.className = 'spell'; d.id = slug(s.name);
+  d.innerHTML = `<summary><b>${esc(s.name)}</b><span class="m">${esc(s.meta)}</span></summary><div class="body">
+    ${s.look ? `<div class="look">${esc(s.look)}</div>` : ''}
+    ${s.rules ? `<p><span class="label">Rules (2024).</span> ${esc(s.rules)}</p>` : ''}
+    ${s.when ? `<p><span class="label">Use it when.</span> ${esc(s.when)}</p>` : ''}
+    ${s.ideas.length ? `<p class="label">Interesting ways to use it</p><ul>${s.ideas.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}
+    ${s.says ? `<span class="says" title="Tap to copy">${esc(s.says)}</span>` : ''}</div>`;
+  const say = d.querySelector('.says'); if (say) say.onclick = () => copy(s.says);
+  return d;
+}
+function render(){
+  const term = q.value.trim().toLowerCase(); list.innerHTML = '';
+  let shown = 0;
+  for (const g of Object.keys(SPELL_GROUPS)){
+    if (group !== 'All' && group !== g) continue;
+    const items = SPELLS.filter(s => s.group === g && (!term || JSON.stringify(s).toLowerCase().includes(term)));
+    if (!items.length) continue;
+    const h = document.createElement('h2'); h.textContent = g; list.append(h);
+    if (!term){ const n = document.createElement('p'); n.className = 'groupnote'; n.textContent = SPELL_GROUPS[g]; list.append(n); }
+    items.forEach(s => { const c = card(s); if (term) c.open = true; list.append(c); });
+    shown += items.length;
+  }
+  if (!shown) list.innerHTML = '<p class="empty">No spells match.</p>';
+}
+q.oninput = render;
+render();
+if (location.hash){ const t = document.getElementById(location.hash.slice(1)); if (t){ t.open = true; t.scrollIntoView(); } }
+</script>
+</body></html>

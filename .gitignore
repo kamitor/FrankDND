@@ -3,9 +3,6 @@
 # Local tooling state
 .claude-flow/
 .swarm/
-# Built by the GitHub Action
-book/
-lazaret-book/.quarto/
 _site/
 __pycache__/
 

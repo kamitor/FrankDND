@@ -1,0 +1,45 @@
+/* Shared look for the Lazaret app pages + the tab bar injected on every page. */
+:root{--paper:#f3ead8;--ink:#1d1a17;--muted:#6b5f52;--rule:#cdbf9f;--accent:#5b2a2a;--bg:#2b2622;--chip:#e6dabf;--term:#9fd89f;--hover:#eadfc6}
+.lz-nav{position:sticky;top:0;z-index:50;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:#1d1a17;padding:6px 8px;margin:-16px -16px 16px;box-shadow:0 2px 10px #0006;font-family:Georgia,serif}
+.lz-nav::-webkit-scrollbar{display:none}
+.lz-nav a{flex:0 0 auto;color:#f3ead8;text-decoration:none;padding:8px 12px;border-radius:5px;font-size:.95rem;white-space:nowrap}
+.lz-nav a[aria-current="page"]{background:#5b2a2a}
+.lz-nav a:hover{background:#ffffff18}
+.lz-nav .brand{font-variant:small-caps;letter-spacing:.08em;font-weight:bold;color:#c9a46a}
+[id]{scroll-margin-top:64px}
+@media print{.lz-nav{display:none}}
+
+body.lz{background:var(--bg);margin:0;padding:16px;color:var(--ink);font-family:Georgia,serif;line-height:1.55}
+.lz-page{max-width:860px;margin:auto;background:var(--paper);padding:20px 24px 28px;border-radius:8px;box-shadow:0 4px 30px #0008}
+.lz-page h1{font-variant:small-caps;letter-spacing:.06em;margin:.1em 0 .3em;font-size:1.8rem}
+.lz-page h2{font-variant:small-caps;letter-spacing:.04em;color:var(--accent);border-bottom:1px solid var(--rule);padding-bottom:2px;margin-top:1.6em;font-size:1.25rem}
+.lz-page h3{color:var(--accent);margin-bottom:.2em}
+.lz-page a{color:var(--accent)}
+.lz-page table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.95rem;display:block;overflow-x:auto}
+.lz-page th,.lz-page td{border:1px solid var(--rule);padding:5px 8px;text-align:left;vertical-align:top}
+.lz-page th{background:var(--chip)}
+.lz-page em{color:var(--muted)}
+.lz-sub{color:var(--muted);font-style:italic;margin-top:0}
+.lz-toc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.lz-toc a,.chip{font-size:.85rem;background:var(--chip);border:1px solid var(--rule);border-radius:4px;padding:4px 9px;color:var(--ink);text-decoration:none;cursor:pointer;font-family:inherit}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+.search{width:100%;box-sizing:border-box;font:inherit;padding:9px 12px;border:1px solid var(--rule);border-radius:6px;background:#fffaf0;margin:6px 0 8px}
+
+/* Spell cards */
+.spell{border-bottom:1px dotted var(--rule);padding:4px 0}
+.spell summary{cursor:pointer;padding:8px 6px;border-radius:4px;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.spell summary::-webkit-details-marker{display:none}
+.spell summary:hover{background:var(--hover)}
+.spell summary b{font-size:1.05rem}
+.spell summary .m{font-size:.8rem;color:var(--muted);font-style:italic}
+.spell[open] summary{background:var(--hover)}
+.spell .body{padding:4px 8px 10px}
+.look{border-left:3px solid var(--accent);padding:6px 12px;font-style:italic;background:#5b2a2a0d;margin:6px 0}
+.says{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:#1d1a17;color:var(--term);padding:6px 10px;border-radius:4px;cursor:pointer;display:block}
+.says::before{content:'He says: ';color:#f3ead8aa}
+.label{font-weight:bold}
+.groupnote{color:var(--muted);font-size:.9rem;font-style:italic;margin:.2em 0 .6em}
+.empty{color:var(--muted);font-style:italic;padding:12px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--term);font-family:ui-monospace,Consolas,monospace;padding:6px 14px;border-radius:4px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
+.toast.show{opacity:1}
+@media (max-width:640px){body.lz{padding:10px}.lz-nav{margin:-10px -10px 12px}.lz-page{padding:16px 14px 22px}}

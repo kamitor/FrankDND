@@ -1,0 +1,188 @@
+// Edit freely (also from the GitHub app). Plain text inside the quotes; keep the commas.
+// Markdown text. Tables use | pipes |. Headings start with #.
+window.PLAYBOOK = {
+  turn: String.raw`# Your turn
+
+## The four rules that shape every turn
+
+1. **One spell slot per turn.** You can spend only one spell slot on your turn (2024 rule). Healing Word (bonus action) plus Guiding Bolt (action) is **not allowed**. Healing Word plus a **cantrip**, **Divine Spark**, **Turn Undead** or **Preserve Life** is fine, because none of those use a slot. Reactions on other creatures' turns (Hellish Rebuke) are separate.
+2. **One Concentration spell at a time.** Spirit Guardians, Bless, Hex, Guidance, Friends and Detect Magic all use Concentration. Casting a new one ends the old one.
+3. **Any slot casts any of your spells.** Pact slots can cast Cleric spells, and Cleric slots can cast Warlock spells. A level 3 Cleric slot makes Armor of Agathys 15/15.
+4. **Pact slots come back on a Short Rest; Cleric slots don't.** Spend pact slots first, on Hex, Armor of Agathys, Healing Word or Hellish Rebuke.
+
+## Which Concentration spell?
+
+| Situation | Concentrate on |
+|---|---|
+| 3+ enemies will be near you | **Spirit Guardians** |
+| Party has several attackers, or big saves are coming | **Bless** |
+| One target, long fight, you're at range | **Hex** + Eldritch Blast |
+| Out of combat | Guidance, Detect Magic, Friends, Hex (to give an ability Disadvantage) |
+
+## Slot budget for a normal adventuring day
+
+- **Level 3 (2):** one for Spirit Guardians, one held back for Mass Healing Word or Revivify.
+- **Level 2 (3):** Aid in the morning, Lesser Restoration when needed, an upcast Healing Word or Armor of Agathys.
+- **Level 1 (4):** Bless, Guiding Bolt, Sanctuary, Cure Wounds.
+- **Pact (2, back on Short Rest):** Armor of Agathys before a fight, Healing Word, Hex. Magical Cunning gets one back without resting.
+- **Free:** Find Familiar once per Long Rest, and all rituals (Detect Magic, Identify, Comprehend Languages, Gentle Repose).
+
+## What not to do
+
+- Don't swing the mace. Strength 8 gives it a −1 to hit and damage. Use Toll the Dead.
+- Don't use Eldritch Blast on high-AC targets. It's only +4 to hit, so use Toll the Dead (a save) instead.
+- Don't put Spirit Guardians damage on undead you just turned. Damage ends Turn Undead.
+- Don't cast Sanctuary on yourself if you plan to cast anything next turn.
+`,
+  combos: String.raw`# Combos
+
+Every combo follows the 2024 rules: only one spell slot per turn, and one Concentration spell at a time. **BA** = bonus action.
+
+## 1. The Ward Round (signature)
+
+*Cost: 1 pact slot + 1 level 3 slot · Concentration: Spirit Guardians*
+
+| When | Action | Bonus action | Move |
+|---|---|---|---|
+| Before the door | | Armor of Agathys (pact slot) | |
+| Round 1 | **Spirit Guardians** | | Walk into the enemy group |
+| Round 2+ | Toll the Dead on the most wounded | | Keep enemies in the 15 ft |
+
+**Why it works.** Spirit Guardians triggers a save when the Emanation **enters a creature's space**, so walking through a group hits each of them. Their Speed is halved, and anyone who hits you in melee takes 5 Cold. Eldritch Mind gives you Advantage on Concentration saves.
+
+## 2. Cold Reception (bodyguard)
+
+*Cost: 2 level 3 slots (your whole level 3 budget) · Concentration: Spirit Guardians*
+
+Armor of Agathys **at level 3** (15 Temp HP, 15 Cold per melee hit), then Spirit Guardians, then **Dodge** every turn. Enemies attack you with Disadvantage, take 15 Cold when they hit, and take the Spirit Guardians save every turn they stay near you. Use it when the party needs you to hold a doorway or a bridge.
+
+## 3. Return to Sender
+
+*Cost: 1-2 pact slots*
+
+With Armor of Agathys up, when a melee attacker hits you, use **Hellish Rebuke** (reaction, pact slot). The attacker takes 5 Cold and 2d10 Fire on a failed Dexterity save. Your Warlock DC is only 12, so use it on clumsy brutes.
+
+## 4. The Billing Department (single target)
+
+*Cost: 1 pact slot · Concentration: Hex*
+
+| When | Action | Bonus action |
+|---|---|---|
+| Round 1 | Eldritch Blast (cantrip, allowed) | **Hex** (pact slot) |
+| Round 2+ | Eldritch Blast: 2 × (1d10 + 1 + 1d6) | (move Hex when the target drops) |
+
+Use it against a single target at range with **low AC** (+4 to hit). Against armoured targets, Toll the Dead is better, and Hex doesn't add to it.
+
+## 5. Mark for Surgery (team)
+
+*Cost: 1 level 1 slot*
+
+Cast **Guiding Bolt** right before your hardest-hitting ally's turn. 4d6 Radiant, and their next attack has **Advantage**. Agree on the order out loud: "Marking incision site. Everyone. Cut here."
+
+## 6. Triage
+
+*Cost: 1 pact slot + 1 Channel Divinity*
+
+**Healing Word** (BA, pact slot) on the ally at 0 HP, plus **Divine Spark** (action, not a spell) to heal a second ally, or to hit an enemy for 1d8 + 4. You get two heals in one turn and stay within the slot rule.
+
+## 7. Code Blue (party collapsing)
+
+*Cost: 1 level 3 slot + 1 Channel Divinity*
+
+**Preserve Life** (action) spreads 25 HP among the Bloodied, then **Mass Healing Word** (BA, level 3) heals up to six for 2d4 + 4 + 5 each. That's about 25 + 6 × 14 HP in one turn. Only one slot is spent, so it's legal.
+
+## 8. Grave Shift (undead horde)
+
+*Cost: 1 Channel Divinity*
+
+**Turn Undead** with **Sear Undead**: every undead that fails takes 4d8 Radiant and is still turned. Then focus whatever didn't fail. Don't hit the turned ones with Spirit Guardians unless you want them back: damage ends the Turn (Sear damage doesn't).
+
+## 9. House Call (familiar)
+
+*Cost: 1 slot · uses the familiar's Reaction*
+
+Send the raven up to 100 ft away. Cast **Inflict Wounds** or **Cure Wounds**, and the familiar delivers the touch. You heal the fighter on the far side of the room, or put 4d10 Necrotic (level 3) into an enemy, without leaving the back line.
+
+## 10. Do Not Disturb
+
+*Cost: 1 slot*
+
+An ally is at 0 HP and enemies keep hitting the body. **Sanctuary** (BA) on them makes attackers pass a Wisdom save (DC 15) or pick someone else, and **Spare the Dying** (action, cantrip, 30 ft) stops the death saves. Next turn, Healing Word them back up.
+
+## 11. Morning Rounds (start of day)
+
+*Cost: 1 level 2 or 3 slot*
+
+**Aid** on three people (including yourself): +5 max and current HP for 8 hours, or +10 at level 3. Recast **Find Familiar** if needed (free once per Long Rest). Check **Animate Dead**: recasting keeps Gerald under control for another 24 hours.
+
+## 12. Hex the Liar (interrogation)
+
+*Cost: 1 pact slot · Concentration: Hex*
+
+**Hex** the suspect and pick **Charisma**: their Deception checks have Disadvantage against your Insight. Add **Thaumaturgy** (booming voice, altered eyes) for the mood. If they died before talking: **Gentle Repose**, then **Speak with Dead**.
+
+## 13. Quiet Ward (sneaking)
+
+*Cost: 1 pact slot · Concentration: Hex*
+
+**Hex** the guard and pick **Wisdom**, so its Perception checks have Disadvantage. Then **Minor Illusion** (a sound) somewhere else to pull its attention away. Guidance won't work here, because you're already concentrating on Hex.
+
+## 14. Gerald Goes First (dungeon crawling)
+
+*Cost: Animate Dead, already running*
+
+Send the skeleton or zombie first down suspicious corridors. Use **Mage Hand** for levers and chests within 30 ft, and **Detect Magic** (ritual) on anything that glows.
+`,
+  situations: String.raw`# Situations
+
+## Undead
+
+Use **Turn Undead + Sear Undead** first (Grave Shift). Spirit Guardians does Radiant damage, which works against most undead. Use **Gentle Repose** on fresh bodies so the necromancer can't recruit them.
+
+## A crowd of weak enemies
+
+Use **The Ward Round**. Walk through them with Spirit Guardians up. Their halved Speed means they can't easily get past you to the back line.
+
+## One big brute
+
+Have **Armor of Agathys** up beforehand (upcast it if you can) and keep **Hellish Rebuke** ready. Bless the party if they're the damage dealers, or Hex + Eldritch Blast from range if the brute's AC is low. **Toll the Dead** after the first hit lands: 2d12.
+
+## Casters and archers at range
+
+**Toll the Dead** (60 ft) ignores their cover, because cover doesn't add to Wisdom saves. Use **Guiding Bolt** (120 ft) to set up an ally's Advantage, and **Eldritch Blast** (120 ft) if they're beyond 60 ft. Bless helps the whole party resist their spells.
+
+## An ally is down
+
+- One ally: **Healing Word** (pact slot), plus a cantrip or Divine Spark as your action.
+- Two or more: **Mass Healing Word**, plus **Preserve Life** if they're all Bloodied (Code Blue).
+- Enemies are hitting the body: **Sanctuary**, then Spare the Dying.
+- Dead: **Revivify** within 1 minute (10 rounds). Carry the diamond.
+
+## Poisoned, Paralyzed, Blinded or Deafened
+
+**Lesser Restoration** (bonus action, touch). Paralysis first, because melee hits against a Paralyzed creature are automatic crits.
+
+## You're out of slots
+
+Use cantrips (**Toll the Dead**), **Divine Spark** if you have Channel Divinity left, and **Magical Cunning** for one pact slot after the fight. Ask the party for a Short Rest, which brings back both pact slots and 1 Channel Divinity.
+
+## Social scenes
+
+Use **Guidance** before a skill check, **Friends** for a one-minute exchange you'll walk away from, **Hex (Charisma)** to catch a liar, **Message** to talk privately with allies, and **Comprehend Languages** to listen in.
+`,
+  sources: String.raw`# Sources
+
+All rules summaries follow the **2024 D&D Player's Handbook** and cover only spells and features Lazaret actually has. No new or homebrew spells. The text was checked against D&D Beyond's free 2024 Basic Rules:
+
+- Spell descriptions: <https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions>
+- Character classes (Cleric, Warlock, invocations): <https://www.dndbeyond.com/sources/dnd/br-2024/character-classes>
+- Spellcasting rules (one slot per turn): <https://www.dndbeyond.com/sources/dnd/br-2024/spells>
+- Multiclassing: <https://www.dndbeyond.com/sources/dnd/br-2024/creating-a-character>
+
+**Check in your PHB:** **Toll the Dead**, **Armor of Agathys** and **Friends** aren't in the free Basic Rules, so their summaries here follow the 2024 Player's Handbook from memory and weren't checked against the text.
+
+**DM calls** are marked in the text, for example whether Gentle Repose extends Revivify's 1-minute window.
+
+The "what it looks like" passages on the Spells tab are flavour written for Lazaret. They describe how *he* casts each spell and don't change the rules.
+`
+};

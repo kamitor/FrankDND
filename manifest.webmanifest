@@ -1,0 +1,14 @@
+{
+  "name": "Lazaret",
+  "short_name": "Lazaret",
+  "description": "Lazaret's character sheet, lines, spells and combos",
+  "start_url": "Lazaret_sheet.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#2b2622",
+  "theme_color": "#1d1a17",
+  "icons": [
+    {"src": "app/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "app/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

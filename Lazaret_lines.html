@@ -49,11 +49,11 @@ ul.more li{border-bottom:none;padding:4px 8px}
 li .tag{font-size:.75rem;color:var(--muted);font-style:italic;margin-left:6px;white-space:nowrap}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--term);font-family:ui-monospace,Consolas,monospace;padding:6px 14px;border-radius:4px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
-.links{margin-top:6px;font-size:.9rem}.links a{color:var(--accent)}
 footer{margin-top:20px;color:var(--muted);font-size:.8rem;text-align:center;font-family:ui-monospace,Consolas,monospace}
 @media print{body{background:white;padding:0}.sheet{box-shadow:none;max-width:none}.oracle,nav,.toast{display:none}li{cursor:auto}}
 @media (max-width:640px){.oracle{flex-direction:column;align-items:stretch}h1{font-size:1.6rem}}
 </style>
+<link rel="stylesheet" href="app/app.css"><script src="app/nav.js"></script>
 </head>
 <body>
 <div class="sheet">
@@ -61,7 +61,6 @@ footer{margin-top:20px;color:var(--muted);font-size:.8rem;text-align:center;font
     <img src="art/lazaret_token.png" alt="" onerror="this.remove()">
     <h1>Lazaret</h1>
     <div class="sub">Vocal output log. Click any line to copy it. Click the "yes" answer to copy that instead. Every line has a number (#) so you can ask for it to be changed or removed.</div>
-    <div class="links"><a href="Lazaret_sheet.html">Character sheet</a> · <a href="book/index.html">Combat &amp; Spells book</a></div>
     <div class="unit">UNIT LAZARET · MEDICAL CONSTRUCT · HUMAN UNDERSTANDING: FAILED TO LOAD</div>
   </header>
 
@@ -523,7 +522,7 @@ function lineItem(p, num){
 
 function renderSpells(){
   const s = document.createElement('section');
-  s.innerHTML = '<h2>Spells<small>what he says, and more lines. What each spell looks like is in the Combat &amp; Spells book.</small></h2>';
+  s.innerHTML = '<h2>Spells<small>what he says, and more lines. What each spell looks like is on the Spells tab.</small></h2>';
   const ul = document.createElement('ul');
   SPELLBOOK.forEach((sp, si) => {
     const li = document.createElement('li'); li.className = 'spell';

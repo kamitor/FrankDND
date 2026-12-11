@@ -759,8 +759,6 @@ page = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 :root{--paper:%s;--ink:%s}
 body{background:#2b2622;margin:0;padding:16px;color:var(--ink)}
 .sheet{max-width:860px;margin:auto;background:var(--paper);padding:18px 22px;border-radius:8px;font-family:Georgia,serif;box-shadow:0 4px 30px #0008}
-.sitelinks{text-align:center;font-family:Georgia,serif;margin:0 0 10px}.sitelinks a{color:#5b2a2a}
-@media print{.sitelinks{display:none}}
 .portrait{display:block;width:150px;height:150px;margin:0 auto 6px auto}
 @media print{body{background:white;padding:0}.sheet{box-shadow:none;max-width:none}}
 @media (max-width:640px){table td{display:block;width:auto!important}}
@@ -770,7 +768,7 @@ body{background:#2b2622;margin:0;padding:16px;color:var(--ink)}
 .rest{margin-top:8px;display:flex;gap:8px}
 .rest button{font:inherit;font-size:.85rem;cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:4px;padding:3px 10px}
 @media print{.rest{display:none}}
-</style></head><body><div class="sheet"><nav class="sitelinks"><a href="Lazaret_lines.html">Things he says</a> · <a href="book/index.html">Combat &amp; Spells book</a></nav><img class="portrait" src="art/lazaret_token.png" alt="Token portrait">%s</div>%s</body></html>""" % (
+</style><link rel="stylesheet" href="app/app.css"><script src="app/nav.js"></script></head><body><div class="sheet"><img class="portrait" src="art/lazaret_token.png" alt="Token portrait">%s</div>%s</body></html>""" % (
     C_PAPER, C_INK, sheet_body(static_hp, counters_static), BOX_SCRIPT)
 open(OUT_SHEET, "w", encoding="utf-8").write(page)
 
