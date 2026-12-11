@@ -63,3 +63,5 @@ body.lz{background:var(--bg);margin:0;padding:16px;color:var(--ink);font-family:
 .ov td,.ov th{padding:4px 6px}
 .ov td:first-child{font-weight:bold;white-space:nowrap}
 .ov tbody tr:nth-child(even){background:#00000008}
+.b-magic{background:#2f6f6a;color:#fff}
+.b-feature{background:#fff3d6;color:#7a4b00;border:1px dashed #b5651d}

@@ -1,12 +1,13 @@
 // Edit freely (also from the GitHub app). Plain text inside the quotes; keep the commas.
-// Quick-overview fields: cast (Action / Bonus Action / Reaction / 1 minute / 1 hour / Passive), save, conc (true/false),
+// Quick-overview fields: cast (Action / Magic action / Bonus Action / Reaction / 1 minute / 1 hour / Passive), save, conc (true/false),
+// kind (only for things that are NOT spells: Channel Divinity, Warlock feature, Invocation),
 // ritual (true/false), range, effect (one line), tags (heal, damage, buff, control, utility).
 // Each spell: name, group, meta, look (what it looks like), rules, when, ideas[], says.
 window.SPELL_GROUPS = {
  "Cantrips": "Unlimited casts. They need no slot, so you can always cast one on the same turn as a bonus-action spell.",
  "Level 1": "Cleric slots: 4 × level 1. Pact slots: 2 × level 1, which come back on a Short Rest. Spend pact slots first.",
  "Level 2–3": "Cleric slots: 3 × level 2, 2 × level 3. The level 3 slots are your most precious resource: Spirit Guardians, Mass Healing Word and Revivify all compete for them.",
- "Channel Divinity & features": "**Channel Divinity: 2 uses.** You regain **1** use on a Short Rest and all on a Long Rest. (The MapTool short-rest button refills both, so take one back with *Restore a Slot / Use*.) None of these are spells, so they don't count against the one-slot-per-turn rule. Use one with your action and cast a bonus-action spell on the same turn."
+ "Channel Divinity & features (not spells)": "These are not spells. Channel Divinity options use a Magic action and a Channel Divinity use, not a spell slot, so they never count toward the one-slot-per-turn rule and need no components. **Channel Divinity: 2 uses.** You regain **1** use on a Short Rest and all on a Long Rest. (The MapTool short-rest button refills both, so take one back with *Restore a Slot / Use*.) None of these are spells, so they don't count against the one-slot-per-turn rule. Use one with your action and cast a bonus-action spell on the same turn."
 };
 window.SPELLS = [
  {
@@ -244,7 +245,8 @@ window.SPELLS = [
   "ideas": [
    "Fix a broken key so you can use it.",
    "Repair a torn map or a ripped letter so you can read it, then use Comprehend Languages on it.",
-   "Patch the lantern or your shield strap after a rough fight."
+   "Patch the lantern or your shield strap after a rough fight.",
+   "Casting it takes 1 minute or longer, so you take the Magic action every turn and must keep Concentration while casting. It ends Spirit Guardians, Bless or Hex."
   ]
  },
  {
@@ -452,7 +454,8 @@ window.SPELLS = [
    "House call: deliver Cure Wounds or Inflict Wounds from up to 100 ft away.",
    "Scout ahead: share its senses and look down the corridor before the party walks in.",
    "Help action: it can give an ally Advantage on an attack.",
-   "Dismiss it into its pocket dimension before area attacks hit it."
+   "Dismiss it into its pocket dimension before area attacks hit it.",
+   "Casting it takes 1 minute or longer, so you take the Magic action every turn and must keep Concentration while casting. It ends Spirit Guardians, Bless or Hex."
   ]
  },
  {
@@ -545,7 +548,8 @@ window.SPELLS = [
   "says": "Diagnosing object. Cursed. Do not put it on. You put it on.",
   "ideas": [
    "Touch a person to see which spells are on them, such as a charm or a curse.",
-   "Combine it with Detect Magic: find the magic item, then identify it."
+   "Combine it with Detect Magic: find the magic item, then identify it.",
+   "Casting it takes 1 minute or longer, so you take the Magic action every turn and must keep Concentration while casting. It ends Spirit Guardians, Bless or Hex."
   ]
  },
  {
@@ -730,7 +734,8 @@ window.SPELLS = [
    "Gerald, the pack mule: carries loot, the cart, the patients.",
    "Send the skeleton first down trapped corridors.",
    "A sentry at camp while the living sleep (Lazaret doesn't need to, but the others do).",
-   "Recasting every 24 hours costs a level 3 slot. Decide each morning whether Gerald is worth it."
+   "Recasting every 24 hours costs a level 3 slot. Decide each morning whether Gerald is worth it.",
+   "Casting it takes 1 minute or longer, so you take the Magic action every turn and must keep Concentration while casting. It ends Spirit Guardians, Bless or Hex."
   ]
  },
  {
@@ -758,8 +763,8 @@ window.SPELLS = [
  },
  {
   "name": "Divine Spark",
-  "group": "Channel Divinity & features",
-  "cast": "Action",
+  "group": "Channel Divinity & features (not spells)",
+  "cast": "Magic action",
   "save": "CON save DC 15 (half) to harm",
   "conc": false,
   "ritual": false,
@@ -775,14 +780,15 @@ window.SPELLS = [
   "when": "You need a second heal on the same turn as Healing Word, or a bit of guaranteed damage.",
   "says": "Dispensing spark. Heal or harm. I will decide after reading your chart.",
   "ideas": [
-   "Healing Word (bonus action, slot) on one ally plus Divine Spark (action) on another: two heals in one turn without breaking the slot rule.",
+   "Healing Word (bonus action, slot) on one ally plus Divine Spark (Magic action, not a spell) on another: two heals in one turn without breaking the slot rule.",
    "Damage a target with a high Armor Class. It's a Constitution save, so armour doesn't help."
-  ]
+  ],
+  "kind": "Channel Divinity"
  },
  {
   "name": "Turn Undead",
-  "group": "Channel Divinity & features",
-  "cast": "Action",
+  "group": "Channel Divinity & features (not spells)",
+  "cast": "Magic action",
   "save": "WIS save DC 15",
   "conc": false,
   "ritual": false,
@@ -800,13 +806,14 @@ window.SPELLS = [
    "Take the minions out of the fight, then focus the necromancer or the big one.",
    "Turned undead flee. Turn them out of a doorway, then close it (Thaumaturgy can slam it).",
    "Watch out: Spirit Guardians, area spells and your allies' attacks end the Turn on a creature they damage."
-  ]
+  ],
+  "kind": "Channel Divinity"
  },
  {
   "name": "Sear Undead",
-  "group": "Channel Divinity & features",
-  "cast": "Action",
-  "save": "WIS save DC 15 (with Turn)",
+  "group": "Channel Divinity & features (not spells)",
+  "cast": "Magic action",
+  "save": "WIS save DC 15 (part of Turn Undead)",
   "conc": false,
   "ritual": false,
   "range": "30 ft",
@@ -821,12 +828,13 @@ window.SPELLS = [
   "says": "Your warranty has expired. Incinerating.",
   "ideas": [
    "Every failed save takes about 18 damage and is still out of the fight. Against a horde of zombies and skeletons, that alone can finish many of them."
-  ]
+  ],
+  "kind": "Channel Divinity"
  },
  {
   "name": "Preserve Life",
-  "group": "Channel Divinity & features",
-  "cast": "Action",
+  "group": "Channel Divinity & features (not spells)",
+  "cast": "Magic action",
   "save": "",
   "conc": false,
   "ritual": false,
@@ -842,11 +850,12 @@ window.SPELLS = [
   "says": "Distributing twenty-five health. Portions are based on need. Not on volume of screaming.",
   "ideas": [
    "Pair it with Mass Healing Word on the same turn (Code Blue). Preserve Life tops everyone up to about half, and Mass Healing Word adds about 14 each on top."
-  ]
+  ],
+  "kind": "Channel Divinity"
  },
  {
   "name": "Magical Cunning",
-  "group": "Channel Divinity & features",
+  "group": "Channel Divinity & features (not spells)",
   "cast": "1 minute",
   "save": "",
   "conc": false,
@@ -861,11 +870,12 @@ window.SPELLS = [
   "rules": "Regain expended Pact Magic slots up to half your maximum, rounded up. That's **1 pact slot**.",
   "when": "After a fight, when there's no time for a Short Rest. One minute is enough to get Armor of Agathys back for the next door.",
   "says": "Recharging. One minute. Do not unplug me. The Choir is negotiating.",
-  "ideas": []
+  "ideas": [],
+  "kind": "Warlock feature"
  },
  {
   "name": "Eldritch Mind",
-  "group": "Channel Divinity & features",
+  "group": "Channel Divinity & features (not spells)",
   "cast": "Passive",
   "save": "",
   "conc": false,
@@ -880,6 +890,7 @@ window.SPELLS = [
   "rules": "You have **Advantage on Constitution saves to keep Concentration**. Together with Constitution 16 (+3), your Spirit Guardians, Bless or Hex will rarely drop.",
   "when": "",
   "says": "",
-  "ideas": []
+  "ideas": [],
+  "kind": "Invocation"
  }
 ];

@@ -5,7 +5,10 @@ window.PLAYBOOK = {
 
 ## The four rules that shape every turn
 
-1. **One spell slot per turn.** You can spend only one spell slot on your turn (2024 rule). Healing Word (bonus action) plus Guiding Bolt (action) is **not allowed**. Healing Word plus a **cantrip**, **Divine Spark**, **Turn Undead** or **Preserve Life** is fine, because none of those use a slot. Reactions on other creatures' turns (Hellish Rebuke) are separate.
+1. **One action, one Bonus Action, one spell slot.** Each turn you get one **action** and one **Bonus Action**. A spell with a casting time of "Action" uses your action (the *Magic action*). A spell with a casting time of "Bonus Action" (Healing Word, Hex, Sanctuary) uses your **Bonus Action**, not your action. On top of that, you can spend only **one spell slot** per turn (2024 rule).
+   - **Allowed:** Healing Word (Bonus Action, 1 slot) + **Divine Spark**, **Turn Undead** or **Preserve Life** (Magic action, *not a spell*, no slot) or a **cantrip** (action, no slot). That's one slot in total.
+   - **Not allowed:** Healing Word (Bonus Action, slot) + Guiding Bolt (action, slot). That's two slots.
+   - Reactions on other creatures' turns (Hellish Rebuke) are separate.
 2. **One Concentration spell at a time.** Spirit Guardians, Bless, Hex, Guidance, Friends and Detect Magic all use Concentration. Casting a new one ends the old one.
 3. **Any slot casts any of your spells.** Pact slots can cast Cleric spells, and Cleric slots can cast Warlock spells. A level 3 Cleric slot makes Armor of Agathys 15/15.
 4. **Pact slots come back on a Short Rest; Cleric slots don't.** Spend pact slots first, on Hex, Armor of Agathys, Healing Word or Hellish Rebuke.
@@ -83,7 +86,11 @@ Cast **Guiding Bolt** right before your hardest-hitting ally's turn. 4d6 Radiant
 
 *Cost: 1 pact slot + 1 Channel Divinity*
 
-**Healing Word** (BA, pact slot) on the ally at 0 HP, plus **Divine Spark** (action, not a spell) to heal a second ally, or to hit an enemy for 1d8 + 4. You get two heals in one turn and stay within the slot rule.
+| Bonus Action | Action (Magic action) | Slots spent |
+|---|---|---|
+| **Healing Word** (pact slot) on the ally at 0 HP | **Divine Spark** (Channel Divinity, not a spell) to heal a second ally, or to hit an enemy for 1d8 + 4 | 1 |
+
+Healing Word uses your Bonus Action and Divine Spark uses your action, so you heal twice in one turn while spending only one slot.
 
 ## 7. Code Blue (party collapsing)
 
@@ -184,7 +191,7 @@ Use cantrips (**Toll the Dead**), **Divine Spark** if you have Channel Divinity 
 
 Lazaret raises undead with **Animate Dead** (level 3, already prepared). The rules (2024):
 
-- **Casting:** 1 minute, range 10 ft. Material: a drop of blood, a piece of flesh and a pinch of bone dust.
+- **Casting:** 1 minute, range 10 ft. Material: a drop of blood, a piece of flesh and a pinch of bone dust. A 1-minute casting means taking the Magic action every turn **while keeping Concentration**, so **casting it ends Spirit Guardians, Bless or Hex**. Raise your undead before or after a fight, not during one.
 - **Target:** a pile of bones becomes a **Skeleton**; the corpse of a Small or Medium Humanoid becomes a **Zombie**. One per level 3 slot.
 - **Commanding:** on each of your turns, use a **Bonus Action** to command any of them within **60 ft**. With several, you give them all the same order. You decide their action and movement, or give a general order such as "guard this corridor". **With no orders, they take the Dodge action and only move to avoid harm.** Once ordered, they keep at it until the task is done.
 - **Control lasts 24 hours.** After that they **stop obeying**. To keep them, cast Animate Dead on them again before the 24 hours run out. That cast reasserts control over **up to four** instead of making a new one.

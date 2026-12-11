@@ -13,7 +13,7 @@
 <input class="search" id="q" type="search" placeholder="Search spells, effects, ideas… (e.g. undead, heal)" autocomplete="off">
 <div class="lz-toc" id="filters" aria-label="Filter by type"></div>
 <div class="lz-toc" id="groups" aria-label="Filter by level"></div>
-<div class="legend"><span class="b b-action">Action</span><span class="b b-bonus">Bonus</span><span class="b b-reaction">Reaction</span><span class="b b-long">1 min+ / ritual</span><span class="b b-conc">Conc.</span><span class="b b-save">Save / attack</span></div>
+<div class="legend"><span class="b b-action">Action (spell)</span><span class="b b-magic">Magic action (not a spell)</span><span class="b b-bonus">Bonus</span><span class="b b-reaction">Reaction</span><span class="b b-long">1 min+ / ritual</span><span class="b b-conc">Conc.</span><span class="b b-save">Save / attack</span></div>
 <div id="list"></div>
 </main>
 <script src="app/page.js"></script><script src="app/spells.js"></script>
@@ -26,7 +26,8 @@ const pv = new URLSearchParams(location.search).get('view'); if (pv === 'table' 
 // Quick filters: which spells count for each chip.
 const FILTERS = {
   'All': () => true,
-  'Action': s => s.cast === 'Action',
+  'Action': s => s.cast === 'Action' || s.cast === 'Magic action',
+  'Not spells': s => !!s.kind,
   'Bonus action': s => s.cast === 'Bonus Action',
   'Reaction': s => s.cast === 'Reaction',
   'Out of combat': s => /minute|hour/.test(s.cast) || s.ritual,
@@ -54,10 +55,11 @@ function setView(v){
 document.getElementById('v-cards').onclick = () => setView('cards');
 document.getElementById('v-table').onclick = () => setView('table');
 
-function castClass(c){ return c === 'Action' ? 'b-action' : c === 'Bonus Action' ? 'b-bonus' : c === 'Reaction' ? 'b-reaction' : 'b-long'; }
+function castClass(c){ return c === 'Magic action' ? 'b-magic' : c === 'Action' ? 'b-action' : c === 'Bonus Action' ? 'b-bonus' : c === 'Reaction' ? 'b-reaction' : 'b-long'; }
 function castShort(c){ return c === 'Bonus Action' ? 'Bonus' : c; }
 function badges(s){
   return `<span class="b ${castClass(s.cast)}">${esc(castShort(s.cast))}</span>`
+    + (s.kind ? `<span class="b b-feature">Not a spell · ${esc(s.kind)}</span>` : '')
     + (s.ritual ? '<span class="b b-long">Ritual</span>' : '')
     + (s.conc ? '<span class="b b-conc">Conc.</span>' : '')
     + (s.save ? `<span class="b b-save">${esc(s.save)}</span>` : '')
@@ -75,12 +77,12 @@ function card(s){
   const say = d.querySelector('.says'); if (say) say.onclick = () => copy(s.says);
   return d;
 }
-function lvl(s){ return s.group === 'Cantrips' ? '0' : s.group === 'Level 1' ? '1' : s.group.startsWith('Level 2') ? (/^Level 3/.test(s.meta) ? '3' : '2') : 'CD'; }
+function lvl(s){ if (s.kind) return s.kind === 'Channel Divinity' ? 'CD' : '–'; return s.group === 'Cantrips' ? '0' : s.group === 'Level 1' ? '1' : s.group.startsWith('Level 2') ? (/^Level 3/.test(s.meta) ? '3' : '2') : 'CD'; }
 function table(items){
   const w = document.createElement('div'); w.className = 'ovwrap';
   w.innerHTML = `<table class="ov"><thead><tr><th>Spell</th><th>Lvl</th><th>Cast</th><th>Save / attack</th><th>Conc</th><th>Range</th><th>Effect</th></tr></thead><tbody>${
     items.map(s => `<tr><td><a href="#${slug(s.name)}" data-go="${slug(s.name)}">${esc(s.name)}</a></td><td>${lvl(s)}</td>
-      <td><span class="b ${castClass(s.cast)}">${esc(castShort(s.cast))}</span>${s.ritual ? ' <span class="b b-long">R</span>' : ''}</td>
+      <td><span class="b ${castClass(s.cast)}">${esc(castShort(s.cast))}</span>${s.ritual ? ' <span class="b b-long">R</span>' : ''}${s.kind ? ' <span class="b b-feature">Not a spell</span>' : ''}</td>
       <td>${esc(s.save) || '–'}</td><td>${s.conc ? '<span class="b b-conc">C</span>' : ''}</td><td>${esc(s.range)}</td><td>${esc(s.effect)}</td></tr>`).join('')
   }</tbody></table>`;
   w.querySelectorAll('[data-go]').forEach(a => a.onclick = e => { e.preventDefault(); setView('cards'); const t = document.getElementById(a.dataset.go); if (t){ t.open = true; t.scrollIntoView(); } });
