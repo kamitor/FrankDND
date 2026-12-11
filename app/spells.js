@@ -8,7 +8,8 @@
 window.SPELL_GROUPS = {
  "Cantrips": "Unlimited casts. They need no slot, so you can always cast one on the same turn as a bonus-action spell.",
  "Level 1": "Cleric slots: 4 × level 1. Pact slots: 2 × level 1, which come back on a Short Rest. Spend pact slots first.",
- "Level 2–3": "Cleric slots: 3 × level 2, 2 × level 3. The level 3 slots are your most precious resource: Spirit Guardians, Mass Healing Word and Revivify all compete for them.",
+ "Level 2": "Cleric slots: 3 × level 2.",
+ "Level 3": "Cleric slots: 2 × level 3. These are your most precious resource: Spirit Guardians, Mass Healing Word, Revivify and Animate Dead all compete for them.",
  "Channel Divinity & features (not spells)": "These are not spells. Channel Divinity options use a Magic action and a Channel Divinity use, not a spell slot, so they never count toward the one-slot-per-turn rule and need no components. **Channel Divinity: 2 uses.** You regain **1** use on a Short Rest and all on a Long Rest. (The MapTool short-rest button refills both, so take one back with *Restore a Slot / Use*.) None of these are spells, so they don't count against the one-slot-per-turn rule. Use one with your action and cast a bonus-action spell on the same turn."
 };
 window.SPELLS = [
@@ -1006,7 +1007,7 @@ window.SPELLS = [
  },
  {
   "name": "Aid",
-  "group": "Level 2–3",
+  "group": "Level 2",
   "cast": "Action",
   "save": "",
   "conc": false,
@@ -1054,7 +1055,7 @@ window.SPELLS = [
  },
  {
   "name": "Lesser Restoration",
-  "group": "Level 2–3",
+  "group": "Level 2",
   "cast": "Bonus Action",
   "save": "",
   "conc": false,
@@ -1087,7 +1088,7 @@ window.SPELLS = [
  },
  {
   "name": "Gentle Repose",
-  "group": "Level 2–3",
+  "group": "Level 2",
   "cast": "Action",
   "save": "",
   "conc": false,
@@ -1122,7 +1123,7 @@ window.SPELLS = [
  },
  {
   "name": "Spirit Guardians",
-  "group": "Level 2–3",
+  "group": "Level 3",
   "cast": "Action",
   "save": "WIS save DC 15 (half)",
   "conc": true,
@@ -1165,7 +1166,7 @@ window.SPELLS = [
  },
  {
   "name": "Mass Healing Word",
-  "group": "Level 2–3",
+  "group": "Level 3",
   "cast": "Bonus Action",
   "save": "",
   "conc": false,
@@ -1206,7 +1207,7 @@ window.SPELLS = [
  },
  {
   "name": "Revivify",
-  "group": "Level 2–3",
+  "group": "Level 3",
   "cast": "Action",
   "save": "",
   "conc": false,
@@ -1241,7 +1242,7 @@ window.SPELLS = [
  },
  {
   "name": "Animate Dead",
-  "group": "Level 2–3",
+  "group": "Level 3",
   "cast": "1 minute",
   "save": "",
   "conc": false,
@@ -1285,7 +1286,7 @@ window.SPELLS = [
  },
  {
   "name": "Speak with Dead",
-  "group": "Level 2–3",
+  "group": "Level 3",
   "cast": "Action",
   "save": "",
   "conc": false,

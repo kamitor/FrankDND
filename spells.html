@@ -92,7 +92,7 @@ function card(s){
   const say = d.querySelector('.says'); if (say) say.onclick = () => copy(s.says);
   return d;
 }
-function lvl(s){ if (s.kind) return s.kind === 'Channel Divinity' ? 'CD' : '–'; return s.group === 'Cantrips' ? '0' : s.group === 'Level 1' ? '1' : s.group.startsWith('Level 2') ? (/^Level 3/.test(s.meta) ? '3' : '2') : 'CD'; }
+function lvl(s){ if (s.kind) return s.kind === 'Channel Divinity' ? 'CD' : '–'; return s.group === 'Cantrips' ? '0' : (/^Level (\d)/.exec(s.group) || [, '?'])[1]; }
 function table(items){
   const w = document.createElement('div'); w.className = 'ovwrap';
   w.innerHTML = `<table class="ov"><thead><tr><th>Spell</th><th>Lvl</th><th>Cast</th><th>Save / attack</th><th>Conc</th><th>Range</th><th>Effect</th></tr></thead><tbody>${
