@@ -11,7 +11,7 @@ window.SPELL_GROUPS = {
  "Level 1": "Cleric slots: 4 × level 1. Pact slots: 2 × level 1, which come back on a Short Rest. Spend pact slots first.",
  "Level 2": "Cleric slots: 3 × level 2.",
  "Level 3": "Cleric slots: 2 × level 3. These are your most precious resource: Spirit Guardians, Mass Healing Word, Revivify and Animate Dead all compete for them.",
- "Channel Divinity & features (not spells)": "These are not spells. Channel Divinity options use a Magic action and a Channel Divinity use, not a spell slot, so they never count toward the one-slot-per-turn rule and need no components. **Channel Divinity: 2 uses.** You regain **1** use on a Short Rest and all on a Long Rest. (The MapTool short-rest button refills both, so take one back with *Restore a Slot / Use*.) None of these are spells, so they don't count against the one-slot-per-turn rule. Use one with your action and cast a bonus-action spell on the same turn."
+ "Class features & rules (not spells)": "These are not spells. Channel Divinity options use a Magic action and a Channel Divinity use, not a spell slot, so they never count toward the one-slot-per-turn rule and need no components. Warlock features, invocations, Magic Initiate and the Ritual rule are listed here too, with their official text."
 };
 window.SPELLS = [
  {
@@ -1481,7 +1481,7 @@ window.SPELLS = [
  },
  {
   "name": "Divine Spark",
-  "group": "Channel Divinity & features (not spells)",
+  "group": "Class features & rules (not spells)",
   "cast": "Magic action",
   "save": "CON save DC 15 (half) to harm",
   "conc": false,
@@ -1527,7 +1527,7 @@ window.SPELLS = [
  },
  {
   "name": "Turn Undead",
-  "group": "Channel Divinity & features (not spells)",
+  "group": "Class features & rules (not spells)",
   "cast": "Magic action",
   "save": "WIS save DC 15",
   "conc": false,
@@ -1563,7 +1563,7 @@ window.SPELLS = [
  },
  {
   "name": "Sear Undead",
-  "group": "Channel Divinity & features (not spells)",
+  "group": "Class features & rules (not spells)",
   "cast": "Magic action",
   "save": "WIS save DC 15 (part of Turn Undead)",
   "conc": false,
@@ -1603,7 +1603,7 @@ window.SPELLS = [
  },
  {
   "name": "Preserve Life",
-  "group": "Channel Divinity & features (not spells)",
+  "group": "Class features & rules (not spells)",
   "cast": "Magic action",
   "save": "",
   "conc": false,
@@ -1643,7 +1643,7 @@ window.SPELLS = [
  },
  {
   "name": "Magical Cunning",
-  "group": "Channel Divinity & features (not spells)",
+  "group": "Class features & rules (not spells)",
   "cast": "1 minute",
   "save": "",
   "conc": false,
@@ -1670,7 +1670,7 @@ window.SPELLS = [
  },
  {
   "name": "Eldritch Mind",
-  "group": "Channel Divinity & features (not spells)",
+  "group": "Class features & rules (not spells)",
   "cast": "Passive",
   "save": "",
   "conc": false,
@@ -1692,6 +1692,199 @@ window.SPELLS = [
    "type": "Eldritch Invocation",
    "text": [
     "You have Advantage on Constitution saving throws that you make to maintain Concentration."
+   ]
+  }
+ },
+ {
+  "group": "Class features & rules (not spells)",
+  "conc": false,
+  "ritual": false,
+  "save": "",
+  "range": "Self",
+  "tags": [
+   "utility"
+  ],
+  "ideas": [
+   "Pact slots can also cast your Cleric spells (see the slot rules on the Rules tab), so a pact slot is a free level 1 Healing Word, Bless or Guiding Bolt every Short Rest.",
+   "Whenever you gain a Warlock level, you can swap one prepared Warlock spell for another.",
+   "A Book of Shadows or an Arcane Focus works as your Warlock spellcasting focus."
+  ],
+  "name": "Pact Magic",
+  "kind": "Warlock feature",
+  "cast": "Passive",
+  "effect": "2 level 1 slots (Short Rest), 2 cantrips, 3 prepared spells, Charisma",
+  "meta": "Warlock level 1 feature",
+  "rules": "Your Warlock spellcasting. At Warlock 2 you have 2 Warlock cantrips (Eldritch Blast, Friends), 3 prepared Warlock spells (Armor of Agathys, Hex, Hellish Rebuke) and 2 spell slots, all level 1, which come back on a Short or Long Rest. Warlock spells use Charisma: save DC 12, attack +4.",
+  "when": "Every Short Rest: your pact slots refill, so spend them freely before one.",
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Warlock level 1 feature",
+   "text": [
+    "Through occult ceremony, you have formed a pact with a mysterious entity to gain magical powers. The entity is a voice in the shadows—its identity unclear—but its boon to you is concrete: the ability to cast spells. See “Spells” for the rules on spellcasting. The information below details how you use those rules with Warlock spells, which appear in the Warlock spell list later in the class’s description.",
+    "**Cantrips.** You know two Warlock cantrips of your choice. Eldritch Blast and Prestidigitation are recommended. Whenever you gain a Warlock level, you can replace one of your cantrips from this feature with another Warlock cantrip of your choice.",
+    "When you reach Warlock levels 4 and 10, you learn another Warlock cantrip of your choice, as shown in the Cantrips column of the Warlock Features table.",
+    "**Spell Slots.** The Warlock Features table shows how many spell slots you have to cast your Warlock spells of levels 1–5. The table also shows the level of those slots, all of which are the same level. You regain all expended Pact Magic spell slots when you finish a Short or Long Rest.",
+    "For example, when you’re a level 5 Warlock, you have two level 3 spell slots. To cast the level 1 spell Charm Person, you must spend one of those slots, and you cast it as a level 3 spell.",
+    "**Prepared Spells of Level 1+.** You prepare the list of level 1+ spells that are available for you to cast with this feature. To start, choose two level 1 Warlock spells. Charm Person and Hex are recommended.",
+    "The number of spells on your list increases as you gain Warlock levels, as shown in the Prepared Spells column of the Warlock Features table. Whenever that number increases, choose additional Warlock spells until the number of spells on your list matches the number in the table. The chosen spells must be of a level no higher than what’s shown in the table’s Slot Level column for your level. When you reach level 6, for example, you learn a new Warlock spell, which can be of levels 1–3.",
+    "If another Warlock feature gives you spells that you always have prepared, those spells don’t count against the number of spells you can prepare with this feature, but those spells otherwise count as Warlock spells for you.",
+    "**Changing Your Prepared Spells.** Whenever you gain a Warlock level, you can replace one spell on your list with another Warlock spell of an eligible level.",
+    "**Spellcasting Ability.** Charisma is the spellcasting ability for your Warlock spells.",
+    "**Spellcasting Focus.** You can use an Arcane Focus as a Spellcasting Focus for your Warlock spells."
+   ]
+  }
+ },
+ {
+  "group": "Class features & rules (not spells)",
+  "conc": false,
+  "ritual": false,
+  "save": "",
+  "range": "Self",
+  "tags": [
+   "utility"
+  ],
+  "ideas": [
+   "Eldritch Mind is the one that keeps Spirit Guardians up (Advantage on Concentration saves).",
+   "Agonizing Blast only adds +1 because your Charisma is 13. It adds 2 damage per turn when both beams hit."
+  ],
+  "name": "Eldritch Invocations",
+  "kind": "Warlock feature",
+  "cast": "Passive",
+  "effect": "3 invocations: Pact of the Tome, Agonizing Blast, Eldritch Mind",
+  "meta": "Warlock level 1 feature (3 invocations at Warlock 2)",
+  "rules": "You get 3 invocations at Warlock 2. Lazaret has Pact of the Tome, Agonizing Blast and Eldritch Mind. Whenever you gain a Warlock level, you can swap one for another you qualify for.",
+  "when": "At level-up: check whether a different invocation suits the party better.",
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Warlock level 1 feature",
+   "text": [
+    "You have unearthed Eldritch Invocations, pieces of forbidden knowledge that imbue you with an abiding magical ability or other lessons. You gain one invocation of your choice, such as Pact of the Tome. Invocations are described in the “Eldritch Invocation Options” section later in this class’s description.",
+    "**Prerequisites.** If an invocation has a prerequisite, you must meet it to learn that invocation. For example, if an invocation requires you to be a level 5+ Warlock, you can select the invocation once you reach Warlock level 5.",
+    "**Replacing and Gaining Invocations.** Whenever you gain a Warlock level, you can replace one of your invocations with another one for which you qualify. You can’t replace an invocation if it’s a prerequisite for another invocation that you have.",
+    "When you gain certain Warlock levels, you gain more invocations of your choice, as shown in the Invocations column of the Warlock Features table. You can’t pick the same invocation more than once unless its description says otherwise."
+   ]
+  }
+ },
+ {
+  "group": "Class features & rules (not spells)",
+  "conc": false,
+  "ritual": false,
+  "save": "",
+  "range": "Self",
+  "tags": [
+   "utility"
+  ],
+  "ideas": [
+   "The spells are chosen \"when the book appears\", and a new book can be conjured at the end of any Short or Long Rest. Read literally, that lets you swap the book's spells on a rest. Confirm with your DM.",
+   "The rituals can come from any class's list but must be level 1 Ritual spells you don't already have prepared. In the SRD: Alarm, Comprehend Languages, Detect Poison and Disease, Floating Disk, Identify, Illusory Script, Purify Food and Drink, Speak with Animals, Unseen Servant. Not Detect Magic or Find Familiar, which you already have prepared.",
+   "Unseen Servant (a ritual) is a free invisible orderly to fetch, carry and clean for the clinic.",
+   "Don't lose the book: its spells are only prepared while it's on your person."
+  ],
+  "name": "Pact of the Tome",
+  "kind": "Invocation",
+  "cast": "Passive",
+  "effect": "Book of Shadows: 3 cantrips + 2 level 1 rituals, as Warlock spells",
+  "meta": "Eldritch Invocation",
+  "rules": "At the end of a Short or Long Rest you conjure a Book of Shadows. While it is on you, its 3 cantrips and 2 level 1 Ritual spells are prepared and count as Warlock spells (Charisma). Lazaret's book: Prestidigitation, Mending, Message, plus Identify and Comprehend Languages. The book is also a spellcasting focus.",
+  "when": "Out of combat: the two rituals cost no slot when cast as Rituals.",
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Eldritch Invocation",
+   "text": [
+    "Stitching together strands of shadow, you conjure forth a book in your hand at the end of a Short or Long Rest. This Book of Shadows (you determine its appearance) contains eldritch magic that only you can access, granting you the benefits below. The book disappears if you conjure another book with this feature or if you die.",
+    "**Cantrips and Rituals.** When the book appears, choose three cantrips, and choose two level 1 spells that have the Ritual tag. The spells can be from any class’s spell list, and they must be spells you don’t already have prepared. While the book is on your person, you have the chosen spells prepared, and they function as Warlock spells for you.",
+    "**Spellcasting Focus.** You can use the book as a Spellcasting Focus."
+   ]
+  }
+ },
+ {
+  "group": "Class features & rules (not spells)",
+  "conc": false,
+  "ritual": false,
+  "save": "",
+  "range": "Self",
+  "tags": [
+   "damage"
+  ],
+  "ideas": [
+   "It's already included in the Eldritch Blast numbers on this page.",
+   "If your Charisma ever rises, this grows with it. Wisdom doesn't affect it."
+  ],
+  "name": "Agonizing Blast",
+  "kind": "Invocation",
+  "cast": "Passive",
+  "effect": "+1 (Charisma) to each Eldritch Blast beam",
+  "meta": "Eldritch Invocation · Prerequisite: Level 2+ Warlock, a Warlock cantrip that deals damage",
+  "rules": "Chosen cantrip: Eldritch Blast. Add your Charisma modifier (+1) to its damage rolls, so each beam deals 1d10 + 1.",
+  "when": "Every Eldritch Blast.",
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Eldritch Invocation · Prerequisite: Level 2+ Warlock, a Warlock Cantrip That Deals Damage",
+   "text": [
+    "Choose one of your known Warlock cantrips that deals damage. You can add your Charisma modifier to that spell’s damage rolls.",
+    "**Repeatable.** You can gain this invocation more than once. Each time you do so, choose a different eligible cantrip."
+   ]
+  }
+ },
+ {
+  "group": "Class features & rules (not spells)",
+  "conc": false,
+  "ritual": false,
+  "save": "",
+  "range": "Self",
+  "tags": [
+   "utility"
+  ],
+  "ideas": [
+   "Because Find Familiar is always prepared, you can cast it as a Ritual (1 hour + 10 minutes) whenever the free cast is used up."
+  ],
+  "name": "Magic Initiate",
+  "kind": "Feat (Sage background)",
+  "cast": "Passive",
+  "effect": "Minor Illusion, Mage Hand, Find Familiar (free 1/Long Rest), Wisdom",
+  "meta": "Origin feat · Wizard list · Wisdom",
+  "rules": "From the Sage background. Lazaret chose the Wizard list and Wisdom: the cantrips Minor Illusion and Mage Hand, and Find Familiar, which is always prepared and can be cast once per Long Rest without a slot (or with any slot). These spells use Wisdom: DC 15, +7.",
+  "when": "Find Familiar: use the free cast first, then cast it as a Ritual so it costs no slot.",
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Origin Feat",
+   "text": [
+    "You gain the following benefits.",
+    "**Two Cantrips.** You learn two cantrips of your choice from the Cleric, Druid, or Wizard spell list. Intelligence, Wisdom, or Charisma is your spellcasting ability for this feat’s spells (choose when you select this feat).",
+    "**Level 1 Spell.** Choose a level 1 spell from the same list you selected for this feat’s cantrips. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have.",
+    "**Spell Change.** Whenever you gain a new level, you can replace one of the spells you chose for this feat with a different spell of the same level from the chosen spell list.",
+    "**Repeatable.** You can take this feat more than once, but you must choose a different spell list each time."
+   ]
+  }
+ },
+ {
+  "group": "Class features & rules (not spells)",
+  "conc": false,
+  "ritual": true,
+  "save": "",
+  "range": "Self",
+  "tags": [
+   "utility"
+  ],
+  "ideas": [
+   "A Ritual takes 10 minutes or more to cast, and the long-casting rule means you must keep Concentration the whole time. Ritual casting ends Spirit Guardians, Bless or Hex.",
+   "Gentle Repose as a Ritual is too slow to save a body mid-fight, but fine afterwards: the corpse doesn't rot while you cast.",
+   "Identify still needs its 100 gp pearl as a Ritual (it isn't consumed). Gentle Repose still uses up 2 copper pieces.",
+   "Cast Detect Magic as a Ritual before entering a room. Its 10-minute duration starts when the ritual finishes."
+  ],
+  "name": "Ritual casting",
+  "kind": "Rule",
+  "cast": "Passive",
+  "effect": "+10 minutes, no slot: Detect Magic, Find Familiar, Identify, Comprehend Languages, Gentle Repose",
+  "meta": "Spellcasting rule",
+  "rules": "A prepared spell with the Ritual tag can be cast as a Ritual: it takes 10 minutes longer and costs no spell slot, but can't be upcast. Lazaret's rituals: Detect Magic and Gentle Repose (Cleric), Find Familiar (Magic Initiate), Identify and Comprehend Languages (Book of Shadows). Speak with Dead, Animate Dead and Revivify are not rituals.",
+  "when": "Any time you have 10 spare minutes and the spell doesn't need to be upcast.",
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Rules Glossary: Ritual · Spells: Casting without Slots",
+   "text": [
+    "If you have a spell prepared that has the Ritual tag, you can cast that spell as a Ritual. The Ritual version of a spell takes 10 minutes longer to cast than normal. It also doesn’t expend a spell slot, which means the ritual version of a spell can’t be cast at a higher level. See also “Spells.”",
+    "**Rituals.** Certain spells have the Ritual tag in the Casting Time entry. Such a spell can be cast following the normal rules for spellcasting, or it can be cast as a Ritual. The Ritual version of a spell takes 10 minutes longer to cast than normal, but it doesn’t expend a spell slot. To cast a spell as a Ritual, a spellcaster must have it prepared."
    ]
   }
  }

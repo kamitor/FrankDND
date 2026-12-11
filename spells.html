@@ -34,6 +34,7 @@ const FILTERS = {
   'Out of combat': s => /minute|hour/.test(s.cast) || s.ritual,
   'Pact slot OK': s => s.slots && s.slots.tag === 'Pact or Cleric',
   'Cleric slot only': s => s.slots && /^Cleric/.test(s.slots.tag),
+  'Rituals': s => s.ritual,
   'Concentration': s => s.conc,
   'Heals': s => s.tags.includes('heal'),
   'Damage': s => s.tags.includes('damage'),
