@@ -132,6 +132,20 @@ An ally is at 0 HP and enemies keep hitting the body. **Sanctuary** (BA) on them
 *Cost: Animate Dead, already running*
 
 Send the skeleton or zombie first down suspicious corridors. Use **Mage Hand** for levers and chests within 30 ft, and **Detect Magic** (ritual) on anything that glows.
+
+## 15. The Night Shift (undead army)
+
+*Cost: level 3 slots every day (see the Undead army section on Rules & situations) · Concentration: free*
+
+| When | Action | Bonus action | Notes |
+|---|---|---|---|
+| Before the fight | | | Skeletons out front with shortbows, zombies next to you |
+| Round 1 | **Spirit Guardians** | **Command all undead**: "attack whoever I attack" | One Bonus Action gives every undead the same order |
+| Round 2+ | Toll the Dead | (no new order needed) | They keep following the last order until the task is done |
+
+**Why it works.** Animate Dead needs no Concentration, so your undead and Spirit Guardians run together. You choose which creatures Spirit Guardians ignores, so it doesn't hurt your own undead. The skeletons shoot (+5, 1d6 + 3, range 80/320 ft) while the zombies block the way to you.
+
+**Watch out.** Commanding takes your Bonus Action, so on that turn you can't cast Healing Word, Hex or Armor of Agathys. Give a lasting order before the fight so you don't have to re-command every round. Tell the table which tokens are yours, because an ally's Turn Undead or area spell can hit them.
 `,
   situations: String.raw`# Situations
 
@@ -166,6 +180,48 @@ Have **Armor of Agathys** up beforehand (upcast it if you can) and keep **Hellis
 
 Use cantrips (**Toll the Dead**), **Divine Spark** if you have Channel Divinity left, and **Magical Cunning** for one pact slot after the fight. Ask the party for a Short Rest, which brings back both pact slots and 1 Channel Divinity.
 
+## Building an undead army
+
+Lazaret raises undead with **Animate Dead** (level 3, already prepared). The rules (2024):
+
+- **Casting:** 1 minute, range 10 ft. Material: a drop of blood, a piece of flesh and a pinch of bone dust.
+- **Target:** a pile of bones becomes a **Skeleton**; the corpse of a Small or Medium Humanoid becomes a **Zombie**. One per level 3 slot.
+- **Commanding:** on each of your turns, use a **Bonus Action** to command any of them within **60 ft**. With several, you give them all the same order. You decide their action and movement, or give a general order such as "guard this corridor". **With no orders, they take the Dodge action and only move to avoid harm.** Once ordered, they keep at it until the task is done.
+- **Control lasts 24 hours.** After that they **stop obeying**. To keep them, cast Animate Dead on them again before the 24 hours run out. That cast reasserts control over **up to four** instead of making a new one.
+
+### The daily routine (2 level 3 slots)
+
+| Day | Slot 1 | Slot 2 | Undead under control |
+|---|---|---|---|
+| 1 | New undead | New undead | 2 |
+| 2 | Reassert the 2 | New undead | 3 |
+| 3 | Reassert the 3 | New undead | 4 |
+| 4+ | Reassert all 4 | free | 4 |
+
+**The cost:** those are the same slots as **Spirit Guardians**, **Mass Healing Word** and **Revivify**. Building to four uses both level 3 slots for three days, and keeping four costs one level 3 slot every day. Each undead needs its own corpse or pile of bones.
+
+### Skeleton or zombie? (2024 stat blocks)
+
+| | Skeleton | Zombie |
+|---|---|---|
+| AC / HP / Speed | 14 / 13 / 30 ft | 8 / 15 / 20 ft |
+| Attack | Shortsword +5 (1d6 + 3) or **Shortbow +5, 80/320 ft** (1d6 + 3) | Slam +3 (1d8 + 1) |
+| Special | Vulnerable to Bludgeoning | **Undead Fortitude**: when dropped to 0 HP, CON save (DC 5 + damage) to stay at 1 HP, unless the damage is Radiant or a critical hit |
+| Best for | Ranged damage, scouting | Blocking, carrying, soaking hits (Gerald) |
+
+Both are immune to Poison damage and to the Exhaustion and Poisoned conditions, and have Darkvision 60 ft. They understand Common but can't speak.
+
+### Tips
+
+- Collect bones and bodies after fights. **Don't cast Gentle Repose on a body you want to animate later**, because that spell stops it becoming undead.
+- Keep orders simple and lasting: "follow me", "attack whoever I attack", "guard the cart".
+- Ask your DM before building a horde. Openly raising the dead is a story question: towns, temples and maybe the party will react.
+
+### Later levels
+
+- **Cleric 7** (level 4 slots): Animate Dead at level 4 makes or reasserts **2 more** undead per cast (3 new, or 6 reasserted).
+- **Cleric 11** (level 6 slots): **Create Undead** can only be cast at night. It turns up to three Humanoid corpses into **Ghouls**, and needs a 150 gp black onyx per corpse. You command them within **120 ft**, and control again lasts 24 hours. Higher slots make more, and stronger, undead.
+
 ## Social scenes
 
 Use **Guidance** before a skill check, **Friends** for a one-minute exchange you'll walk away from, **Hex (Charisma)** to catch a liar, **Message** to talk privately with allies, and **Comprehend Languages** to listen in.
@@ -184,6 +240,8 @@ All rules summaries follow the **2024 D&D Player's Handbook** and cover only spe
 - <http://dnd2024.wikidot.com/spell:toll-the-dead>
 - <http://dnd2024.wikidot.com/spell:armor-of-agathys>
 - <http://dnd2024.wikidot.com/spell:friends>
+
+The undead army section uses the full 2024 text of **Animate Dead** and **Create Undead** (<http://dnd2024.wikidot.com/spell:animate-dead>, <http://dnd2024.wikidot.com/spell:create-undead>) and the 2024 **Skeleton** and **Zombie** stat blocks (<https://www.dndbeyond.com/sources/dnd/br-2024/creature-stat-blocks>).
 
 **DM calls** are marked in the text, for example whether Gentle Repose extends Revivify's 1-minute window.
 

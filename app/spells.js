@@ -1,4 +1,6 @@
 // Edit freely (also from the GitHub app). Plain text inside the quotes; keep the commas.
+// Quick-overview fields: cast (Action / Bonus Action / Reaction / 1 minute / 1 hour / Passive), save, conc (true/false),
+// ritual (true/false), range, effect (one line), tags (heal, damage, buff, control, utility).
 // Each spell: name, group, meta, look (what it looks like), rules, when, ideas[], says.
 window.SPELL_GROUPS = {
  "Cantrips": "Unlimited casts. They need no slot, so you can always cast one on the same turn as a bonus-action spell.",
@@ -10,6 +12,15 @@ window.SPELLS = [
  {
   "name": "Toll the Dead",
   "group": "Cantrips",
+  "cast": "Action",
+  "save": "WIS save DC 15",
+  "conc": false,
+  "ritual": false,
+  "range": "60 ft",
+  "effect": "2d8 Necrotic (2d12 if wounded)",
+  "tags": [
+   "damage"
+  ],
   "meta": "Cleric cantrip · Action · 60 ft · Instantaneous · WIS save DC 15",
   "look": "The lantern's shutter clicks open a finger's width. A single bell note rings from somewhere beneath the floor, and every candle in the room leans toward the target. A grey handprint of frost blooms over their heart.",
   "rules": "Point at one creature you can see within range. A single chime of a dolorous bell sounds within 10 ft of it. Wisdom save, or it takes 2d8 Necrotic. If it is missing any of its hit points, it takes 2d12 instead. No damage on a success. (Two dice from character level 5, three at level 11.)",
@@ -25,6 +36,15 @@ window.SPELLS = [
  {
   "name": "Eldritch Blast",
   "group": "Cantrips",
+  "cast": "Action",
+  "save": "Attack +4",
+  "conc": false,
+  "ritual": false,
+  "range": "120 ft",
+  "effect": "2 beams × 1d10+1 Force",
+  "tags": [
+   "damage"
+  ],
   "meta": "Warlock cantrip · Action · 120 ft · Instantaneous · ranged spell attack +4",
   "look": "The Book of Shadows flips open on its own, pages rattling like teeth. Two beams of violet-black force crawl out of the brass grille where a mouth should be, each one whispering a different name as it flies.",
   "rules": "Two beams at character level 7, each with its own attack roll. 1d10 + 1 Force each (Agonizing Blast adds your Charisma modifier).",
@@ -39,6 +59,15 @@ window.SPELLS = [
  {
   "name": "Spare the Dying",
   "group": "Cantrips",
+  "cast": "Action",
+  "save": "",
+  "conc": false,
+  "ritual": false,
+  "range": "30 ft",
+  "effect": "Stabilise a creature at 0 HP",
+  "tags": [
+   "heal"
+  ],
   "meta": "Cleric cantrip · Action · 30 ft (level 5+) · Instantaneous",
   "look": "Lazaret kneels and presses two cold brass fingers to the throat. A faint ticking starts inside the patient's chest, like a clock someone forgot to wind, and the bleeding slows to a polite drip.",
   "rules": "A creature at 0 hit points becomes Stable.",
@@ -53,6 +82,15 @@ window.SPELLS = [
  {
   "name": "Guidance",
   "group": "Cantrips",
+  "cast": "Action",
+  "save": "",
+  "conc": true,
+  "ritual": false,
+  "range": "Touch",
+  "effect": "+1d4 to checks with one skill",
+  "tags": [
+   "buff"
+  ],
   "meta": "Cleric cantrip · Action · Touch · Concentration, up to 1 minute",
   "look": "Lazaret taps the patient once on the temple. A thin silver thread unspools from his finger into their ear, and for a moment they hear a calm voice counting backwards from ten.",
   "rules": "Choose a skill. Until the spell ends, the creature adds 1d4 to any ability check using that skill.",
@@ -67,6 +105,15 @@ window.SPELLS = [
  {
   "name": "Thaumaturgy",
   "group": "Cantrips",
+  "cast": "Action",
+  "save": "",
+  "conc": false,
+  "ritual": false,
+  "range": "30 ft",
+  "effect": "Booming voice, tremors, doors, eyes",
+  "tags": [
+   "utility"
+  ],
   "meta": "Cleric cantrip · Action · 30 ft · Up to 1 minute",
   "look": "The lenses of the plague mask flare white. His voice drops an octave and comes from every direction at once, and somewhere inside the walls, something old knocks back.",
   "rules": "Minor wonders such as a booming voice, flickering flames, harmless tremors, sudden sounds, doors or windows flying open or slamming shut, or altered eyes. Up to three 1-minute effects at a time.",
@@ -82,6 +129,15 @@ window.SPELLS = [
  {
   "name": "Minor Illusion",
   "group": "Cantrips",
+  "cast": "Action",
+  "save": "Investigation DC 15",
+  "conc": false,
+  "ritual": false,
+  "range": "30 ft",
+  "effect": "Sound or 5-ft image",
+  "tags": [
+   "utility"
+  ],
   "meta": "Wizard cantrip (Magic Initiate, WIS) · Action · 30 ft · 1 minute",
   "look": "A shimmer rises from the lantern like heat off a summer road and folds itself into a shape: a smiling human face, slightly wrong. The teeth are too even. It blinks one eye at a time.",
   "rules": "Create either a sound or an image of an object. An image fits in a 5-ft Cube and can't make sound, light, smell or any other sensory effect. Physical contact reveals it, and a creature can study it with an Investigation check against your DC 15.",
@@ -97,6 +153,15 @@ window.SPELLS = [
  {
   "name": "Mage Hand",
   "group": "Cantrips",
+  "cast": "Action",
+  "save": "",
+  "conc": false,
+  "ritual": false,
+  "range": "30 ft",
+  "effect": "Spectral hand, 10 lb",
+  "tags": [
+   "utility"
+  ],
   "meta": "Wizard cantrip (Magic Initiate, WIS) · Action · 30 ft · 1 minute",
   "look": "A pale, skinless hand assembles itself in mid-air, tendons first, then knuckles, then fingernails. It is exactly the size of a human hand. It waves.",
   "rules": "A spectral hand that manipulates objects. It can't attack, activate magic items or carry more than 10 pounds, and it vanishes more than 30 ft from you.",
@@ -112,6 +177,15 @@ window.SPELLS = [
  {
   "name": "Friends",
   "group": "Cantrips",
+  "cast": "Action",
+  "save": "WIS save DC 12",
+  "conc": true,
+  "ritual": false,
+  "range": "10 ft",
+  "effect": "Charm a Humanoid you're not fighting",
+  "tags": [
+   "control"
+  ],
   "meta": "Warlock cantrip · Action · 10 ft · Concentration, up to 1 minute · WIS save DC 12 · S, M (some makeup)",
   "look": "Lazaret's mask tilts. A low hum, like a cat purring through a rusted pipe, settles over the target, and their pupils widen until they look almost happy to see him.",
   "rules": "One creature you can see within range makes a Wisdom save or has the Charmed condition for the duration. It succeeds automatically if it isn't a Humanoid, if you're fighting it, or if you cast this spell on it in the past 24 hours. The spell ends early if the target takes damage, or if you make an attack roll, deal damage or force anyone to make a saving throw. When it ends, the target knows you charmed it.",
@@ -129,6 +203,15 @@ window.SPELLS = [
  {
   "name": "Prestidigitation",
   "group": "Cantrips",
+  "cast": "Action",
+  "save": "",
+  "conc": false,
+  "ritual": false,
+  "range": "10 ft",
+  "effect": "Minor tricks: clean, mark, chill",
+  "tags": [
+   "utility"
+  ],
   "meta": "Book of Shadows cantrip · Action · 10 ft · Up to 1 hour",
   "look": "A flick of brass fingers. Dust lifts off a coat in one neat sheet and folds itself into a square. A candle lights. A stain disappears. Somewhere, evidence ceases to exist.",
   "rules": "Minor tricks: a sensory effect, light or snuff a candle, clean or soil an object, chill, warm or flavour food, mark a symbol on a surface for 1 hour, make a small trinket appear in your hand. Up to three non-instantaneous effects at a time.",
@@ -144,6 +227,15 @@ window.SPELLS = [
  {
   "name": "Mending",
   "group": "Cantrips",
+  "cast": "1 minute",
+  "save": "",
+  "conc": false,
+  "ritual": false,
+  "range": "Touch",
+  "effect": "Repair a break or tear",
+  "tags": [
+   "utility"
+  ],
   "meta": "Book of Shadows cantrip · 1 minute · Touch · Instantaneous",
   "look": "Lazaret holds the broken halves together. Fine copper threads crawl out of his palm, stitch the crack shut with tiny surgical knots, and snip themselves off.",
   "rules": "Repair a single break or tear up to 1 ft long, such as a broken chain link, two halves of a key, a torn cloak or a leaking wineskin.",
@@ -158,6 +250,15 @@ window.SPELLS = [
  {
   "name": "Message",
   "group": "Cantrips",
+  "cast": "Action",
+  "save": "",
+  "conc": false,
+  "ritual": false,
+  "range": "120 ft",
+  "effect": "Whisper, they can reply",
+  "tags": [
+   "utility"
+  ],
   "meta": "Book of Shadows cantrip · Action · 120 ft · 1 round",
   "look": "Lazaret whispers into the lantern. Far away, the target hears it from inside their own ear, close and cold, as if he were standing right behind them.",
   "rules": "Whisper to a creature within range. Only it hears you, and it can whisper a reply.",
@@ -172,6 +273,15 @@ window.SPELLS = [
  {
   "name": "Bless",
   "group": "Level 1",
+  "cast": "Action",
+  "save": "",
+  "conc": true,
+  "ritual": false,
+  "range": "30 ft",
+  "effect": "3 creatures +1d4 attacks & saves",
+  "tags": [
+   "buff"
+  ],
   "meta": "Level 1 · Life Domain (always prepared) · Action · 30 ft · Concentration, up to 1 minute",
   "look": "Three grey moths crawl out of the lantern's grille and land on three foreheads. Where they settle, a cool weight presses down, like a hand on the shoulder from someone who is not there.",
   "rules": "Up to three creatures add 1d4 to attack rolls and saving throws. One more creature per slot level above 1.",
@@ -186,6 +296,15 @@ window.SPELLS = [
  {
   "name": "Cure Wounds",
   "group": "Level 1",
+  "cast": "Action",
+  "save": "",
+  "conc": false,
+  "ritual": false,
+  "range": "Touch",
+  "effect": "Heal 2d8+7 (L1)",
+  "tags": [
+   "heal"
+  ],
   "meta": "Level 1 · Life Domain (always prepared) · Action · Touch · Instantaneous",
   "look": "Lazaret lays a hand on the wound. Thin brass filaments slide under the skin, stitch muscle to muscle, and pull themselves back out. The patient feels warmth, then cold, then nothing at all.",
   "rules": "2d8 + 4 hit points, +3 from Disciple of Life at level 1 (+2d8 and +1 per slot level above 1).",
@@ -200,6 +319,15 @@ window.SPELLS = [
  {
   "name": "Healing Word",
   "group": "Level 1",
+  "cast": "Bonus Action",
+  "save": "",
+  "conc": false,
+  "ritual": false,
+  "range": "60 ft",
+  "effect": "Heal 2d4+7 (L1)",
+  "tags": [
+   "heal"
+  ],
   "meta": "Level 1 · Cleric · Bonus Action · 60 ft · Instantaneous",
   "look": "He says the patient's full name, flat and precise. The word lands on them like a stamp on a form, and torn flesh pulls itself closed with a sound like paper being folded.",
   "rules": "2d4 + 4 hit points, +3 from Disciple of Life at level 1 (+2d4 and +1 per slot level above 1).",
@@ -214,6 +342,15 @@ window.SPELLS = [
  {
   "name": "Guiding Bolt",
   "group": "Level 1",
+  "cast": "Action",
+  "save": "Attack +7",
+  "conc": false,
+  "ritual": false,
+  "range": "120 ft",
+  "effect": "4d6 Radiant + Advantage on next attack",
+  "tags": [
+   "damage"
+  ],
   "meta": "Level 1 · Cleric · Action · 120 ft · 1 round · ranged spell attack +7",
   "look": "The lantern swings once. A needle of white light shoots out and pins the target like an insect to a board. Where it hits, a glowing surgical cross remains, marking the spot for everyone else.",
   "rules": "4d6 Radiant on a hit, and the next attack roll against the target before the end of your next turn has Advantage. +1d6 per slot level above 1.",
@@ -228,6 +365,15 @@ window.SPELLS = [
  {
   "name": "Inflict Wounds",
   "group": "Level 1",
+  "cast": "Action",
+  "save": "CON save DC 15 (half)",
+  "conc": false,
+  "ritual": false,
+  "range": "Touch",
+  "effect": "2d10 Necrotic (L1)",
+  "tags": [
+   "damage"
+  ],
   "meta": "Level 1 · Cleric · Action · Touch · Instantaneous",
   "look": "Lazaret touches the target almost gently. Under his fingers the skin greys and puckers, the veins blacken like ink spreading in water, and his healing magic runs backwards.",
   "rules": "Constitution save. 2d10 Necrotic on a fail, half on a success. +1d10 per slot level above 1.",
@@ -242,6 +388,15 @@ window.SPELLS = [
  {
   "name": "Sanctuary",
   "group": "Level 1",
+  "cast": "Bonus Action",
+  "save": "Attackers: WIS DC 15",
+  "conc": false,
+  "ritual": false,
+  "range": "30 ft",
+  "effect": "Attackers must pick another target",
+  "tags": [
+   "buff"
+  ],
   "meta": "Level 1 · Cleric · Bonus Action · 30 ft · 1 minute",
   "look": "Faint chalk lines draw themselves around the patient, like the outline at a crime scene. Anyone who comes close feels a sudden, deep certainty that they should not touch hospital property.",
   "rules": "An attacker targeting the warded creature must succeed on a Wisdom save (DC 15) or choose a new target. It ends if the warded creature attacks, casts a spell or deals damage, and it doesn't protect against area effects.",
@@ -256,6 +411,15 @@ window.SPELLS = [
  {
   "name": "Detect Magic",
   "group": "Level 1",
+  "cast": "Action",
+  "save": "",
+  "conc": true,
+  "ritual": true,
+  "range": "Self",
+  "effect": "Sense magic within 30 ft",
+  "tags": [
+   "utility"
+  ],
   "meta": "Level 1 · Cleric · Action or Ritual · Self · Concentration, up to 10 minutes",
   "look": "The lenses of his mask click through three filters. The world turns transparent: bones, organs, and threaded between them, glowing veins of magic, pulsing in time with nothing.",
   "rules": "Sense magic within 30 ft. With a Magic action, you see a faint aura around a visible creature or object that carries magic, and learn the school of any spell effect.",
@@ -270,6 +434,15 @@ window.SPELLS = [
  {
   "name": "Find Familiar",
   "group": "Level 1",
+  "cast": "1 hour",
+  "save": "",
+  "conc": false,
+  "ritual": true,
+  "range": "10 ft",
+  "effect": "Raven familiar, delivers touch spells",
+  "tags": [
+   "utility"
+  ],
   "meta": "Level 1 · Magic Initiate · 1 hour or Ritual · 10 ft · free once per Long Rest",
   "look": "Lazaret burns the incense inside the open lantern. The smoke forms ribs first, then wings, then a raven of black feathers and polished bone, which immediately begins taking notes.",
   "rules": "A spirit animal familiar (Lazaret's is a raven). Telepathic link within 100 ft. It can't attack, but it can take other actions such as Help. It can deliver your touch spells within 100 ft using its Reaction. The 10 gp incense is used up even on the free cast.",
@@ -285,6 +458,15 @@ window.SPELLS = [
  {
   "name": "Armor of Agathys",
   "group": "Level 1",
+  "cast": "Bonus Action",
+  "save": "",
+  "conc": false,
+  "ritual": false,
+  "range": "Self",
+  "effect": "5 Temp HP, 5 Cold to melee hitters (per slot lvl)",
+  "tags": [
+   "buff"
+  ],
   "meta": "Level 1 · Warlock · Bonus Action · Self · 1 hour · V, S, M (a shard of blue glass)",
   "look": "Frost spreads from the lantern across his chassis in branching patterns like veins under skin. The air around him mists. Anyone who strikes him will leave a layer of their own skin behind.",
   "rules": "You gain 5 Temporary Hit Points. If a creature hits you with a melee attack roll before the spell ends, it takes 5 Cold damage. The spell ends early once you have no Temporary Hit Points left. Both increase by 5 for each slot level above 1.",
@@ -301,6 +483,15 @@ window.SPELLS = [
  {
   "name": "Hex",
   "group": "Level 1",
+  "cast": "Bonus Action",
+  "save": "",
+  "conc": true,
+  "ritual": false,
+  "range": "90 ft",
+  "effect": "+1d6 Necrotic on hits, Disadv. on one ability",
+  "tags": [
+   "damage"
+  ],
   "meta": "Level 1 · Warlock · Bonus Action · 90 ft · Concentration, up to 1 hour",
   "look": "Lazaret opens the ledger and writes the target's name. A red line draws itself underneath. The target feels a sudden itch behind the eyes, as if someone has started reading their file.",
   "rules": "+1d6 Necrotic each time you hit the target with an attack roll. It also has Disadvantage on ability checks with one ability you choose. If the target drops to 0 HP, you can move the curse with a Bonus Action on a later turn.",
@@ -316,6 +507,15 @@ window.SPELLS = [
  {
   "name": "Hellish Rebuke",
   "group": "Level 1",
+  "cast": "Reaction",
+  "save": "DEX save DC 12 (half)",
+  "conc": false,
+  "ritual": false,
+  "range": "60 ft",
+  "effect": "2d10 Fire when you take damage",
+  "tags": [
+   "damage"
+  ],
   "meta": "Level 1 · Warlock · Reaction (when damaged by a creature within 60 ft) · 60 ft",
   "look": "The moment the blow lands, the lantern's door bangs open. A jet of hellfire coughs out, and for one second a dozen screaming faces are visible inside the flame, every one of them pointing at the attacker.",
   "rules": "Dexterity save (DC 12). 2d10 Fire on a fail, half on a success. +1d10 per slot level above 1.",
@@ -329,6 +529,15 @@ window.SPELLS = [
  {
   "name": "Identify",
   "group": "Level 1",
+  "cast": "1 minute",
+  "save": "",
+  "conc": false,
+  "ritual": true,
+  "range": "Touch",
+  "effect": "Learn an item's properties",
+  "tags": [
+   "utility"
+  ],
   "meta": "Level 1 · Book of Shadows · 1 minute or Ritual · Touch · needs a 100 gp pearl (not consumed)",
   "look": "Lazaret holds the object up to his mask and the lenses rotate. A bead of light runs across it and pauses at every flaw, like a doctor's finger moving down a chart.",
   "rules": "Learn a magic item's properties, how to use it, whether it needs Attunement and how many charges it has. Or learn which spells are affecting a creature.",
@@ -342,6 +551,15 @@ window.SPELLS = [
  {
   "name": "Comprehend Languages",
   "group": "Level 1",
+  "cast": "Action",
+  "save": "",
+  "conc": false,
+  "ritual": true,
+  "range": "Self",
+  "effect": "Understand any language, 1 hour",
+  "tags": [
+   "utility"
+  ],
   "meta": "Level 1 · Book of Shadows · Action or Ritual · Self · 1 hour",
   "look": "The Book of Shadows flips to a blank page, and ink rises through the paper, translating every word spoken nearby in neat, cold handwriting. The rude words are underlined.",
   "rules": "Understand any spoken or signed language you hear, and written language you touch. It doesn't decode symbols or secret messages.",
@@ -356,6 +574,15 @@ window.SPELLS = [
  {
   "name": "Aid",
   "group": "Level 2–3",
+  "cast": "Action",
+  "save": "",
+  "conc": false,
+  "ritual": false,
+  "range": "30 ft",
+  "effect": "3 creatures +5 max & current HP, 8 h",
+  "tags": [
+   "heal"
+  ],
   "meta": "Level 2 · Life Domain (always prepared) · Action · 30 ft · 8 hours",
   "look": "A pale brass light threads between three patients like a drip line. Their skin warms, their heartbeats grow louder, and each of them feels slightly harder to kill.",
   "rules": "Up to three creatures: maximum and current hit points +5. +5 more per slot level above 2.",
@@ -370,6 +597,15 @@ window.SPELLS = [
  {
   "name": "Lesser Restoration",
   "group": "Level 2–3",
+  "cast": "Bonus Action",
+  "save": "",
+  "conc": false,
+  "ritual": false,
+  "range": "Touch",
+  "effect": "End Blinded/Deafened/Paralyzed/Poisoned",
+  "tags": [
+   "heal"
+  ],
   "meta": "Level 2 · Life Domain (always prepared) · Bonus Action · Touch",
   "look": "Lazaret pinches the air above the patient and pulls. A thin black thread of sickness slides out of their mouth like a magician's scarf. He coils it neatly and puts it in a vial.",
   "rules": "End one condition on a creature: Blinded, Deafened, Paralyzed or Poisoned.",
@@ -383,6 +619,15 @@ window.SPELLS = [
  {
   "name": "Gentle Repose",
   "group": "Level 2–3",
+  "cast": "Action",
+  "save": "",
+  "conc": false,
+  "ritual": true,
+  "range": "Touch",
+  "effect": "Preserve a corpse, 10 days",
+  "tags": [
+   "utility"
+  ],
   "meta": "Level 2 · Cleric · Action or Ritual · Touch · 10 days",
   "look": "A thin layer of frost settles over the body, then a sheen like wax. The skin stops changing colour. The face sets in its last expression, and will stay exactly like that for ten days.",
   "rules": "A corpse is protected from decay and can't become Undead. Days under the spell don't count against the time limit of spells such as Raise Dead.",
@@ -398,6 +643,15 @@ window.SPELLS = [
  {
   "name": "Spirit Guardians",
   "group": "Level 2–3",
+  "cast": "Action",
+  "save": "WIS save DC 15 (half)",
+  "conc": true,
+  "ritual": false,
+  "range": "Self (15 ft)",
+  "effect": "3d8 Radiant/Necrotic, enemy Speed halved",
+  "tags": [
+   "damage"
+  ],
   "meta": "Level 3 · Cleric · Action · Self (15-ft Emanation) · Concentration, up to 10 minutes",
   "look": "The lantern swings wide open and the temperature drops. Out pour a dozen figures in tattered plague doctor robes, half grey light and half bone, each wearing a beaked mask and carrying a ledger of its own. They circle Lazaret in a slow ward round, fifteen feet out. Enemies who step inside feel cold hands at their wrist, checking a pulse, and their legs turn heavy as if wading through a flooded infirmary. Every six seconds the guardians lean in together and whisper a diagnosis, and the wounds open on their own, glowing white or rotting black.",
   "rules": "Creatures you choose aren't affected. Other creatures' Speed is halved in the area. A creature makes a Wisdom save (DC 15) when the Emanation enters its space, or when it enters the Emanation or ends its turn there, but only once per turn. 3d8 Radiant (or Necrotic) on a fail, half on a success. +1d8 per slot level above 3.",
@@ -413,6 +667,15 @@ window.SPELLS = [
  {
   "name": "Mass Healing Word",
   "group": "Level 2–3",
+  "cast": "Bonus Action",
+  "save": "",
+  "conc": false,
+  "ritual": false,
+  "range": "60 ft",
+  "effect": "Up to 6 heal 2d4+9",
+  "tags": [
+   "heal"
+  ],
   "meta": "Level 3 · Life Domain (always prepared) · Bonus Action · 60 ft",
   "look": "Lazaret reads six names from the ledger in a flat, fast list, like a nurse calling a waiting room. Each name jerks its owner upright, as if yanked by a string.",
   "rules": "Up to six creatures you can see regain 2d4 + 4, +5 from Disciple of Life at level 3.",
@@ -426,6 +689,15 @@ window.SPELLS = [
  {
   "name": "Revivify",
   "group": "Level 2–3",
+  "cast": "Action",
+  "save": "",
+  "conc": false,
+  "ritual": false,
+  "range": "Touch",
+  "effect": "Raise someone dead < 1 min (300 gp diamond)",
+  "tags": [
+   "heal"
+  ],
   "meta": "Level 3 · Life Domain (always prepared) · Action · Touch · 300 gp diamond (consumed)",
   "look": "Lazaret crushes the diamond in his fist and presses the glittering dust into the chest. Lightning crawls across the body. The heart kicks once, twice, and the patient gasps like someone surfacing from deep water.",
   "rules": "A creature that died within the last minute returns with 1 HP. It doesn't work on death from old age.",
@@ -440,6 +712,15 @@ window.SPELLS = [
  {
   "name": "Animate Dead",
   "group": "Level 2–3",
+  "cast": "1 minute",
+  "save": "",
+  "conc": false,
+  "ritual": false,
+  "range": "10 ft",
+  "effect": "1 Skeleton or Zombie, 24 h control",
+  "tags": [
+   "utility"
+  ],
   "meta": "Level 3 · Cleric · 1 minute · 10 ft · Instantaneous",
   "look": "For one full minute, Lazaret stitches, measures, and whispers. Then he opens the lantern. A thin grey thread drifts into the corpse's mouth. The fingers twitch first. Then the jaw clicks. Then it sits up, slowly, like someone waking on a cold morning, turns its face toward him, and waits for instructions.",
   "rules": "Turns a pile of bones or a corpse into a Skeleton or Zombie (one at level 3, two more per slot level above). You command it with a Bonus Action. Control lasts 24 hours, and recasting before then reasserts control over up to four.",
@@ -455,6 +736,15 @@ window.SPELLS = [
  {
   "name": "Speak with Dead",
   "group": "Level 2–3",
+  "cast": "Action",
+  "save": "",
+  "conc": false,
+  "ritual": false,
+  "range": "10 ft",
+  "effect": "A corpse answers 5 questions",
+  "tags": [
+   "utility"
+  ],
   "meta": "Level 3 · Cleric · Action · 10 ft · 10 minutes",
   "look": "Lazaret places a brass funnel against the corpse's lips. Dust rises from the throat. The jaw moves out of time with the voice, which sounds like it is coming from very far below, through a great deal of earth.",
   "rules": "A corpse answers up to five questions. It knows only what it knew in life, and answers can be brief, cryptic or untruthful. It fails if the corpse was Undead when it died, has no mouth, or was the target of this spell in the past 10 days.",
@@ -469,6 +759,16 @@ window.SPELLS = [
  {
   "name": "Divine Spark",
   "group": "Channel Divinity & features",
+  "cast": "Action",
+  "save": "CON save DC 15 (half) to harm",
+  "conc": false,
+  "ritual": false,
+  "range": "30 ft",
+  "effect": "Heal or harm 1d8+4",
+  "tags": [
+   "heal",
+   "damage"
+  ],
   "meta": "Channel Divinity · Magic action · 30 ft",
   "look": "Lazaret opens his palm. A single spark leaps out of the lantern, white or black depending on what the patient's file says, and either knits the wound shut or burns it deeper.",
   "rules": "Roll 1d8 + 4. Either a creature regains that many hit points, or it makes a Constitution save (DC 15) and takes that much Radiant or Necrotic damage on a fail, half on a success. It becomes 2d8 at Cleric level 7.",
@@ -482,6 +782,15 @@ window.SPELLS = [
  {
   "name": "Turn Undead",
   "group": "Channel Divinity & features",
+  "cast": "Action",
+  "save": "WIS save DC 15",
+  "conc": false,
+  "ritual": false,
+  "range": "30 ft",
+  "effect": "Undead Frightened & Incapacitated, 1 min",
+  "tags": [
+   "control"
+  ],
   "meta": "Channel Divinity · Magic action · 30 ft · 1 minute",
   "look": "Lazaret raises the lantern high. The light that pours out is the cold, flat white of an examination room, and every undead creature in reach suddenly feels like a patient who has wandered out of bed.",
   "rules": "Each Undead of your choice within 30 ft makes a Wisdom save (DC 15). On a fail it has the Frightened and Incapacitated conditions for 1 minute and tries to move away from you. **The effect ends early on a creature if it takes any damage.**",
@@ -496,6 +805,15 @@ window.SPELLS = [
  {
   "name": "Sear Undead",
   "group": "Channel Divinity & features",
+  "cast": "Action",
+  "save": "WIS save DC 15 (with Turn)",
+  "conc": false,
+  "ritual": false,
+  "range": "30 ft",
+  "effect": "4d8 Radiant to turned undead",
+  "tags": [
+   "damage"
+  ],
   "meta": "Cleric 5 · part of Turn Undead",
   "look": "The examination light sharpens into a surgical lamp. Undead that fail to flee begin to smoke, then crackle, then burn from the inside out, still trying to obey.",
   "rules": "When you use Turn Undead, roll **4d8** (one d8 per point of Wisdom modifier). Each Undead that fails its save takes that much Radiant damage. **This damage doesn't end the Turn effect.**",
@@ -508,6 +826,15 @@ window.SPELLS = [
  {
   "name": "Preserve Life",
   "group": "Channel Divinity & features",
+  "cast": "Action",
+  "save": "",
+  "conc": false,
+  "ritual": false,
+  "range": "30 ft",
+  "effect": "25 HP split among Bloodied",
+  "tags": [
+   "heal"
+  ],
   "meta": "Channel Divinity (Life Domain) · Magic action · 30 ft",
   "look": "Lazaret tears a blank page from the ledger. It splits into ribbons of light that wrap the wounded like bandages, each ribbon carrying a carefully measured dose.",
   "rules": "Restore up to **25** hit points, divided as you choose among Bloodied creatures (at or below half HP) within 30 ft, yourself included. It can't raise anyone above half their maximum HP.",
@@ -520,6 +847,15 @@ window.SPELLS = [
  {
   "name": "Magical Cunning",
   "group": "Channel Divinity & features",
+  "cast": "1 minute",
+  "save": "",
+  "conc": false,
+  "ritual": false,
+  "range": "Self",
+  "effect": "Regain 1 pact slot (1/Long Rest)",
+  "tags": [
+   "utility"
+  ],
   "meta": "Warlock 2 · 1-minute rite · once per Long Rest",
   "look": "Lazaret kneels with the Book of Shadows open on the floor. For one minute every voice in the lantern talks at once, and he answers them one by one, politely, until something clicks back into place.",
   "rules": "Regain expended Pact Magic slots up to half your maximum, rounded up. That's **1 pact slot**.",
@@ -530,6 +866,15 @@ window.SPELLS = [
  {
   "name": "Eldritch Mind",
   "group": "Channel Divinity & features",
+  "cast": "Passive",
+  "save": "",
+  "conc": false,
+  "ritual": false,
+  "range": "Self",
+  "effect": "Advantage on Concentration saves",
+  "tags": [
+   "buff"
+  ],
   "meta": "Warlock invocation · passive",
   "look": "",
   "rules": "You have **Advantage on Constitution saves to keep Concentration**. Together with Constitution 16 (+3), your Spirit Guardians, Bless or Hex will rarely drop.",

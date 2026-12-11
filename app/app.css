@@ -43,3 +43,23 @@ body.lz{background:var(--bg);margin:0;padding:16px;color:var(--ink);font-family:
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--term);font-family:ui-monospace,Consolas,monospace;padding:6px 14px;border-radius:4px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
 .toast.show{opacity:1}
 @media (max-width:640px){body.lz{padding:10px}.lz-nav{margin:-10px -10px 12px}.lz-page{padding:16px 14px 22px}}
+
+/* Spell quick-overview badges and table */
+.viewbar{display:flex;gap:6px;margin:4px 0 2px}
+.b{display:inline-block;font-family:system-ui,sans-serif;font-size:.72rem;font-weight:600;line-height:1.2;padding:2px 6px;border-radius:3px;margin:1px 3px 1px 0;white-space:nowrap;font-style:normal}
+.b-action{background:#3b5b8a;color:#fff}
+.b-bonus{background:#b5651d;color:#fff}
+.b-reaction{background:#8a1c1c;color:#fff}
+.b-long{background:#6b5f52;color:#fff}
+.b-conc{background:#5a3a7a;color:#fff}
+.b-save{background:#fffaf0;color:#1d1a17;border:1px solid #8a7a5a}
+.b-range{background:transparent;color:var(--muted);border:1px dotted var(--rule)}
+.legend{margin:4px 0 6px}
+.spell summary .badges{display:inline}
+.spell summary .fx{flex-basis:100%;font-size:.85rem;color:var(--muted)}
+.spell .body .m{font-size:.8rem;color:var(--muted);font-style:italic;margin:0 0 4px}
+.ovwrap{overflow-x:auto;margin-top:8px}
+.lz-page table.ov{display:table;font-size:.85rem;min-width:640px}
+.ov td,.ov th{padding:4px 6px}
+.ov td:first-child{font-weight:bold;white-space:nowrap}
+.ov tbody tr:nth-child(even){background:#00000008}
