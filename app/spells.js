@@ -12,7 +12,7 @@ window.SPELLS = [
   "group": "Cantrips",
   "meta": "Cleric cantrip · Action · 60 ft · Instantaneous · WIS save DC 15",
   "look": "The lantern's shutter clicks open a finger's width. A single bell note rings from somewhere beneath the floor, and every candle in the room leans toward the target. A grey handprint of frost blooms over their heart.",
-  "rules": "Wisdom save. On a fail: 2d8 Necrotic, or 2d12 if the target is already missing any hit points. No damage on a success. (Damage dice at character level 7. Not checked against the 2024 text, see Sources.)",
+  "rules": "Point at one creature you can see within range. A single chime of a dolorous bell sounds within 10 ft of it. Wisdom save, or it takes 2d8 Necrotic. If it is missing any of its hit points, it takes 2d12 instead. No damage on a success. (Two dice from character level 5, three at level 11.)",
   "when": "Most turns. This is your best damage cantrip: it uses Wisdom, while Eldritch Blast only uses Charisma 13.",
   "says": "Appointment reminder. Your time slot is now.",
   "ideas": [
@@ -112,15 +112,18 @@ window.SPELLS = [
  {
   "name": "Friends",
   "group": "Cantrips",
-  "meta": "Warlock cantrip · Action · 10 ft · Concentration, up to 1 minute",
+  "meta": "Warlock cantrip · Action · 10 ft · Concentration, up to 1 minute · WIS save DC 12 · S, M (some makeup)",
   "look": "Lazaret's mask tilts. A low hum, like a cat purring through a rusted pipe, settles over the target, and their pupils widen until they look almost happy to see him.",
-  "rules": "A target makes a Wisdom save or is Charmed by you. When it ends, the target knows it was charmed and will usually be hostile. (Not checked against the 2024 text, see Sources.)",
-  "when": "A short exchange you'll walk away from: a bored guard, a merchant you won't see again.",
+  "rules": "One creature you can see within range makes a Wisdom save or has the Charmed condition for the duration. It succeeds automatically if it isn't a Humanoid, if you're fighting it, or if you cast this spell on it in the past 24 hours. The spell ends early if the target takes damage, or if you make an attack roll, deal damage or force anyone to make a saving throw. When it ends, the target knows you charmed it.",
+  "when": "A short talk with a Humanoid you're not fighting and will walk away from: a bored guard, a merchant you won't see again.",
   "says": "Friendship protocol initiated. You like me now. Duration: one minute. Then you will remember.",
   "ideas": [
    "Get one question answered, then leave before the minute runs out.",
-   "Never cast it on someone you'll see tomorrow.",
-   "It uses Concentration, so it ends Spirit Guardians, Bless or Hex."
+   "Never cast it on someone you'll see tomorrow. They'll know you charmed them.",
+   "It does nothing on animals, undead or monsters (Humanoids only), and nothing once a fight has started.",
+   "One try per target per day. If they make the save, you can't cast it on them again for 24 hours.",
+   "Any damage, attack roll or saving throw you cause ends it, so keep Armor of Agathys and Toll the Dead out of the conversation.",
+   "It uses Concentration, so casting it ends Spirit Guardians, Bless or Hex."
   ]
  },
  {
@@ -282,15 +285,17 @@ window.SPELLS = [
  {
   "name": "Armor of Agathys",
   "group": "Level 1",
-  "meta": "Level 1 · Warlock · Bonus Action · Self · 1 hour",
+  "meta": "Level 1 · Warlock · Bonus Action · Self · 1 hour · V, S, M (a shard of blue glass)",
   "look": "Frost spreads from the lantern across his chassis in branching patterns like veins under skin. The air around him mists. Anyone who strikes him will leave a layer of their own skin behind.",
-  "rules": "5 Temporary Hit Points per slot level. While you have them, a creature that hits you with a melee attack takes 5 Cold damage per slot level. (Not checked against the 2024 text, see Sources.)",
+  "rules": "You gain 5 Temporary Hit Points. If a creature hits you with a melee attack roll before the spell ends, it takes 5 Cold damage. The spell ends early once you have no Temporary Hit Points left. Both increase by 5 for each slot level above 1.",
   "when": "Before a fight you know is coming. It lasts an hour and doesn't use Concentration.",
   "says": "Chassis temperature: minus forty. Please do not touch the doctor. Or do.",
   "ideas": [
    "Cast it from a pact slot before you open the door. The slot is back after a Short Rest.",
    "Upcast it with a Cleric level 3 slot: 15 Temp HP and 15 Cold per melee hit.",
-   "Pairs well with Spirit Guardians and the Dodge action. Enemies have to come close, and hitting you hurts them."
+   "Pairs well with Spirit Guardians and the Dodge action. Enemies have to come close, and hitting you hurts them.",
+   "The Cold damage stops once the Temp HP run out, so later attackers take nothing. Whether the hit that removes the last Temp HP still takes the Cold is a DM call. Ask before it comes up.",
+   "Ranged attacks and spells don't trigger it. Only melee attack rolls do."
   ]
  },
  {

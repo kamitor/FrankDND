@@ -179,7 +179,11 @@ All rules summaries follow the **2024 D&D Player's Handbook** and cover only spe
 - Spellcasting rules (one slot per turn): <https://www.dndbeyond.com/sources/dnd/br-2024/spells>
 - Multiclassing: <https://www.dndbeyond.com/sources/dnd/br-2024/creating-a-character>
 
-**Check in your PHB:** **Toll the Dead**, **Armor of Agathys** and **Friends** aren't in the free Basic Rules, so their summaries here follow the 2024 Player's Handbook from memory and weren't checked against the text.
+**Toll the Dead**, **Armor of Agathys** and **Friends** aren't in the free Basic Rules. They were checked against the 2024 Player's Handbook text as reproduced on the fan-run 2024 wiki:
+
+- <http://dnd2024.wikidot.com/spell:toll-the-dead>
+- <http://dnd2024.wikidot.com/spell:armor-of-agathys>
+- <http://dnd2024.wikidot.com/spell:friends>
 
 **DM calls** are marked in the text, for example whether Gentle Repose extends Revivify's 1-minute window.
 
