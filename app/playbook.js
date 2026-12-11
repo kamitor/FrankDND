@@ -54,6 +54,56 @@ So **Healing Word from a pact slot** still adds your Wisdom (+4) and Disciple of
 - **Pact (2, back on Short Rest):** Armor of Agathys before a fight, Healing Word, Hex. Magical Cunning gets one back without resting.
 - **Free:** Find Familiar once per Long Rest, and all rituals (Detect Magic, Identify, Comprehend Languages, Gentle Repose).
 
+## Filling your Bonus Action
+
+Plan the turn **from the Bonus Action first**. If your action spends a slot, your Bonus Action can't (one slot per turn).
+
+| Bonus Action | Slot? | Use it when |
+|---|---|---|
+| **Command your undead** (Animate Dead) | **No** | Every turn you have undead within 60 ft |
+| **Move Hex** to a new target | **No** | The hexed creature dropped to 0 HP |
+| Healing Word | L1+ (pact OK) | Someone is down or about to drop |
+| Mass Healing Word | L3 | Several allies hurt |
+| Hex | L1 (pact) | Start of a fight (Concentration, so no Spirit Guardians) |
+| Armor of Agathys | L1 (pact) | Before the fight (it lasts 1 hour) |
+| Sanctuary | L1+ | Protect a downed or fragile ally |
+| Lesser Restoration | L2 | Poisoned, Blinded, Deafened or Paralyzed |
+
+**Turn plans that use both action and Bonus Action:**
+
+- **Plan A (best):** morning Animate Dead. Before the fight, Armor of Agathys (pact). Round 1: **Spirit Guardians** (action) + **command undead** (BA, free). Round 2+: **Toll the Dead** (or Preserve Life / Divine Spark) + **command undead**, or Healing Word (pact) if someone drops.
+- **Plan B (no undead):** Round 1: **Hex** (BA, pact) + **Eldritch Blast**. Later: Eldritch Blast, and **move Hex** (BA, free) when the target dies. Weaker: +4 to hit, and no Spirit Guardians.
+- **Healing turn:** **Healing Word / Mass Healing Word** (BA) + **Preserve Life, Divine Spark or a cantrip** (action). Never Healing Word + Cure Wounds (two slots).
+
+## Max healing: you + one ally
+
+| Turn | Healing (average) |
+|---|---|
+| **Preserve Life** (action, Channel Divinity) + **Mass Healing Word L3** (BA) | 25 split + 14 each = **about 53** (both must be Bloodied; Preserve Life caps at half max HP, 29 for you) |
+| Preserve Life + Healing Word with a **pact slot** | 25 + 12 = **about 37**, saves your L3 slots |
+| Not Bloodied: **Healing Word L3** on yourself (BA) + **Divine Spark** on the ally (action) | 24 + 8.5 (Divine Spark can't target you) |
+| One creature only: **Cure Wounds L3** (action) | **about 36** |
+| Before the fight: **Aid L3** | +10 max and current HP to 3 creatures |
+
+Channel Divinity: 2 uses, **one** comes back on a Short Rest, all on a Long Rest. Preserve Life, Divine Spark and Turn Undead share these uses.
+
+**Spell to consider:** **Prayer of Healing** (Cleric L2, 10 minutes): up to 5 creatures regain 2d8 + 4 (Disciple of Life), about 13 each, and gain the benefits of a Short Rest, once per Long Rest each. Swapping it in means dropping one of your 9 Cleric picks (Inflict Wounds is the likely one). Not decided yet.
+
+## Next level: Warlock 3 (planned)
+
+Official multiclassing rules (SRD 5.2.1):
+
+- You get the features of the class level you take. **Warlock 3 = your patron (subclass).**
+- Pact slots come from the Warlock table only: **2 × level 2 slots** at Warlock 3, back on a Short Rest. They can cast your Cleric spells too (Aid, Lesser Restoration, upcast Healing Word at 4d4 + 4 + 4, about 18).
+- Prepared Warlock spells go from 3 to **4**, of level 1–2. Invocations (3) and cantrips (2) stay the same.
+- Warlock levels **don't** add to Cleric slots: those stay 4/3/2.
+- Each spell uses its own class's ability: Cleric spells WIS (DC 15), Warlock spells CHA (DC 12).
+- Proficiency Bonus and cantrip damage follow your **total** level (+3 at level 8).
+- Warlock HP: d8 Hit Die, 5 + CON per level. Keep **Charisma at 13 or higher**, or you no longer qualify.
+- Delayed until later: **Cleric 6** (Blessed Healer, a 3rd Channel Divinity use, a 3rd level 3 slot).
+
+**Patron choice (not decided):** the 2024 PHB has Archfey, Celestial, Fiend and Great Old One. Only the **Fiend** is in the SRD: Dark One's Blessing (4 Temporary HP when you, or someone within 10 ft of you, drops an enemy to 0) plus Burning Hands, Command, Scorching Ray and Suggestion always prepared. **Celestial** (PHB only) adds Healing Light, a Bonus Action heal without a slot. Check its exact text in the PHB or D&D Beyond before choosing.
+
 ## What not to do
 
 - Don't swing the mace. Strength 8 gives it a −1 to hit and damage. Use Toll the Dead.
