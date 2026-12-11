@@ -1,0 +1,164 @@
+# Level 2 and 3 spells
+
+Cleric slots: 3 × level 2, 2 × level 3. The level 3 slots are your most precious resource: Spirit Guardians, Mass Healing Word and Revivify all compete for them.
+
+## Aid {#aid}
+
+[Level 2 · Life Domain (always prepared) · Action · 30 ft · 8 hours]{.meta}
+
+::: {.look}
+A pale brass light threads between three patients like a drip line. Their skin warms, their heartbeats grow louder, and each of them feels slightly harder to kill.
+:::
+
+**Rules (2024).** Up to three creatures: maximum and current hit points +5. +5 more per slot level above 2.
+
+**Use it when.** At the start of an adventuring day. It needs no Concentration and lasts 8 hours.
+
+**Interesting ways to use it.**
+
+- It raises current HP as well, so it can pick up three allies at 0 HP at once.
+- Cast at level 3: +10 to three people for 8 hours.
+- Include yourself as one of the three. Your HP is your Concentration buffer for Spirit Guardians.
+
+**He says:** [Maximum health increased. Your cardiopulmonary systems will now take slightly longer to stop.]{.says}
+
+## Lesser Restoration {#lesser-restoration}
+
+[Level 2 · Life Domain (always prepared) · Bonus Action · Touch]{.meta}
+
+::: {.look}
+Lazaret pinches the air above the patient and pulls. A thin black thread of sickness slides out of their mouth like a magician's scarf. He coils it neatly and puts it in a vial.
+:::
+
+**Rules (2024).** End one condition on a creature: Blinded, Deafened, Paralyzed or Poisoned.
+
+**Use it when.** Ghoul paralysis, poison, blindness spells.
+
+**Interesting ways to use it.**
+
+- A Paralyzed ally gets automatically critted in melee. Fix it immediately.
+- It's a bonus action, but it uses a slot. That turn your action can only be a cantrip or Divine Spark.
+
+**He says:** [Contaminant extracted. Saving for later. No reason.]{.says}
+
+## Gentle Repose {#gentle-repose}
+
+[Level 2 · Cleric · Action or Ritual · Touch · 10 days]{.meta}
+
+::: {.look}
+A thin layer of frost settles over the body, then a sheen like wax. The skin stops changing colour. The face sets in its last expression, and will stay exactly like that for ten days.
+:::
+
+**Rules (2024).** A corpse is protected from decay and can't become Undead. Days under the spell don't count against the time limit of spells such as Raise Dead.
+
+**Use it when.** A body you want to keep: evidence, a fallen friend, a future patient.
+
+**Interesting ways to use it.**
+
+- Preserve a body so you can question it later with Speak with Dead.
+- Keep a fallen ally fresh until you can pay a temple for Raise Dead.
+- Stop the necromancer from raising the village dead.
+- The spell names Raise Dead. Whether it also extends Revivify's 1-minute window is up to your DM, so ask first.
+
+**He says:** [Preserving. Freshness guaranteed for ten days. Do not leave him in the sun.]{.says}
+
+## Spirit Guardians {#spirit-guardians}
+
+[Level 3 · Cleric · Action · Self (15-ft Emanation) · Concentration, up to 10 minutes]{.meta}
+
+::: {.look}
+The lantern swings wide open and the temperature drops. Out pour a dozen figures in tattered plague doctor robes, half grey light and half bone, each wearing a beaked mask and carrying a ledger of its own. They circle Lazaret in a slow ward round, fifteen feet out. Enemies who step inside feel cold hands at their wrist, checking a pulse, and their legs turn heavy as if wading through a flooded infirmary. Every six seconds the guardians lean in together and whisper a diagnosis, and the wounds open on their own, glowing white or rotting black.
+:::
+
+**Rules (2024).** Creatures you choose aren't affected. Other creatures' Speed is halved in the area. A creature makes a Wisdom save (DC 15) when the Emanation enters its space, or when it enters the Emanation or ends its turn there, but only once per turn. 3d8 Radiant (or Necrotic) on a fail, half on a success. +1d8 per slot level above 3.
+
+**Use it when.** Three or more enemies will be near you, and the fight will last more than two rounds.
+
+**Interesting ways to use it.**
+
+- Walk into them. The Emanation entering an enemy's space triggers the save, so moving through a group hits everyone on your path.
+- Their Speed is halved, so they struggle to get away from you and to reach the back line.
+- Eldritch Mind gives you Advantage on Concentration saves. Pair it with Armor of Agathys and Dodge and you're very hard to shut down.
+- It lasts 10 minutes, so you can cast it before the door and walk in already running.
+
+**He says:** [Deploying staff. Former patients have agreed to one more shift. Overtime: unpaid. Staff, begin rounds. Visitors are not permitted on the ward.]{.says}
+
+## Mass Healing Word {#mass-healing-word}
+
+[Level 3 · Life Domain (always prepared) · Bonus Action · 60 ft]{.meta}
+
+::: {.look}
+Lazaret reads six names from the ledger in a flat, fast list, like a nurse calling a waiting room. Each name jerks its owner upright, as if yanked by a string.
+:::
+
+**Rules (2024).** Up to six creatures you can see regain 2d4 + 4, +5 from Disciple of Life at level 3.
+
+**Use it when.** Two or more allies are down or nearly down. This is the comeback button.
+
+**Interesting ways to use it.**
+
+- Keep one level 3 slot back for it in long fights.
+- Use your action for Preserve Life on the same turn (see Code Blue in Combos).
+
+**He says:** [Broadcasting to all patients. Cease all organ failure. End of broadcast.]{.says}
+
+## Revivify {#revivify}
+
+[Level 3 · Life Domain (always prepared) · Action · Touch · 300 gp diamond (consumed)]{.meta}
+
+::: {.look}
+Lazaret crushes the diamond in his fist and presses the glittering dust into the chest. Lightning crawls across the body. The heart kicks once, twice, and the patient gasps like someone surfacing from deep water.
+:::
+
+**Rules (2024).** A creature that died within the last minute returns with 1 HP. It doesn't work on death from old age.
+
+**Use it when.** Someone has died. You have 10 rounds.
+
+**Interesting ways to use it.**
+
+- Carry a diamond at all times. Without one, the spell can't be cast.
+- If the fight is still going, kill or drive off the threat first. A 1 HP ally in melee won't stay up long.
+- Once the diamond is used, buying a new one is the first stop in town.
+
+**He says:** [Defibrillator not found. Using diamond. Resume atrial contraction. Resume. Thank you.]{.says}
+
+## Animate Dead {#animate-dead}
+
+[Level 3 · Cleric · 1 minute · 10 ft · Instantaneous]{.meta}
+
+::: {.look}
+For one full minute, Lazaret stitches, measures, and whispers. Then he opens the lantern. A thin grey thread drifts into the corpse's mouth. The fingers twitch first. Then the jaw clicks. Then it sits up, slowly, like someone waking on a cold morning, turns its face toward him, and waits for instructions.
+:::
+
+**Rules (2024).** Turns a pile of bones or a corpse into a Skeleton or Zombie (one at level 3, two more per slot level above). You command it with a Bonus Action. Control lasts 24 hours, and recasting before then reasserts control over up to four.
+
+**Use it when.** Downtime and dungeon crawling. The 1-minute cast is too slow mid-fight.
+
+**Interesting ways to use it.**
+
+- Gerald, the pack mule: carries loot, the cart, the patients.
+- Send the skeleton first down trapped corridors.
+- A sentry at camp while the living sleep (Lazaret doesn't need to, but the others do).
+- Recasting every 24 hours costs a level 3 slot. Decide each morning whether Gerald is worth it.
+
+**He says:** [The body has failed. The patient has not. Rebooting patient. Good morning, Gerald.]{.says}
+
+## Speak with Dead {#speak-with-dead}
+
+[Level 3 · Cleric · Action · 10 ft · 10 minutes]{.meta}
+
+::: {.look}
+Lazaret places a brass funnel against the corpse's lips. Dust rises from the throat. The jaw moves out of time with the voice, which sounds like it is coming from very far below, through a great deal of earth.
+:::
+
+**Rules (2024).** A corpse answers up to five questions. It knows only what it knew in life, and answers can be brief, cryptic or untruthful. It fails if the corpse was Undead when it died, has no mouth, or was the target of this spell in the past 10 days.
+
+**Use it when.** Murder scenes, enemy commanders, the last guard before the vault.
+
+**Interesting ways to use it.**
+
+- Plan the five questions with the party before casting.
+- Use Comprehend Languages first if the corpse spoke a language you don't know. It lets you understand the answers, and you still need a shared language to ask.
+- Use Gentle Repose on the body to keep its mouth intact for a later conversation.
+
+**He says:** [Five questions. Question one. Please answer clearly. You are being recorded.]{.says}

@@ -1,0 +1,15 @@
+# Large installer, not part of the site (GitHub rejects files over 100 MB)
+*.deb
+# Local tooling state
+.claude-flow/
+.swarm/
+# Built by the GitHub Action
+book/
+lazaret-book/.quarto/
+_site/
+__pycache__/
+
+# Copied from another player's token (contains their character). Keep it local.
+maptool/template_token_simple5e.xml
+# Older copy of Lazaret.rptok
+Lazaret_for_DM.zip

@@ -1,0 +1,228 @@
+# Cantrips
+
+Unlimited casts. They need no slot, so you can always cast one on the same turn as a bonus-action spell.
+
+## Toll the Dead {#toll-the-dead}
+
+[Cleric cantrip · Action · 60 ft · Instantaneous · WIS save DC 15]{.meta}
+
+::: {.look}
+The lantern's shutter clicks open a finger's width. A single bell note rings from somewhere beneath the floor, and every candle in the room leans toward the target. A grey handprint of frost blooms over their heart.
+:::
+
+**Rules (2024).** Wisdom save. On a fail: 2d8 Necrotic, or 2d12 if the target is already missing any hit points. No damage on a success. (Damage dice at character level 7. Not checked against the 2024 text, see Sources.)
+
+**Use it when.** Most turns. This is your best damage cantrip: it uses Wisdom, while Eldritch Blast only uses Charisma 13.
+
+**Interesting ways to use it.**
+
+- Aim it at whoever got hit last. Any missing hit points turn the d8s into d12s.
+- It's a saving throw, so a high Armor Class doesn't matter. Use it on the knight in plate.
+- Cover adds to AC and Dexterity saves only. A Wisdom save ignores half and three-quarters cover, so the archer behind the wall still has to roll.
+- It has no attack roll, so you don't get Disadvantage for casting it while an enemy is next to you.
+
+**He says:** [Appointment reminder. Your time slot is now.]{.says}
+
+## Eldritch Blast {#eldritch-blast}
+
+[Warlock cantrip · Action · 120 ft · Instantaneous · ranged spell attack +4]{.meta}
+
+::: {.look}
+The Book of Shadows flips open on its own, pages rattling like teeth. Two beams of violet-black force crawl out of the brass grille where a mouth should be, each one whispering a different name as it flies.
+:::
+
+**Rules (2024).** Two beams at character level 7, each with its own attack roll. 1d10 + 1 Force each (Agonizing Blast adds your Charisma modifier).
+
+**Use it when.** The target is more than 60 ft away (out of Toll the Dead range), you have Hex running, or the target has low AC and high Wisdom.
+
+**Interesting ways to use it.**
+
+- Split the beams: finish one wounded enemy with the first and hit another with the second.
+- With Hex up, each beam that hits adds 1d6 Necrotic. That's two Hex dice per turn.
+- 120 ft range lets you hit flyers and casters at the back of a large room.
+
+**He says:** [Dosage: two. Route of administration: face.]{.says}
+
+## Spare the Dying {#spare-the-dying}
+
+[Cleric cantrip · Action · 30 ft (level 5+) · Instantaneous]{.meta}
+
+::: {.look}
+Lazaret kneels and presses two cold brass fingers to the throat. A faint ticking starts inside the patient's chest, like a clock someone forgot to wind, and the bleeding slows to a polite drip.
+:::
+
+**Rules (2024).** A creature at 0 hit points becomes Stable.
+
+**Use it when.** You have no spell slots left, or you need your bonus action for something else.
+
+**Interesting ways to use it.**
+
+- Stabilise a dying enemy so you can question it after the fight.
+- 30 ft range: you don't have to walk into the fight to stop death saves.
+- Use it on a downed ally, then put Sanctuary on them (see Do Not Disturb in Combos).
+
+**He says:** [Patient on hold. Please stay on the line. Your death is important to us.]{.says}
+
+## Guidance {#guidance}
+
+[Cleric cantrip · Action · Touch · Concentration, up to 1 minute]{.meta}
+
+::: {.look}
+Lazaret taps the patient once on the temple. A thin silver thread unspools from his finger into their ear, and for a moment they hear a calm voice counting backwards from ten.
+:::
+
+**Rules (2024).** Choose a skill. Until the spell ends, the creature adds 1d4 to any ability check using that skill.
+
+**Use it when.** Before a skill check that matters, outside combat.
+
+**Interesting ways to use it.**
+
+- Pick the skill when you cast it, so ask what's about to be rolled first (Persuasion before the talk, Athletics before the climb).
+- It counts toward your Concentration, so drop it before a fight starts.
+- It only covers skills, not tool checks.
+
+**He says:** [Installing competence. Temporary. Use it quickly.]{.says}
+
+## Thaumaturgy {#thaumaturgy}
+
+[Cleric cantrip · Action · 30 ft · Up to 1 minute]{.meta}
+
+::: {.look}
+The lenses of the plague mask flare white. His voice drops an octave and comes from every direction at once, and somewhere inside the walls, something old knocks back.
+:::
+
+**Rules (2024).** Minor wonders such as a booming voice, flickering flames, harmless tremors, sudden sounds, doors or windows flying open or slamming shut, or altered eyes. Up to three 1-minute effects at a time.
+
+**Use it when.** Intimidation scenes, drama, distraction.
+
+**Interesting ways to use it.**
+
+- Slam a door shut behind fleeing enemies, or make a door fly open to fake a draft.
+- Booming voice from the lantern before Speak with Dead. The table will love it.
+- Make your eyes change while interrogating someone, then ask for an Intimidation roll. Your DM decides any bonus.
+- Make tremors or eerie sounds in another room to draw guards away.
+
+**He says:** [Volume: cathedral. THIS IS A MEDICAL ANNOUNCEMENT.]{.says}
+
+## Minor Illusion {#minor-illusion}
+
+[Wizard cantrip (Magic Initiate, WIS) · Action · 30 ft · 1 minute]{.meta}
+
+::: {.look}
+A shimmer rises from the lantern like heat off a summer road and folds itself into a shape: a smiling human face, slightly wrong. The teeth are too even. It blinks one eye at a time.
+:::
+
+**Rules (2024).** Create either a sound or an image of an object. An image fits in a 5-ft Cube and can't make sound, light, smell or any other sensory effect. Physical contact reveals it, and a creature can study it with an Investigation check against your DC 15.
+
+**Use it when.** Stealth, escape, misdirection.
+
+**Interesting ways to use it.**
+
+- A crate or barrel image to crouch behind. It blocks sight but gives no real cover.
+- Footsteps or voices around the corner to pull guards away.
+- A fake wall or pile of rubble over a corridor you just ran down.
+- A patient-shaped lump under a blanket in the cart, so someone thinks Gerald has company.
+
+**He says:** [Rendering face. Smile included. Error fourteen-oh-four, temporarily resolved.]{.says}
+
+## Mage Hand {#mage-hand}
+
+[Wizard cantrip (Magic Initiate, WIS) · Action · 30 ft · 1 minute]{.meta}
+
+::: {.look}
+A pale, skinless hand assembles itself in mid-air, tendons first, then knuckles, then fingernails. It is exactly the size of a human hand. It waves.
+:::
+
+**Rules (2024).** A spectral hand that manipulates objects. It can't attack, activate magic items or carry more than 10 pounds, and it vanishes more than 30 ft from you.
+
+**Use it when.** Anything you don't want to touch: traps, levers, suspicious chests.
+
+**Interesting ways to use it.**
+
+- Open a suspicious chest from 30 ft away (mimic test).
+- Pull a lever, or press a pressure plate you'd rather not stand next to.
+- Pass a vial or small item to an ally across a gap.
+- Hold the lantern up high to light a ledge you're not on.
+
+**He says:** [Deploying spare hand. The previous owner did not need it.]{.says}
+
+## Friends {#friends}
+
+[Warlock cantrip · Action · 10 ft · Concentration, up to 1 minute]{.meta}
+
+::: {.look}
+Lazaret's mask tilts. A low hum, like a cat purring through a rusted pipe, settles over the target, and their pupils widen until they look almost happy to see him.
+:::
+
+**Rules (2024).** A target makes a Wisdom save or is Charmed by you. When it ends, the target knows it was charmed and will usually be hostile. (Not checked against the 2024 text, see Sources.)
+
+**Use it when.** A short exchange you'll walk away from: a bored guard, a merchant you won't see again.
+
+**Interesting ways to use it.**
+
+- Get one question answered, then leave before the minute runs out.
+- Never cast it on someone you'll see tomorrow.
+- It uses Concentration, so it ends Spirit Guardians, Bless or Hex.
+
+**He says:** [Friendship protocol initiated. You like me now. Duration: one minute. Then you will remember.]{.says}
+
+## Prestidigitation {#prestidigitation}
+
+[Book of Shadows cantrip · Action · 10 ft · Up to 1 hour]{.meta}
+
+::: {.look}
+A flick of brass fingers. Dust lifts off a coat in one neat sheet and folds itself into a square. A candle lights. A stain disappears. Somewhere, evidence ceases to exist.
+:::
+
+**Rules (2024).** Minor tricks: a sensory effect, light or snuff a candle, clean or soil an object, chill, warm or flavour food, mark a symbol on a surface for 1 hour, make a small trinket appear in your hand. Up to three non-instantaneous effects at a time.
+
+**Use it when.** Roleplay, clean-up and small utility.
+
+**Interesting ways to use it.**
+
+- Clean the blood off the party before walking into town.
+- Mark a symbol on each door you've already checked in a dungeon. It lasts 1 hour.
+- Make bad tavern food taste like whatever Lazaret thinks food should taste like.
+- Snuff the candles in a room before an ambush.
+
+**He says:** [Sanitising. Cleanliness is next to embalming.]{.says}
+
+## Mending {#mending}
+
+[Book of Shadows cantrip · 1 minute · Touch · Instantaneous]{.meta}
+
+::: {.look}
+Lazaret holds the broken halves together. Fine copper threads crawl out of his palm, stitch the crack shut with tiny surgical knots, and snip themselves off.
+:::
+
+**Rules (2024).** Repair a single break or tear up to 1 ft long, such as a broken chain link, two halves of a key, a torn cloak or a leaking wineskin.
+
+**Use it when.** Between fights. One minute is too slow for combat.
+
+**Interesting ways to use it.**
+
+- Fix a broken key so you can use it.
+- Repair a torn map or a ripped letter so you can read it, then use Comprehend Languages on it.
+- Patch the lantern or your shield strap after a rough fight.
+
+**He says:** [Sutures applied. If only you were this easy to repair.]{.says}
+
+## Message {#message}
+
+[Book of Shadows cantrip · Action · 120 ft · 1 round]{.meta}
+
+::: {.look}
+Lazaret whispers into the lantern. Far away, the target hears it from inside their own ear, close and cold, as if he were standing right behind them.
+:::
+
+**Rules (2024).** Whisper to a creature within range. Only it hears you, and it can whisper a reply.
+
+**Use it when.** Silent coordination.
+
+**Interesting ways to use it.**
+
+- Tell the scout to come back without shouting across the dungeon.
+- Warn an ally during a negotiation ("He is lying. Pulse elevated.").
+- Check whether someone behind a door is still alive.
+
+**He says:** [Transmitting. Hello. This is your physician. I can hear you breathing.]{.says}

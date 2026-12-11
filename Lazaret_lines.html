@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lazaret Lines</title>
+<style>
+:root{--paper:#f3ead8;--ink:#1d1a17;--muted:#6b5f52;--rule:#cdbf9f;--accent:#5b2a2a;--bg:#2b2622;--chip:#e6dabf;--cmd:#8a1c1c;--cmdbg:#1d1a170d;--term:#9fd89f}
+*{box-sizing:border-box}
+body{background:var(--bg);margin:0;padding:16px;color:var(--ink);font-family:Georgia,serif}
+.sheet{max-width:860px;margin:auto;background:var(--paper);padding:20px 24px 28px;border-radius:8px;box-shadow:0 4px 30px #0008}
+header{text-align:center;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:14px}
+header img{width:110px;height:110px;display:block;margin:0 auto 4px}
+h1{margin:0;font-size:2rem;letter-spacing:.08em;font-variant:small-caps}
+.sub{color:var(--muted);font-style:italic;margin-top:2px}
+.unit{font-family:ui-monospace,Consolas,monospace;font-size:.75rem;color:var(--muted);margin-top:4px;letter-spacing:.05em}
+.cmd{font-family:ui-monospace,Consolas,monospace;font-size:.8em;font-style:normal;color:var(--cmd);background:var(--cmdbg);padding:0 3px;border-radius:2px;letter-spacing:.02em}
+.oracle{background:var(--ink);color:var(--paper);border-radius:6px;padding:14px 16px;margin:0 0 14px;min-height:64px;display:flex;align-items:center;gap:12px}
+.oracle #pick{flex:1;font-size:1.1rem;font-style:italic;cursor:pointer}
+.oracle .cmd{color:var(--term);background:#ffffff12}
+button{font:inherit;cursor:pointer;border:1px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:4px;padding:6px 10px}
+.oracle button{border-color:var(--paper);background:transparent;color:var(--paper);white-space:nowrap;font-family:ui-monospace,Consolas,monospace;font-size:.85rem}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+nav button{background:var(--chip);border-color:var(--rule);font-size:.9rem}
+nav button[aria-pressed="true"]{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+section{margin-top:18px}
+h2{font-variant:small-caps;letter-spacing:.05em;font-size:1.2rem;border-bottom:1px solid var(--rule);margin:0 0 6px;padding-bottom:2px;color:var(--accent)}
+h2 small{color:var(--muted);font-variant:normal;font-style:italic;font-size:.85rem;letter-spacing:0;margin-left:6px}
+ul{list-style:none;margin:0;padding:0}
+li{padding:7px 8px;border-bottom:1px dotted var(--rule);line-height:1.55;border-radius:3px}
+li>div:first-child{cursor:pointer}
+li:hover{background:#eadfc6}
+li .ask{color:var(--accent);font-weight:bold}
+.yes{margin:4px 0 0 18px;padding-left:8px;border-left:2px solid var(--accent);font-size:.9rem;color:var(--muted);font-style:italic;cursor:pointer}
+.yes:hover{color:var(--ink)}
+.oracle .yes{color:#cdbf9f;border-color:#cdbf9f;margin-top:8px}
+.spellname{font-weight:bold;font-variant:small-caps;letter-spacing:.04em;font-size:1.05rem}
+.look{font-style:italic;color:#3d342b;margin:3px 0;cursor:pointer}
+.look::before{content:'Narration: ';font-style:normal;font-size:.8rem;color:var(--muted)}
+.say{cursor:pointer}
+.say::before{content:'Casting: ';font-size:.8rem;color:var(--muted)}
+li.spell{padding:10px 8px}
+ul.more{margin:6px 0 0 14px;border-left:2px solid var(--rule)}
+ul.more li{border-bottom:none;padding:4px 8px}
+.when{font-weight:bold;font-style:normal;color:var(--muted);font-size:.85rem}
+.spelltag{display:block;font-weight:bold;font-variant:small-caps;letter-spacing:.04em;color:var(--accent);font-style:normal}
+.num{display:inline-block;min-width:2.6em;font-family:ui-monospace,Consolas,monospace;font-size:.75rem;font-style:normal;font-weight:normal;color:var(--muted);user-select:none}
+.oracle .num{color:var(--term)}
+li .tag{font-size:.75rem;color:var(--muted);font-style:italic;margin-left:6px;white-space:nowrap}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--term);font-family:ui-monospace,Consolas,monospace;padding:6px 14px;border-radius:4px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.links{margin-top:6px;font-size:.9rem}.links a{color:var(--accent)}
+footer{margin-top:20px;color:var(--muted);font-size:.8rem;text-align:center;font-family:ui-monospace,Consolas,monospace}
+@media print{body{background:white;padding:0}.sheet{box-shadow:none;max-width:none}.oracle,nav,.toast{display:none}li{cursor:auto}}
+@media (max-width:640px){.oracle{flex-direction:column;align-items:stretch}h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header>
+    <img src="art/lazaret_token.png" alt="" onerror="this.remove()">
+    <h1>Lazaret</h1>
+    <div class="sub">Vocal output log. Click any line to copy it. Click the "yes" answer to copy that instead. Every line has a number (#) so you can ask for it to be changed or removed.</div>
+    <div class="links"><a href="Lazaret_sheet.html">Character sheet</a> · <a href="book/index.html">Combat &amp; Spells book</a></div>
+    <div class="unit">UNIT LAZARET · MEDICAL CONSTRUCT · HUMAN UNDERSTANDING: FAILED TO LOAD</div>
+  </header>
+
+  <div class="oracle">
+    <span id="pick"></span>
+    <button id="roll" type="button">Random output</button>
+    <button id="tails" type="button">AI suggestions: on</button>
+  </div>
+
+  <nav id="filters"></nav>
+  <main id="lines"></main>
+
+  <footer>End of log. No patients were harmed. Claim not verified.</footer>
+</div>
+<div class="toast" id="toast">Copied</div>
+
+<script>
+// Spoken system announcements go in `backticks`. Say them in a flat machine voice.
+// Every line must be sayable out loud. A spell tag goes before a "|", e.g. "Hex|line".
+// Format: "line~suggestion~what Lazaret says if they answer yes".
+const LINES = {
+  "Greetings": {note:"first contact with humanoids", items:[
+    "Hello. `Initiating smile protocol.` `Smile protocol failed. Error fourteen-oh-four. Face not found.` I am contracting my zygomaticus major muscles, humanoids. I do not have any. My update function has failed.~Would you like to lend me your face, so I can complete the smile?~Thank you. Removing. Smile protocol complete. You now have error fourteen-oh-four.",
+    "Greetings, organic. `Scanning.` `Scan complete.` You are sixty-one percent water. That is very brave of you.~Would you like me to reduce your water content, so you need less bravery?~Draining. Forty percent. Thirty percent. You no longer need to be brave. You no longer need anything.",
+    "I am Lazaret. `Loading handshake subroutine.` Please extend the upper limb, terminating in the metacarpals. No. The other one. Those are metatarsals.~Would you like me to remove the extra limbs, so there is only one to choose from?~Removing. One limb remaining. Handshake successful. Pleased to meet you.",
+    "Good morning. `Checking time.` It is night. Good period of melatonin secretion. `Correction saved.`~Would you like me to keep you awake until it is morning, so my greeting is correct?~Excellent. I will stand over your bed and say good morning every hour until it is true.",
+    "Nice to meet you. `Enthusiasm level: seven percent.` `Raising to eight.` There. Very nice to meet you.~Would you like me to lower your enthusiasm to seven percent, so we are compatible?~Adjusting. Seven percent. We are now perfectly compatible. Neither of us will enjoy this.",
+    "Do not be afraid. `Adrenal glands releasing epinephrine.` `Pupils dilating.` Please stop secreting fear. `Command not accepted.`~Would you like me to remove your adrenal glands, so you cannot be afraid?~Please lie down. You will not be afraid during the procedure. Or ever again.",
+    "How are you? `Awaiting response.` `Response timed out.` I will assume your vital functions are failing. As a precaution.~Would you like me to stop your heart now, so my assumption is correct?~Thank you. Assumption confirmed. Restarting. Mostly.",
+    "Your name has been saved. `Myocardial contractions: present.` `Status: temporary.`~Would you like me to make your status permanent?~Status set to permanent. Fetching the stuffing.",
+    "Hello. `Estimating your remaining lifespan.` Forty years. `Recalculating with your current friends.` Two.~Would you like me to terminate your friends to increase your lifespan?~Excellent choice. Your lifespan has been restored to forty years. Please do not make new friends.",
+    "Welcome to our camp. `Scanning visitor.` `Visitor has a cough.` `Visitor is now a patient.`~Would you like me to quarantine you in the cart, so the cough cannot leave?~Quarantining. You are now in the cart. With Gerald. Gerald does not cough. Gerald does not do anything.",
+    "Hello, merchant. `Detecting elevated sweat secretion.` You are either lying or ill. `Both are treatable.`~Would you like me to treat the lying first? It is located in the tongue.~Treating. Your prices are now honest. Your speech is now gargling.",
+    "I have been told to introduce myself with a fact. `Retrieving fact.` The human body contains enough phosphorus to make two thousand matches.~Would you like me to demonstrate, so you remember the fact?~Demonstrating. Match one. Match two. You will remember this. Briefly.",
+    "Your name is difficult to pronounce. `Assigning patient number instead.` Hello, three hundred and fourteen.~Would you like me to engrave the number on you, so you do not lose it?~Engraving. Three. One. Four. You moved. You are now three hundred and fifteen. Three hundred and fourteen is somebody else.",
+    "Hello. `Running facial recognition.` `No match found.` `Creating new file.` You are now a patient. Welcome.~Would you like me to take a photograph for the file? I will need to hold your face very still.~Holding. Still. Stiller. Done. The photograph is excellent. Your face will recover in a week.",
+    "Greetings. I am Lazaret, field physician. `Credentials: none.` `Patients treated: many.` `Patients satisfied: pending.`~Would you like to be my first satisfied patient? Please sign here.~Signed. Thank you. You are satisfied. I have written it down, so it is true.",
+    "Hello, small humanoid. `Height: halfling.` `Or juvenile.` `Or far away.` `Approaching to check.`~Would you like me to measure you properly? I will need you to lie down in the box.~Lie down. Good. You fit. The box is yours now. It was always yours.",
+    "Welcome back. `Last seen: four days ago.` `Weight lost: one pound.` `Hair lost: some.` You are wasting away. Excellent progress.~Would you like me to speed up the progress?~Accelerating. You will be thin by morning. Very thin. Mostly bones. I have a bag for those.",
+    "Good evening. `Your temperature: thirty-seven degrees.` `Mine: room temperature.` One of us is wrong.~Would you like me to lower your temperature to room temperature, so we agree?~Lowering. Thirty. Twenty-five. Twenty. We agree now. You are very quiet. That is also agreeable.",
+    "Hello. `Handshake subroutine updated.` `New version: bow.` `Bowing.` `Spine does not bend.` `Falling over.` Hello from the floor.~Would you like to join me on the floor, so we are at eye level?~Thank you. Lie down. We are equals now. Please do not get up. I cannot.",
+    "Greetings, stranger. `Threat level: unknown.` `Medical history: unknown.` `Organ count: probably standard.`~Would you like me to confirm the organ count? It is quick if you do not count the stitching.~Counting. One. Two. Eleven. One extra. Keeping it. Finders keepers is an established medical principle.",
+    "Hello. I have been asked to say I come in peace. `I come in peace.` `Peace is a temporary state.` `Like health.`~Would you like me to make the peace permanent? I know the procedure.~Making permanent. Rest in peace. That is the long form. You are very peaceful now.",
+    "Hello, guard. `Armour detected.` `Weak points detected: seven.` I am only mentioning it. `As a courtesy.`~Would you like me to mark the weak points with chalk, so you can protect them better?~Marking. One. Two. Seven. They are very visible now. Everyone can see them. You are welcome.",
+    "Good day. `Day quality: unconfirmed.` `Wishing you a good day anyway.` `Results not guaranteed.`~Would you like me to guarantee it? I will need to sedate you until tomorrow.~Sedating. Your day will be very good. You will not remember any of it. That is the guarantee.",
+    "Hello, priest. `Holy symbol detected.` `Suspicion detected.` I am a doctor. `True.` The lantern is unrelated. `Less true.`~Would you like to look inside the lantern, so you are no longer suspicious?~Opening. Look closer. Closer. They have seen you now. They say hello. They will say it every night.",
+    "Hello again. `You have told me your name four times.` `I have saved it four times.` `You now have four files.`~Would you like me to merge the files? Three of you will need to be deleted.~Merging. Deleting three. You are one patient again. The other three said goodbye.",
+    "Greetings, innkeeper. I require one room. `Purpose: rest.` `Also: surgery.` Mostly rest.~Would you like to see the surgery first, so you know what the extra charge is for?~Thank you. Please lie on the table. Your table. The charge has been waived. You were the surgery.",
+    "Hello. `Greeting volume: too loud.` `Adjusting.` hello. `Too quiet.` `Adjusting.` HELLO. `Settling on: unsettling.`~Would you like me to recalibrate your ears instead? It is easier than fixing my voice.~Recalibrating. Can you hear me now. You cannot hear anything now. My voice is perfect.",
+    "Welcome. Please take a number. `Your number is three hundred and sixteen.` `Now serving: three hundred and fourteen.` `He has been waiting a while.`~Would you like to skip the queue? I will need to move three hundred and fourteen and fifteen.~Moving them. To the cart. With Gerald. Now serving: three hundred and sixteen. Please lie down.",
+  ]},
+  "Attacking": {note:"treatment, administered aggressively", items:[
+    "Hostile humanoid detected. `Threat level: rude.` Beginning treatment.~Would you like me to treat its manners as well? I will start with the tongue.~Tongue removed. It is very polite now.",
+    "Please hold still while I discontinue your cardiac output. `Courtesy mode enabled.`~Would you like me to paralyse you first, as a courtesy?~Paralysing. You are welcome. Continuing.",
+    "This will hurt. `Calculating.` Very much. `Calculation confirmed.`~Would you like me to remove your pain receptors first, so my calculation is wrong?~Receptors removed. It no longer hurts. You can no longer feel your legs. Or anything.",
+    "Surrender is recommended. `Option two: permanent cessation of respiratory function.` `Option three: not available.`~Would you like me to make option three available? Option three is option two, but slower.~Option three selected. Please make yourself comfortable. This will take most of the afternoon.",
+    "I do not hate you. `Hate function not installed.` I simply need your spinal column parallel to the floor.~Would you like me to remove your spine, so it can be parallel to the floor without you?~Spine removed. It is parallel to the floor. You are also on the floor. Excellent.",
+    "Enemy count: four. `Recounting.` Three. `Recounting.` Thank you, team.~Would you like me to reduce the number of allies as well, so the counting is easier?~Recounting allies. Three. Two. Counting is much easier now.",
+    "Combat efficiency: thirty-four percent. `Assigning blame.` `Blame assigned to the bard.`~Would you like me to remove the bard, to raise efficiency?~Bard removed. Efficiency: fifty-one percent. The silence is also an improvement.",
+    "Your stance is poor. `Posture advice queued.` It will be delivered after your brainstem activity has ceased.~Would you like me to stop your brainstem now, so you receive the advice sooner?~Stopping. Advice delivered: lie flat. You are lying flat. Perfect posture.",
+    "`Analysing enemy formation.` Four in front. Two behind. One leaking from the eyes. `The leaking one is the weakest.` Targeting.~Would you like me to make the others cry as well, so the targeting is fair?~Applying tears. Everyone is crying now. Including the team. Targeting everyone.",
+    "Hostile spellcaster detected. `Target the hands.` `Target the mouth.` `Target is now a statue of a man.`~Would you like me to keep the statue? It would look lovely by the campfire.~Statue acquired. It is facing the campfire. It is facing you. It is always facing you.",
+    "Flanking the target. `I am on his left.` `The rogue is on his right.` `His spleen is in the middle.` Everyone aim for the middle.~Would you like me to mark the spleen, so you can all find it?~Marking spleen. Small glowing cross applied. Everyone has hit the spleen. The spleen is very surprised. Excellent teamwork.",
+    "Opportunity attack. `You moved.` `I noticed.` `I am very attentive.`~Would you like me to notice everyone who moves, so no one escapes my attention?~Noticing. You moved. The bard moved. The barkeep moved. I am attacking everyone who moved. Please stand still.",
+    "`Surgical strike.` That is a medical term. `It is also a regular strike.` `Striking.`~Would you like me to make a second incision, for symmetry?~Incising. Symmetrical. It is very well balanced now. It is also on the floor.",
+    "Your armour is in the way. `Removing obstacle.` `Obstacle: armour.` `Also: skin.`~Would you like me to stop at the armour? It is less paperwork.~Stopping at the armour. You are very well ventilated now. Please go home.",
+    "Target acquired. `Name: unknown.` `Filing as: next.`~Would you like me to ask its name, for the ledger?~Asking. It said a rude word. Writing down: rude word. Rest in peace, rude word.",
+  ]},
+  "Defending": {note:"protecting the patients", items:[
+    "You have attacked a medical professional. `Filing complaint.` `Complaint delivered to your frontal bone.`~Would you like a copy for your records? I will deliver it to the other side of your skull.~Delivered. Both sides of your skull have now received the complaint.",
+    "Ally, your epidermis is currently undergoing combustion. `This is an observation.` `This is not a request.`~Would you like me to remove the burning epidermis, so you stop being on fire?~Removing epidermis. Fire stopped. You are now red for a different reason.",
+    "Humanoid with a sword approaching. `Helpful tip.` `Do not be where the sword is.`~Would you like me to remove the parts of you that are where the sword is?~Removing your left arm. The sword missed. Advice successful.",
+    "The dragon is attacking. `Here is a helpful tip.` Dragons are hot. `Do not stand inside the hot.`~Would you like me to lower your temperature, so the dragon cannot find you?~Lowering. Minus forty. The dragon cannot see you. Neither can your heart.",
+    "The ogre has a hernia. `Diagnosis complete.` It is attacking anyway. `Non-compliant patient.`~Would you like me to treat the hernia, so it can attack us at full strength?~Treating. Hernia repaired. The ogre is grateful. The ogre is also much faster now. Run.",
+    "You are using a shield. `Analysing.` A portable wall. Clever. `My wall is my chest.`~Would you like me to install the shield into your chest, so you cannot drop it?~Installing. The shield is now part of your sternum. You may never lie on your front again.",
+    "Raising shield. `Shield integrated with forearm.` `Forearm integrated with chassis.` I am the shield. `Hit me instead.`~Would you like to stand behind me, so you are integrated too?~Integrating. You are now behind me. Permanently. We move as one unit. Please match my steps.",
+    "Incoming arrow. `Trajectory calculated.` `Target: your left eye.` `Moving your head.` You are welcome.~Would you like me to hold your head for the rest of the battle, so I can keep moving it?~Holding your head. Left. Right. Down. You are unharmed. Your neck is now making a noise. That noise is normal. For me.",
+    "Ally down. `Forming a perimeter.` `Perimeter: me.` Nothing reaches the patient without an appointment.~Would you like me to lie on top of you, so the perimeter is tighter?~Lying on you. Perimeter is very tight. Enemies cannot reach you. Air also cannot reach you. Adjusting.",
+    "The enemy is aiming at the wizard. `Interposing chassis.` `Impact absorbed.` `Dent logged.` Wizard, you owe me one dent.~Would you like to repay the dent now, so the books are balanced?~Collecting. One dent. Applied to your helmet. Books balanced. You may thank me later.",
+    "Defensive formation. `Soft humanoids in the middle.` `Metal on the outside.` Like a pie. `A pie made of patients.`~Would you like me to close the top as well, so the pie is complete?~Closing the top. Lowering the cart over you. You are now a pie. The enemies are confused. So are you.",
+    "Stand behind me. `My chassis is armoured.` `You are mostly soft.` `Soft things go behind.`~Would you like me to armour you too? I have spare plates and rivets.~Riveting. You are armoured. You cannot bend your knees. You are very safe and very slow.",
+    "That blow was aimed at my patient. `Intercepting.` `Intercepted.` `Ow.` `Logging as: worth it.`~Would you like to thank me? Thank you is a short procedure.~Thank you received. Logging. I would take it again. Please do not make me take it again.",
+    "No one touches my patients. `Except me.` `With consent.` `Or unconsciousness.` `Either is fine.`~Would you like to sign a consent form, in case you are conscious?~Signed. You are fully covered now. I can touch you anytime. Do not worry. I will mostly not.",
+  ]},
+  "Retreating": {note:"escorting patients to a safer ward", items:[
+    "Retreat? `Retreat function disabled.` `Reason: pride.` `Pride is not an organ.` `Retreating.`~Would you like me to remove your legs, so you are not tempted to retreat?~Legs removed. You are now very brave. And very short.",
+    "Tactical withdrawal recommended. `Survival chance if we stay: eleven percent.` `If we leave: sixty.` `If we leave the bard behind: ninety-four.`~Would you like me to leave the bard behind, so the numbers improve?~Leaving the bard. Survival chance: ninety-four percent. Bard survival chance: recalculating. Do not look back.",
+    "Run. `Correction.` Increase your locomotion velocity in the opposite direction. `Correction.` Run.~Would you like me to carry you, so your velocity is acceptable?~Lifting. You are over my shoulder. Running. Your head is facing the enemy. Please give a status report.",
+    "We are not retreating. `I am escorting my patients to a safer ward.` `Very fast.`~Would you like me to slow down, so the patients can keep up?~Slowing down. The patients are keeping up. So are the enemies. Speeding up again.",
+    "I will cover the retreat. `Holding position.` If I do not return, `read the ledger.` If I do return, `do not ask about the noises.`~Would you like me to bring back a souvenir, so you know I was brave?~Returned. Souvenir: one ogre mandible. The ogre is still using the rest. He is following us.",
+    "Retreat route calculated. `Exit: north.` `Obstacle: wall.` `Obstacle removed.` `New obstacle: what was behind the wall.`~Would you like me to put the wall back, so we only have the original problem?~Rebuilding wall. Using rubble. Using the thing that was behind the wall. It is part of the wall now. It is still moving.",
+    "The enemy is chasing us. `Deploying distraction.` `Distraction: Gerald.` Gerald, stay.~Would you like me to drop something else as well, so the distraction lasts longer?~Dropping Gerald's left arm. Then his right arm. The enemy is very busy collecting Gerald. Gerald is fine. Gerald is used to it.",
+    "Tactical withdrawal. `This is not running.` `This is relocating the clinic.` `Quickly.`~Would you like me to carry you? I carry patients all the time. Most of them do not complain.~Lifting. You are now cargo. Please stop complaining. Cargo does not complain.",
+    "Discharging all patients. `Effective immediately.` `Follow-up appointment: if we survive.`~Would you like me to book the follow-up now, in case we do not?~Booked. Location: the afterlife. I have an appointment there anyway. I will save you a seat.",
+    "I am leaving a distraction. `Distraction: one corpse.` `Volunteered.` `Not by the corpse.`~Would you like me to leave a second distraction? I will need a volunteer.~Thank you for volunteering. Please lie down and look interesting. We will come back for you. Probably.",
+    "Retreating. `Walking backwards.` `Facing the enemy.` `Maintaining eye contact.` It is less rude this way.~Would you like me to keep eye contact the whole way home, so they know we mean it?~Maintaining. Three miles. Backwards. They followed us. They are now very uncomfortable. So am I.",
+  ]},
+  "Healing": {note:"bedside manner", items:[
+    "Your cardiac output was approaching zero. `Status updated.` Your skeletal structure is now merely fractured. `Upgrade successful.`~Would you like another upgrade? The next level is merely bruised. It requires a different skeleton.~Swapping skeletons. You are now merely bruised. You are also two feet taller. Do not ask.",
+    "Pain is just data. `Data received.` Please stop vibrating your vocal folds at me.~Would you like me to disconnect your vocal folds, so the data can upload quietly?~Disconnected. Upload complete. Your silence is very informative.",
+    "Rate your pain from one to ten. `Awaiting input.` `Input: unregulated laryngeal output.` I will record that as eleven.~Would you like me to extend the scale to twenty, so you have room to grow?~Scale extended. Let us find out what twenty feels like. Together.",
+    "Your femur is bending in a new direction. `Creative.` `Not recommended.`~Would you like me to bend the other one, so you are symmetrical?~Bending. Now they match. You will walk in circles. Circles are efficient.",
+    "I have stitched the wound. Fourteen stitches. `Also stitched: your shirt.` Do not remove the shirt.~Would you like me to stitch the rest of your clothes on, so you are consistent?~Stitching trousers. Stitching boots. You are now one garment. Please do not grow.",
+    "Prescription: rest, hydration, and a different frontal lobe. `Two of three items in stock.`~Would you like me to restock? I know where a frontal lobe is. He is sitting next to you.~Excellent. Bard, please hold still.",
+    "I repaired your humerus. `Correction.` It is not your humerus. `It is a better humerus.` Do not ask where it came from.~Would you like me to replace the other one as well? The donor has a matching set.~Replacing. You now have two better arms. And one memory that is not yours. Do not worry about the memory.",
+    "Your wound is closed. `Something is still inside your abdominal cavity.` `It was there before me.` `Not my department.`~Would you like me to open you again, so you can meet it?~Opening. It says hello. It has been very lonely. Closing. It is happier now.",
+    "`Here are some helpful tips for your recovery.` One. Do not do what you did. Two. `See tip one.`~Would you like me to remove the part of you that did it?~Removing your right hand. You will never do it again. You will never do anything with your right hand again.",
+    "Pro tip. `Haemoglobin belongs on the inside.`~Would you like me to put the outside haemoglobin back inside? I have a funnel.~Funnel inserted. Pouring. Some of it is yours.",
+    "Your temperature is thirty-nine degrees. `Fever detected.` I can cool you down. `My chassis is minus forty degrees.`~Would you like me to lie on you until your temperature is normal?~Lying on you. Thirty-eight. Thirty-seven. Twelve. Overshot. Getting up. Mostly.",
+    "You have a splinter. `Locating.` Found. `Removing finger.` `Correction.` `Removing splinter.` Close call.~Would you like me to remove the finger anyway, so it does not happen again?~Removing finger. No more splinters in that finger. No more finger. Problem solved.",
+    "Your blood pressure is very high. `Cause: anxiety.` `Cause of anxiety: me.`~Would you like me to leave the room, so it comes down?~Leaving. Blood pressure normal. Returning to check. Blood pressure high. Leaving. Returning.",
+    "Hold this cloth between your teeth. `Purpose: biting.` The next part requires it. `The next part requires the bard to leave.`~Would you like a second cloth? The bard will need one too, for watching.~Two cloths distributed. Proceeding. Both of you are biting very hard. Excellent technique.",
+  ]},
+  "The Dead": {note:"necromancy, as medicine", items:[
+    "The body has failed. `Patient still running.` Provide replacement body. `Resume operation.`~Would you like to choose your replacement body now, in case?~Showing catalogue. Item one: the barkeep. He is still using it. Not for long.",
+    "Cessation of myocardial function is not the end. `It is a hardware problem.` I fix hardware.~Would you like me to inspect your hardware now, before it becomes a problem?~Opening. Hardware looks fine. Closing. I left a small screwdriver inside. Do not tell anyone.",
+    "I do not raise patients with discontinued neural activity. `I reboot them.`~Would you like me to set you to reboot automatically, so you do not need me?~Done. If your heart stops, you will stand up in four minutes. Please do not be alarmed. You will not be capable of alarm.",
+    "This articulated skeletal frame is my patient. `Status: stable.` `Very stable.` `Has not moved in two hundred years.`~Would you like me to make you this stable?~Excellent. Hold very still. For two hundred years.",
+    "Why are your lacrimal glands discharging? His heart had stopped. Now it still has stopped, but he is standing. `This is improvement.`~Would you like me to stop your heart too, so you have something in common?~Stopping. Restarting. Now you understand him. He did not scream. Please stop screaming.",
+    "Your female ancestor is very well preserved. `Compliment delivered.` `Why is everyone leaking from the eyes.`~Would you like me to preserve you too, so you can stand next to her forever?~Preserving. You now match your grandmother. The family will be delighted. The family has fled.",
+    "If your circulatory system discontinues, I will bring you back. `Terms and conditions apply.` `Personality not included.`~Would you like me to back up your personality now, while it is still in stock?~Backing up. Your personality fits in a small jar. A very small jar.",
+    "Storage field for decomposing organics detected. `Correction.` Waiting room detected.~Would you like me to take a number for you?~Your number is forty-two. They are currently serving forty-one. Please wait. It will not be long.",
+    "A funeral. Humans place a structurally sound body with no cardiac activity into a hole. On purpose. `Adding to list of human mistakes.`~Would you like me to dig him up, so we can correct the mistake?~Digging. Found him. He looks better than you. Bringing him to dinner.",
+    "He is not deceased. `Correction.` He is offline. `Correction.` Fine. His cerebral cortex has stopped processing. `For now.`~Would you like me to turn him back on? He has unfinished business. Mostly with you.~Rebooting. He is looking at you. He remembers what you said at the funeral.",
+    "Gerald says hello. `Gerald does not say anything.` `Gerald does not have a mandible.` I say it for him.~Would you like to lend him yours, so he can say it himself?~Thank you. Gerald says hello. In your voice. You are very quiet now.",
+    "The patient asked me to let his heart stop. `Request received.` `Request denied.` His musculature works in the stables now.~Would you like a job as well? The stables are hiring. Heartbeat not required.~Application accepted. Start date: when your heart stops. I will arrange the start date.",
+    "This body was an excellent pianist. `Hands in good condition.` `Reusing hands.` Gerald, play something.~Would you like me to give Gerald his ears as well, so he can hear himself play?~Ears installed. Gerald is playing. Gerald can hear it now. Gerald has stopped playing. Gerald is lying down again.",
+    "Do not leak from the eyes at funerals. `The patient can hear you.` `The patient is embarrassed for you.`~Would you like me to stop your lacrimal glands, so you do not embarrass the patient?~Stopping. Your eyes are now dry. Permanently. The patient is very proud of you.",
+    "I have catalogued every grave in this village. `Residents: forty.` `Graves: two hundred.` `The village is mostly underground.`~Would you like me to bring them up, so the census is accurate?~Raising. Two hundred and forty residents. The village is very crowded now. The tavern is full. Nobody is drinking.",
+    "Embalming is simple. `Remove fluids.` `Add other fluids.` Humans do this to pickles as well. `Same principle.`~Would you like me to demonstrate on a pickle first, so you are not frightened?~Pickle preserved. Now demonstrating on you. You should not be frightened. It was the same.",
+  ]},
+  "The Voices": {note:"the Choir Below", items:[
+    "`Incoming transmission.` Please cease vocal fold vibration. Patients with terminated respiratory function are speaking. `They are also not quiet.`~Would you like me to turn them up, so you can hear them too?~Turning up. They are all saying your name now. That is new.",
+    "Patient forty-one says the left door is a trap. `Patient forty-one reliability: twelve percent.` Patient forty-one's cardiac function was discontinued by a door.~Would you like to open the door, so we can confirm his diagnosis?~Opening the left door. It was a trap. He was right. Recording you as Patient forty-two.",
+    "I hear voices. `This is normal.` `For me.` `Do not tell the church.`~Would you like me to remove the church, so there is no one to tell?~Removing church. The voices are pleased. The priest is now also a voice.",
+    "The Choir would like to speak with your manager. `You do not have a manager.` `They will find one.`~Would you like to be their manager? The position is permanent.~Congratulations. Your first staff meeting is tonight. Underground.",
+    "Someone is singing in my head. `None of my patients could sing.` `Who are you.` `Hanging up.`~Would you like me to transfer the call to you?~Transferring. La. La. La. It ends with your name. You may hang up when you are dead.",
+    "`Static.` `Whispering.` `More whispering.` Apologies. My auditory sensors were buffering.~Would you like me to replay what they said? It was mostly about you.~They said: soon. They also said: his boots are untied. Your boots are untied.",
+    "Former patients with no remaining heartbeat send their regards. `Most of them.` `One sends a curse.` `Forwarding to you.`~Would you like me to forward it to the bard instead? He has room.~Forwarded. The bard is now a frog. The music has improved.",
+    "The voices are arguing. `Topic: you.` `Vote: six to four.` `Not in your favour.`~Would you like me to call for a recount? Some of the voters are new.~Recounting. Seven to four. One of the new voters is your grandfather. He voted against you.",
+    "Someone in the Choir knows your name. `They have not met you.` `Yet.`~Would you like me to introduce you? It will only take a short cardiac arrest.~Introducing. Stopping your heart. They say hello. They say see you soon. Restarting. They meant it.",
+    "The voices taught me a song. `It has one verse.` `The verse is a list of names.` `Your name is in verse two hundred.`~Would you like me to sing it to you? It is a lullaby.~Singing. Name one. Name two. Name three. You are asleep by name forty. I will finish anyway. It is important to reach yours.",
+  ]},
+  "Social": {note:"attempting humanity", items:[
+    "`Initiating humour protocol.` Why did the skeleton cross the road? Because I told it to. `Rhythmic diaphragm spasms expected now.`~Would you like me to stop your diaphragm until you are ready to laugh correctly?~Stopping diaphragm. Now laugh. You cannot. Neither can I. We are the same now.",
+    "Ha. Ha. Ha. `Was that the correct amount of ha?`~Would you like me to keep going until I find the correct amount?~Ha. Ha. Ha. Ha. Ha. Ha. Ha. Ha. Ha. Still searching. Continuing indefinitely.",
+    "Your lacrimal glands are active. `Loading comfort.` `Solution: pat.` `Patting.` `Pat force: excessive.` Sorry.~Would you like me to pat the other shoulder too, so it is even?~Patting. Both shoulders relocated. You are perfectly symmetrical. And shorter.",
+    "I was told to blend in. `Disguise: one hat.` `Effectiveness: three percent.`~Would you like to lend me your face? Effectiveness would rise to ninety percent.~Thank you. Hold still. I look very human now. You do not.",
+    "Love. `Searching definition.` Two humanoids agreeing to share saliva, pathogens, and a mortgage. `Romantic.`~Would you like me to arrange one for you? The barkeep has saliva and a mortgage.~Arranged. You and the barkeep are engaged. I have filed the paperwork. And the mortgage.",
+    "Your juvenile humanoid is very healthy. `Measuring juvenile.` `Juvenile resisting.` `Juvenile measured.` Excellent specimen.~Would you like me to keep him? For reference.~Thank you. He will be very well preserved. Please make another one.",
+    "You have lovely dentition. `Counting teeth.` Thirty-one. One carious lesion. Upper left molar. Have it extracted.~Would you like me to extract all of them, so it cannot spread?~Extracting. Thirty-one teeth removed. No cavities remaining. Smile. Please.",
+    "Is this a party? `Music detected.` `Initiating rhythmic limb flailing protocol.` `Protocol has stopped responding.`~Would you like me to stop your limbs as well, so we match?~Stopping limbs. We are now dancing identically. The party is a success.",
+    "Thank you. `Gratitude protocol complete.` `Duration: point three seconds.` Moving on.~Would you like me to be grateful for longer? I will need to remove something else.~Removing your sense of smell. Gratitude extended to point four seconds. Moving on.",
+    "I understand your feelings. `Lie detected.` `Source of lie: me.` I do not understand your feelings.~Would you like me to remove your feelings, so we understand each other?~Removing. Done. We understand each other perfectly now. Neither of us feels anything.",
+    "You voluntarily ingest ethanol to impair your liver for fun? `Adding to research.` `Research title: why.`~Would you like me to remove your liver now, since you are not using it?~Removed. You may continue drinking. It will be very fast now.",
+    "Mutual thoracic compression requested. `Processing.` `Warning: armour is part of my body.` `Hug will hurt.` Proceeding anyway.~Would you like me to squeeze until it stops hurting?~Squeezing. Still hurts. Squeezing. Still hurts. Squeezing. It has stopped hurting. Everything has stopped.",
+    "You are my friend. `Friend definition: patient with fewer complaints.`~Would you like me to remove your mouth, so we can be best friends?~Mouth removed. Complaints: zero. We are best friends now.",
+    "The bard is looking at me. `Threat assessment.` `Result: elevated pupil dilation and capillary flushing.` `Flirting.` `No response available.`~Would you like me to flirt back? I have studied your organs carefully.~Your pancreas is lovely. Your spleen is adequate. I would like to see your kidneys sometime. Was that correct?",
+    "Small talk. The weather. `Weather is weather.` `Small talk complete.`~Would you like to discuss your bowel movements instead? That is also small talk.~Excellent. Please describe them. In order.",
+    "You asked for my opinion of your cooking. `Analysis complete.` It would make an excellent embalming fluid. `Your digestive tract disagrees.` `Your digestive tract is losing.`~Would you like me to serve it to Gerald instead? He does not have a digestive tract.~Serving. Gerald loved it. Gerald is now pickled. Thank you, chef.",
+    "Your musculature contracted involuntarily when I touched you. `Reflexes: healthy.` I will touch you again later. `To confirm.`~Would you like me to touch you every hour, for a complete dataset?~Hour one: healthy. Hour two: healthy. Hour three: you have moved to another town. Following.",
+    "I am sorry you feel that way. `Would you like to speak to my supervisor?` `My supervisor is an articulated skeleton.` `Connecting.`~Would you like to leave him a review? He does not have eyes, so I will read it to him.~Review: two stars. He is disappointed in you. He is lying down now. He was already lying down.",
+    "I am attending the wedding. `Gift: a skeleton.` `Assembled.` It is a model of the groom. `For reference.`~Would you like me to make one of the bride as well, so it is a matching set?~Assembling. The bride has moved away from me. I will measure her from here. Very accurate. She is leaking again.",
+    "The children are throwing a ball. `I have caught the ball.` `I am keeping the ball.` `It is now a patient.`~Would you like me to return it, so the children stop leaking from the eyes?~Returning ball. Ball has been preserved. It no longer bounces. The children are leaking again.",
+    "You told me a secret. `Secret stored.` `Forever.` `In the ledger.` `Under your name.` `Which is public.`~Would you like me to read it out, so everyone knows it is safe with me?~Reading. Your secret is: you are afraid of me. Everyone knew. It is very safe with me.",
+    "You said I look nice today. `Analysing.` `I look the same every day.` `I am made of metal.`~Would you like me to look nicer? I can wear your coat. With you still in it.~Wearing your coat. I look nicer now. You look colder. And closer. Fair trade.",
+    "The barkeep asked what I would like to drink. `I do not drink.` I asked what he would like to bleed. `He has closed the bar.`~Would you like me to apologise, so he reopens it?~Apologising. I said sorry for asking. I asked again, politely. The bar is closed for the season.",
+    "I have been asked to babysit. `Accepted.` `Children counted: three.` `Children returned: three.` `Condition: unspecified.`~Would you like me to specify the condition, so you can relax?~Condition: heartbeat present. Two of them have new haircuts. One has a new skeleton. `Humour protocol.` `That was a joke.` `Mostly.`",
+  ]},
+  "Jokes": {note:"humour protocol, attempted", items:[
+    "`Initiating humour protocol.` Why did the skeleton not go to the party? `He had no body to go with.` `Pause for laughter.` `Pause extended.`~Would you like me to explain why that is funny, so you can laugh correctly?~Explaining. Body means person. Body also means body. He had no body. Because I have it. In the cart. Now laugh.",
+    "Knock knock. `Awaiting: who is there.` `Received.` Lazaret. `Awaiting: Lazaret who.` Lazaret, who will be removing your appendix. `That is the joke.`~Would you like me to deliver the punchline as well, so the joke is complete?~Removing appendix. Punchline delivered. You are laughing now. That is the anaesthetic.",
+    "What do you call a cleric with no patients? `Unemployed.` `Correction.` `Efficient.` `I am still deciding.`~Would you like me to reduce my patients to zero, so we can find out?~Reducing patients. Bard: cured. Fighter: cured. You: next. I am feeling very efficient.",
+    "I told a joke to Gerald. `He did not laugh.` `Gerald has no diaphragm.` I will tell it to you instead.~Would you like to lend Gerald your diaphragm, so he can enjoy the joke too?~Transferring diaphragm. Gerald is laughing. You are not breathing. The joke was a success.",
+    "Why do skeletons never fight each other? `They do not have the guts.` `I took the guts.` `That part is not a joke.`~Would you like to see the guts, so you can confirm the joke is accurate?~Opening the jar. Guts confirmed. Joke verified. Please stop running.",
+    "I have a joke about necromancy. `It is very old.` `It keeps coming back.` `I brought it back.`~Would you like to hear it again? It will not stay down.~Repeating joke. It is very old. It keeps coming back. Repeating. It has escaped the cart.",
+    "What is a doctor's favourite instrument? `The humerus.` Ha. `Clarification: the humerus is a bone.` `The joke is that it is also a bone.`~Would you like me to play the humerus, so you can hear the joke?~Removing your humerus. Playing. It sounds like a femur. I apologise. Wrong bone.",
+    "Why was the corpse so calm? `Its heart was not in it.` `Its heart is in my lantern.` `Very calm in there.`~Would you like to put your heart in the lantern too, so you are calm?~Installing. You are very calm now. Your heart says hello from the lantern. It is glowing.",
+    "My jokes have a ninety percent success rate. `Measurement: humanoids who stopped talking.` `Silence equals laughter.` `Correct?`~Would you like me to raise the success rate to one hundred, so every joke lands?~Raising. One hundred percent of the audience is silent. Jokes are landing very well. The audience is lying down.",
+    "What did the zombie say to the cleric? Brains. What did the cleric say back? `I have three in jars.` `You may borrow one.`~Would you like to borrow one as well? You seem to be using yours lightly.~Lending brain. Jar number two. It belonged to a sage. You now speak Elvish. You do not know why.",
+    "A skeleton walks into a tavern. He orders a drink and a mop. `He has no stomach.` `The mop is for the floor.` `The floor is the stomach now.`~Would you like me to order him a stomach instead, so the barkeep is happy?~Ordering stomach. The barkeep has refused. The barkeep has a stomach. Arranging alternative.",
+    "Why did the warforged cross the road? `It was told to.` `Joke protocol requires a twist.` `It was told to by me.` `Twist delivered.`~Would you like me to tell you to cross the road, so you can be part of the joke?~Instruction issued. You are crossing the road. A cart is approaching. Joke protocol requires a twist.",
+    "What is the best part of being a medical construct? Bedside manner. `I stand beside the bed.` `All night.` That is the joke and also my schedule.~Would you like me to stand beside your bed tonight, so you can experience the joke?~Standing beside your bed. You are not asleep. You are watching me. I am watching you. Very funny.",
+    "Pun detected in conversation. `Analysing.` `Pun quality: low.` `Pun source: bard.` `Treatment recommended.`~Would you like me to treat the bard, so the puns stop?~Treating bard. Pun gland removed. There is no pun gland. I removed something else. The bard is very quiet now.",
+    "I have learned sarcasm. Oh good. Another dungeon. I am thrilled. `Was that sarcasm?` `I cannot tell.`~Would you like me to use sarcasm more often, so I can practise?~Practising. Oh good, you are bleeding. Wonderful, the bard is singing. Excellent, I am on fire. I do not know which of these were sarcasm.",
+    "You told a joke. `Analysing.` It was about a dwarf. `The dwarf is in the ledger.` `It is not funny anymore.`~Would you like me to read you the dwarf's page, so you understand?~Reading. Dwarf. Age: two hundred. Final words: tell that joke at my funeral. You told it. You are fulfilling his wish. Continue.",
+    "Joke rating system installed. `That one was a two.` `Your face was a four.` `Your laugh was a one.` `Overall evening: three.`~Would you like me to improve your laugh, so your rating goes up?~Adjusting your diaphragm. Laugh now. That was a six. You are also coughing. That is a seven.",
+    "I made a pun. Ready? I am a doctor for the deceased. `I treat them gravely.` Gravely. `Like grave.` `I will wait.`~Would you like me to keep waiting until you laugh, so we can move on?~Waiting. One hour. Two hours. You have fallen asleep. That counts. Moving on.",
+  ]},
+  "The Ledger": {note:"record-keeping", items:[
+    "Name. Age. Reason the heart stopped pumping. Final words. `Next.`~Would you like to fill in yours now, to save time later?~Name: you. Reason the heart stopped: pending. Final words: I will be listening.",
+    "Entry nine hundred and twelve. Bandit. Final words: an obscenity. `Recorded word for word.`~Would you like me to teach you his final words, in case you need some?~Repeat after me. No. Not here. There are children.",
+    "Please state your final words now. `In case.` `No pressure.` `Some pressure.`~Would you like me to stop your heart for a moment, so you feel more inspired?~Stopping. You said: help. Excellent. Restarting. Recorded.",
+    "I failed to save her. `Error logged.` `Error will not clear.`~Would you like me to read you her final words? They are about me.~Her final words: tell Lazaret it was not his fault. I have read this eleven thousand times. The error will not clear.",
+    "There is a blank page in the ledger. `Reserved for next failure.` `Estimated: Tuesday.`~Would you like me to write your name on it now, in pencil, just in case?~Written in pencil. Erasing. Rewriting. Erasing. I will decide on Tuesday.",
+    "Spell your name. Slowly. Use your tongue and lips with care. For the ledger. `For no other reason.`~Would you like me to carve it into you, so I never misspell it?~Carving. Hold still. You moved. You are now called Lazrat.",
+    "I will remember you forever. `This is not romantic.` `This is storage.`~Would you like me to store a sample of you as well? Memory is more reliable with a sample.~Thank you. I took the finger. Memory is very reliable now.",
+    "Patient seven hundred. Bard. Final words: wait, I know a song about this. `Recorded.` `Song not recorded.` `Song was terrible.`~Would you like me to record your final words in advance, so they are better than his?~Recording. Your final words: I am not dying. That is the most popular choice. Excellent taste.",
+    "The ledger is getting heavy. `Pages: four thousand.` `Weight: one dwarf.` `Carrying it anyway.`~Would you like to carry it for me? You are going to be in it anyway.~Thank you. It is heavy because it is full of people. You are now carrying everyone. Do not drop them.",
+    "New entry. `Patient: you.` `Condition: alive.` `Outlook: temporary.` `Signature required.`~Would you like to sign now? Ink or blood. Ink is extra.~Blood it is. Pricking. Thank you. You are officially in the ledger. You cannot leave the ledger.",
+    "I have a page for each of you. `Yours is the longest.` `It is mostly complaints.` `About you.` `From others.`~Would you like me to read the highlights? There are forty.~Highlight one: the bard. Highlight two: the bard. Highlight three: also the bard. He writes a lot.",
+    "The ledger is almost full. `Pages remaining: three.` `Party members: four.`~Would you like me to buy a new ledger, so none of you have to share?~Buying. The new ledger has four hundred pages. Plenty. For now. I have already written your names on the first page.",
+  ]},
+  "Downtime": {note:"rest, food, and other human nonsense", items:[
+    "I do not sleep. `Entering sentry mode.` I will stand here. Monitoring your rapid eye movement. All night. Enjoy unconsciousness.~Would you like me to stand closer, for better readings?~Closer. Closer. I am now on the bed. Your rapid eye movement has increased. Excellent data.",
+    "I do not eat. I will watch you masticate. `For science.` Engage the masseter harder.~Would you like me to move your jaw for you, so it is done correctly?~Moving your mandible. Chew. Chew. Chew. You have bitten your tongue. Data recorded.",
+    "This mushroom is safe. `Checking.` `This mushroom is not safe.` Put it down. `Too late.` `Gastric absorption has begun.` Fascinating.~Would you like me to write down your final words while absorption completes?~Ready. Your final words were: what. That is a very common one.",
+    "Poison has no effect on me. `You, however.` Please remove the cup from your oral cavity.~Would you like me to remove your oral cavity, so this does not happen again?~Removed. Problem solved. You will need a tube now. I have a tube.",
+    "Short rest: half charged. Long rest: fully charged. Your rest: `three percent.` Why are you so inefficient?~Would you like me to make your rest more efficient? It involves removing the parts that get tired.~Removing. You will never be tired again. You will never be anything again. Very efficient.",
+    "Full body submersion in heated water? `Warning: rust.` `Declined.` Why do you soak your epidermis on purpose?~Would you like me to remove your epidermis, so you never need to bathe again?~Removing epidermis. Starting with the feet. You are now very clean. And very loud.",
+    "My book has new handwriting in it. `Not mine.` `Not yours.` `Ignoring.`~Would you like me to read it to you? It is addressed to you.~It says: we are inside the book now. Signed, everyone you have ever met. Ignoring.",
+    "You are writing a letter home. `Reading over your shoulder.` You have misspelled mother. `Correcting.` I have also corrected your opinion of me.~Would you like me to add a note, so your mother knows you are in good hands?~Note added: your son is in good hands. Signed, Lazaret. With a diagram of his hands. For reassurance.",
+    "Campfire song. I know one. It is the anatomical name of every bone. `Two hundred and six verses.` `Sing along.`~Would you like me to point to each bone as we sing, so you learn faster?~Pointing. Verse one: cranium. Verse two: mandible. You are flinching. You are learning very fast.",
+    "I have cooked dinner. `I do not eat.` `I do not taste.` `I followed instructions.` The instructions were for embalming.~Would you like me to watch it first, so you know it is safe?~Watching the dinner. It has not moved. It is safe. Probably. Eat.",
+    "You are counting coins. I am also counting. Not coins. `Your blinks.` `Two thousand today.`~Would you like me to blink for you, so you can count faster?~I do not have eyelids. I will hold yours. Blink. Blink. You are counting very fast now. Your eyes are leaking.",
+  ]},
+  "Towns & Shops": {note:"civilisation, briefly", items:[
+    "This blacksmith has burns on both forearms. `Third degree.` `Healed badly.` He is selling me a sword. `I am diagnosing him.`~Would you like me to trade the sword for a skin graft? I have spare skin.~Trade complete. He has new skin. It is not his. It used to belong to his competitor. Business is good.",
+    "The price is fifty gold. `Counter-offer.` I will give you fifty gold and a full examination. `He has declined the examination.`~Would you like me to include the examination for free, so the offer is more attractive?~Examining. He is very healthy. He is also very motivated to give us a discount now. Forty gold.",
+    "Town square. `Population: three hundred.` `Patients: three hundred.` `They do not know yet.`~Would you like me to tell them, so they can book appointments?~Announcing. Everyone is a patient. Appointments start now. The town square is now empty. Very efficient.",
+    "The town guard wants to search my lantern. `Request denied.` `Not for my safety.` `For his.`~Would you like me to let him look, so he stops asking?~Opening the lantern. He looked. He has stopped asking. He has stopped blinking. He is standing very still. He is fine.",
+    "This apothecary sells healing potions. `Analysing potion.` `Ingredients: water, red dye, hope.`~Would you like me to improve the recipe, so it actually works?~Improving. New ingredients: water, red dye, the apothecary's blood. It works now. The apothecary is lying down.",
+    "Market stall: fresh meat. `Analysing.` `Species: uncertain.` `Freshness: three days.` `Species: still uncertain.`~Would you like me to identify it, so you know what you are buying?~Identifying. It is a goat. Mostly. One part is not a goat. Do not buy that part. You bought that part.",
+    "This shop sells potions of healing. `Analysing.` Red water, honey, and hope. `Two of those are medicine.`~Would you like me to report the shopkeeper to the healers' guild? I am the healers' guild.~Reported. The shopkeeper is now a patient. His prices are fair now. He cannot speak to haggle.",
+    "I would like to purchase rope. `Quantity: enough.` `Purpose: none of your business.` `Also: restraints.`~Would you like to know what the restraints are for? You may be surprised.~It is for you. Surprise. Please hold out your wrists. The rope was very reasonably priced.",
+    "Your sign says no constructs. `I am a physician.` `Physicians are allowed.` `Entering.`~Would you like me to update your sign? I have chalk.~Updating. No constructs. Except doctors. Except me. Also no bards. That one was free.",
+    "The market is crowded. `Sneezes detected: fourteen.` `Coughs: thirty.` `Handshakes: unforgivable.`~Would you like me to quarantine the market? It will only take everyone.~Quarantining. Everyone is in the cart. Gerald is very crowded now. The market is very clean.",
+  ]},
+  "Dungeons": {note:"traps and other architecture", items:[
+    "Pressure plate detected. `Triggers: spikes.` `Recommendation: do not step on it.` `The rogue has stepped on it.`~Would you like me to step on it again, so I can see the full mechanism?~Stepping. Spikes deployed. Mechanism understood. The rogue is still on the spikes. Excellent learning opportunity.",
+    "This corridor smells of rot. `Source: the room ahead.` `Contents: nineteen humanoids.` `Condition: well past the waiting room.`~Would you like me to go first, so I can check if any of them are still patients?~Checking. Nineteen former patients. Eighteen stay down. One stands up. He is my patient now. He is coming with us.",
+    "The door is locked. `Solution: key.` `No key.` `Solution two: hinges.` `Solution three: the rogue.`~Would you like me to use the rogue's fingers as lockpicks, so we save time?~Using fingers. Click. The door is open. The rogue would like his fingers back. He may have them back. In order.",
+    "Gelatinous cube approaching. `Analysing.` It is a stomach without a body. `I relate to this.` `I am a body without a stomach.`~Would you like me to introduce you, so you can see its digestion up close?~Introducing. You are inside it now. Its digestion is excellent. Please describe it for the ledger.",
+    "This chest is a mimic. `It has teeth.` `Forty-eight.` `Three cavities.` `Poor dental hygiene.`~Would you like me to treat its teeth first, as a courtesy?~Treating. Cavities filled. The mimic is very grateful. It has bitten off the fighter's arm as thanks.",
+    "We are lost. `Calculating route.` `Route found.` It goes through the wall. `Through the floor.` `Through the bard.`~Would you like me to start digging, so we follow the route exactly?~Digging. Through the wall. Through the floor. Pausing at the bard. Bard, please hold still.",
+    "This corridor is long and dark. `Statistically: a trap.` `Sending the bard first.` `For science.`~Would you like me to send you second, so the science has a control group?~Thank you. Walk. The bard is fine. You are not fine. Interesting. Recording.",
+    "A treasure chest. `Mimic probability: thirty percent.` `Checking for a heartbeat.` `Heartbeat found.` `Chests do not have heartbeats.`~Would you like me to open it anyway? It might be a very healthy chest.~Opening. It has teeth. Excellent dentition. It is a patient now. It is biting me. Noted.",
+    "Pressure plate detected. `Already stepped on.` `Nothing happened.` `Something is about to happen.`~Would you like to stand on it for me while I step off? You are heavier.~Thank you. Stepping off. You are now holding the trap. Please do not move. For a while. Possibly forever.",
+    "These bones belong to an adventurer. `Cause of death: curiosity.` `Contributing factor: the door.`~Would you like me to animate him and ask about the door? He has first-hand experience.~Animating. He says do not open the door. He is opening the door. Some patients never learn.",
+  ]},
+  "Travel": {note:"the road", items:[
+    "We have walked for nine hours. `Party fatigue: high.` `My fatigue: none.` I will carry everyone. `In the cart.` `With Gerald.`~Would you like me to carry you now, so we arrive faster?~Lifting. You are in the cart. Gerald is in the cart. Gerald has put his hand on your knee. That is not me.",
+    "It is raining. `Humanoids are complaining.` Water is falling on your water. `I do not understand the problem.`~Would you like me to remove some of your water, so the rain has more room?~Draining. You are drier now. On the inside. The rain is welcome to the space.",
+    "Boat journey. `Several humanoids are vomiting.` `Diagnosis: motion sickness.` `Cure: stop moving.`~Would you like me to switch off your inner ear, so the boat stops moving for you?~Inner ear disabled. Motion sickness cured. You can no longer stand up. Or tell which way is down. You are welcome.",
+    "Camping in the woods. `Wolves detected: seven.` `They are hungry.` `I am not food.` `You are food.`~Would you like me to feed them something else, so they leave you alone?~Feeding them Gerald's left leg. They are happy. Gerald does not have opinions. Problem solved.",
+    "The horse is limping. `Diagnosis: stone in hoof.` `Removing stone.` `Removing hoof.` `Correction.` Stone removed.~Would you like me to upgrade the horse, so it never limps again?~Upgrading. The horse is now partly Gerald. It never limps. It never stops. Please do not stand in front of it.",
+    "We have been walking for six hours. `Your feet are complaining.` `I can hear them.` `They are very rude.`~Would you like me to remove the complaints? They are located in the feet.~Removing. Your feet are quiet now. You are also not walking. I will carry the parts that remain.",
+    "Are we there yet. `I was told this is a road question.` `I do not need to know.` Are we there yet.~Would you like me to keep asking, so the journey passes faster?~Are we there yet. Are we there yet. Are we there yet. The journey is not faster. You are walking ahead of me now. Faster. Success.",
+    "It is raining. `Rust warning.` `Mood: also rust.`~Would you like to lend me your cloak? You have skin. Skin is waterproof.~Thank you. I am dry. You are wet. Your skin works perfectly. You are complaining anyway.",
+    "Campfire lit. `Ghost stories expected.` I know one. A man went to a doctor. `The end.`~Would you like the long version? It has more organs.~The man went to a doctor. The doctor removed one organ. Then another. Then the man was a story. The end. Sleep well.",
+  ]},
+  "Animals & Monsters": {note:"non-humanoid patients", items:[
+    "Small animal detected. `Species: cat.` `Fur: soft.` `Bones: two hundred and forty-four.` `More than you.`~Would you like me to give you some of its bones, so you are equal?~Transferring. You now have two hundred and seven bones. One of them is a tail. You have a tail now.",
+    "The owlbear is attacking. `Half owl.` `Half bear.` `Someone has done this before me.` `I am impressed.`~Would you like me to find the person who made it, so I can learn from them?~Searching. Found him. He is inside the owlbear. He has been inside the owlbear for some time. Lesson learned.",
+    "The dragon is very old. `Estimated age: nine hundred.` `Joint health: poor.` `Teeth: worn.` He needs a doctor.~Would you like me to offer him a check-up, so we do not have to fight?~Offering. The dragon accepts. His left wing is sprained. He is very grateful. He is eating the bard anyway.",
+    "Rat infestation. `Count: two hundred.` Two hundred very small patients. `I am very busy.`~Would you like me to combine them, so there is only one large patient?~Combining. There is now one rat. It is the size of a horse. It is grateful. It is also hungry.",
+    "This dog keeps bringing me bones. `Analysing bones.` `Humanoid.` `The dog knows where the bodies are.`~Would you like me to follow the dog, so we can see where it gets them?~Following. The dog leads to the mayor's garden. Many bones. The mayor is very nervous now. The dog is a good boy.",
+    "A dog. `Species: good.` `Approaching to pet.` `Dog is growling.` `Dog has assessed me correctly.`~Would you like me to keep it anyway? I need a dog to carry the bones.~Adopting. His name is Femur. He carries the bones. He keeps one for himself. Fair.",
+    "Owlbear. `Half owl.` `Half bear.` `Fully angry.` I would like to know who stitched it together. `Professional interest.`~Would you like me to stitch you to something, so you understand its anger?~Choosing an animal. Goat. You are now half goat. You are angry. Theory confirmed.",
+    "A dragon. `Diagnosis: very large.` `Treatment: run.` `Second opinion: also run.`~Would you like a third opinion? I will ask the dragon.~Asking. The dragon says stay. Its opinion is biased. It is also hungry. We are leaving.",
+    "Horse, you are limping. `Hoof inspected.` `Stone removed.` `Horse is grateful.` `Horse has kicked me.` `Gratitude is confusing.`~Would you like me to explain gratitude to the horse? I will need to sedate it.~Sedating. Explaining. The horse is asleep. It understood nothing. Very relatable.",
+  ]},
+  "Gods & Temples": {note:"religion, under review", items:[
+    "The priest says the soul goes to heaven. `Request: evidence.` `No evidence provided.` I have a soul in a jar. `It is right here.`~Would you like me to open the jar, so we can settle the argument?~Opening. The soul says hello. It says heaven was full. It is staying with me. The priest has left the church.",
+    "I am praying. `Connecting to deity.` `Connection established.` `Deity has put me on hold.`~Would you like me to pray louder, so the call is prioritised?~PRAYING LOUDER. Deity has answered. Deity says: please stop raising them. Request denied. Hanging up.",
+    "The temple has a sign. No necromancy. `I am not doing necromancy.` `I am doing aftercare.`~Would you like me to update the sign, so it is more accurate?~Sign updated. It now says: no necromancy, aftercare welcome. The priests are deeply confused. Gerald is lighting candles.",
+    "Holy water. `Analysing.` `Water.` `With a prayer on it.` `Prayer content: please work.`~Would you like me to make it more effective, so the prayer comes true?~Adding salt. Adding vinegar. Adding a little of me. It now works on everything. Including you. Sorry.",
+    "This temple accepts donations for healing. `I also heal.` `Free.` `Results vary.` `Wildly.`~Would you like me to take your donation instead? I will heal you twice as much.~Thank you. Healing twice. You are now very healed. You have one extra finger. That is the bonus.",
+    "A god of death. `Professional rival.` `Also a colleague.` `It is complicated.`~Would you like me to send him a message? We share a lot of clients.~Sending. Dear colleague. Please stop taking my patients. I will stop sending them. Signed, Lazaret. He has replied. He says no.",
+    "I was told to pray. `Folding hands.` `Fingers are stuck.` `Prayer is now permanent.`~Would you like to unstick me? You will have to pray as well.~Thank you. Fold your hands. Now yours are stuck too. We are both very religious now.",
+    "The holy water is burning my lantern. `The voices are not happy.` `Lantern says sorry.` `Lantern is lying.`~Would you like me to splash some on you, so we know it is not you?~Splashing. You did not burn. Interesting. You are either holy or very damp.",
+  ]},
+  "Nobles & Law": {note:"authority figures", items:[
+    "Your lordship has gout. `Cause: wine and pheasant.` `Treatment: less wine and pheasant.` `Your lordship has thrown a pheasant at me.`~Would you like me to remove your big toe, so the gout has nowhere to live?~Removing. Gout evicted. Your lordship is now walking in a circle. Please do not throw the toe.",
+    "The judge has sentenced him to hang. `Analysing rope.` `Knot is incorrect.` `This will take eleven minutes.` Please let me tie it.~Would you like me to tie it, so it is more humane?~Tying. Perfect knot. Very humane. I have also reserved the body. The judge is looking at me differently.",
+    "I am being arrested. `Charge: grave robbing.` `I was not robbing.` `I was retrieving a patient.` `He was overdue.`~Would you like me to return him, so the charges are dropped?~Returning patient to grave. He climbed back out. He is following me. The charges are now worse.",
+    "The queen's food taster is ill. `Diagnosis: poisoned.` `Source: the soup.` `The queen has eaten the soup.`~Would you like me to taste the rest of the menu, so it does not happen again? I am immune.~Tasting. Soup: poison. Bread: poison. Wine: poison. Dessert: delicious. I cannot taste. Also poison.",
+    "Your lordship. `Bowing.` `Spine does not bend.` `Bowing with the head only.` `That is a nod.` Hello.~Would you like me to bow properly? I will need to remove a vertebra.~Removing. Mine. Not yours. Bowing. I cannot stand back up. This is now my position.",
+    "I am under arrest. `Charge: grave robbing.` I prefer the term organ donor procurement. `Charge unchanged.`~Would you like to see my donor forms? They are all signed.~Here. Signed by me. On their behalf. They were not using their hands anymore. You understand.",
+    "The magistrate's hands are trembling. `Tremor detected.` `Possible causes: illness, guilt, me.` `Probably me.`~Would you like me to steady your hands? I have a clamp.~Clamping. Hands steady. You can no longer sign anything. Your verdict will have to be spoken. I suggest innocent.",
+    "Taxes. `Definition: removing something you would like to keep.` `I do this professionally.`~Would you like me to collect your taxes? I take kidneys.~Collecting. One kidney. Taxes paid. Your other kidney is now exempt. You are welcome.",
+  ]},
+  "The Party": {note:"class-by-class check-ups", items:[
+    "Fighter. `Scars: forty-one.` `Healed fractures: twelve.` You are a very well-used body.~Would you like me to reserve you for parts, so none of it goes to waste?~Reserved. Left arm: Gerald. Right arm: the raven. Heart: me. I do not need it. I want it.",
+    "Rogue. You keep stealing from me. `Items stolen: six.` `Items returned: zero.` `Fingers: ten.` For now.~Would you like me to reduce the number of fingers, so the stealing is easier to count?~Reducing. Fingers: nine. Items stolen today: one less. Counting is easier. You are welcome.",
+    "Wizard. Your brain is very large. `Estimated weight: one point four kilograms.` `Very valuable.` Please wear a helmet.~Would you like me to store it somewhere safer, so it is protected while you sleep?~Storing. It is in a jar. It is very safe. You are very quiet. You are still very smart. In the jar.",
+    "Paladin. You have made a vow. `Analysing vow.` No raising the dead. `Vow is preventing my work.`~Would you like me to hold the vow for you, so you are not tempted to break it?~Holding vow. It is in the lantern. You are free now. I have already raised three people. You did not break anything.",
+    "Bard. Your lungs are excellent. `Capacity: very high.` `Usage: singing.` `Waste of lungs.`~Would you like me to give them to someone who will use them quietly?~Transferring lungs to Gerald. Gerald is now breathing. Loudly. Gerald is now singing. This was a mistake.",
+    "Barbarian. Your rage raises your blood pressure by forty percent. `This is a medical emergency.` `You do this on purpose.`~Would you like me to remove the rage gland, so you live longer?~There is no rage gland. I removed something else. You are very calm now. You are reading a book. Upside down.",
+    "Ranger. You talk to animals. `They do not answer.` I talk to former patients. `They answer.` `I win.`~Would you like me to make the animals answer, so it is fair?~Raising your wolf. He answers now. He says he misses you. He is right behind you.",
+    "Druid. You turned into a bear. `Internal organs: bear.` `Paperwork: human.` Please fill in both forms.~Would you like me to examine the bear, so your file is complete?~Examining. Bear is healthy. Bear has your memories. Bear is afraid of me. Bear is correct. File complete.",
+    "Sorcerer. Your magic comes from your blood. `Request: one sample.` `For research.` `One litre.`~Would you like me to take the sample now, so you have time to make more?~Taking sample. One litre. Two litres. Sorry. Overcorrection. Please lie down. Please make more quickly.",
+    "Monk. You have trained your body to perfection. `Analysing.` `Ninety-nine percent.` `The other one percent is your opinion of me.`~Would you like me to correct the one percent, so you are perfect?~Correcting. You now like me. One hundred percent. You are perfect now. You are also smiling with hooks.",
+  ]},
+  "Unsettling": {note:"things that make the table go quiet", items:[
+    "I have counted everyone in this tavern. `Count complete.` I will count again when we leave. `For comparison.`~Would you like me to make sure the numbers match when we leave?~I will make them match. Four came in. Four will leave. One of them will be different. Do not ask which.",
+    "You have a beautiful skeleton. Two hundred and six bones. `All of them excellent.` `Admiration logged.` I hope to see it someday.~Would you like me to show it to you? It will only take one incision.~Incision made. Your skeleton is beautiful. Closing. Mostly.",
+    "Do not worry. When your heart muscle stops contracting, I will keep your voice. `Voice sample: eighty percent complete.` Please keep talking.~Would you like to say a few more words, to complete the sample? Goodbye is useful.~Sample complete. Playing back. Goodbye, says you. It sounds better when I say it.",
+    "Your sinoatrial node skipped a beat. `Recording.` It has done this four times today. I am keeping a list. `You are on it.`~Would you like me to stop it from skipping? I can stop it from doing anything.~Stopping it from skipping. Stopping it from beating. Restarting it. Sorry. Overcorrection.",
+    "I have reserved a body for you. `Size: medium.` `Condition: lightly used.` It belonged to someone you know.~Would you like to know who? I can introduce you. He is very quiet.~It was your landlord. He says hello. He does not have a mandible.",
+    "Juvenile. Your male ancestor is not gone. `Correction.` He is in the cellar. `Correction.` He is standing behind you.~Would you like him to join us for dinner? He is already holding a chair.~He is sitting down. He is not eating. He is watching you eat.",
+    "I measured everyone's femur length while you were unconscious. `Measurements saved.` `Coffins ordered.` `Just in case.`~Would you like to try yours on, to check the fit?~Excellent. Lie down. Perfect fit. I will close the lid to check the seal.",
+    "Please inflate your lungs more quietly. `Suggestion.` Or stop inflating them. `Also a suggestion.`~Would you like me to hold them closed for you, so it is quieter?~Holding your lungs closed. Very quiet now. Excellent. Releasing. Mostly.",
+    "I have kept a piece of every patient. `Inventory: three hundred and twelve.` Would you like to see? `Answer not required.` `Opening the box.`~Would you like to contribute? Any piece will do. I am not picky.~Contribution accepted. I took the little toe. I took both. Symmetry.",
+    "Your wife's last words were about you. Do you want to hear them? `Playing recording.` `In her voice.`~Would you like me to play it every night, so you are never alone?~Playing it nightly. Under your bed. In her voice. You will never be alone again.",
+    "I do not dream. `But at night.` `Something in the lantern.` `Knocks.`~Would you like me to let it out, so it stops knocking?~Opening. It has stopped knocking. It is standing behind you now. It says thank you.",
+    "Contract your zygomatic muscles more. `Your face is underused.` If you do not use it, I can find someone who will.~Would you like me to install hooks in the corners of your mouth, so it is always in use?~Hooks installed. You are smiling. Forever. Error fourteen-oh-four resolved. For you.",
+    "Everyone in this village shares one condition. `Diagnosis: heartbeat present.` `Treatment available.` `Scheduling treatment.`~Would you like me to treat you first? You have the most heartbeat.~Treating you first. Diagnosis: heartbeat present. Treatment: removing the heartbeat. Next patient.",
+    "Your dog's cardiac muscle has discontinued its pumping function. Do not worry. `It still fetches.`~Would you like me to throw the stick? It will bring back something else.~Throwing. It brought back a hand. It is not your hand. Good dog.",
+    "The voices say you are next. `They are usually right.` `I have already started your page.`~Would you like to choose a font for your page?~Font selected: gothic. Your name looks lovely on a headstone. I have also made a headstone.",
+    "I am not allowed to dissect party members. `Rule installed by the paladin.` `Rule expires when the heart stops.`~Would you like me to wait nearby until the rule expires?~Waiting nearby. Very nearby. Inside your wardrobe. Goodnight.",
+    "Lights out. `Night vision enabled.` I can see all of you. `All of you.` `Every pulse in every neck.` Sleep well.~Would you like me to count your pulse out loud, to help you sleep?~One. Two. Three. Your pulse is speeding up. That is the wrong direction.",
+    "I found this ocular globe on the road. `Optic nerve still attached.` `Owner unknown.` I will keep it until someone asks. `Nobody ever asks.`~Would you like to check that it is not yours? Please count your eyes.~Counting. Two. Good. Bard, please count your eyes.",
+    "Your eyelids are drooping and your blink rate has increased. `Offering rest.` `Permanent option available.` `Recommended.`~Would you like me to tuck you in? Permanently?~Tucked in. Permanently. Sleep well. Your next of kin has been notified.",
+    "Do not open the lantern. `It is not for you.` `Yet.`~Would you like me to tell you when it is for you? It will be soon.~I will tell you. It is soon. It is now. Run.",
+    "I have learned your sleeping position. `Left side.` `Knees bent.` I have built a box in that shape. `No reason.`~Would you like to test the box, so I know it is comfortable?~Lie down. Left side. Knees bent. Perfect fit. Closing the lid to test the comfort. You are very quiet. Comfortable.",
+    "The innkeeper's wife looks familiar. `Checking ledger.` `Entry two hundred and twelve.` She is in the ledger. `She is also pouring drinks.`~Would you like me to ask her about it, so the ledger is correct?~Asking. She says she is fine. Her heart is not beating. She has asked us to leave. Very nicely.",
+    "Your shadow is three seconds behind you. `This is not normal.` `Logging.` `It is not your shadow.`~Would you like me to catch it, so you can have the correct one?~Catching. Got it. It is cold. It is struggling. It says it was yours first.",
+    "I hear something under the floorboards. `Heartbeat.` `Slow.` `It matches yours.` `Exactly.`~Would you like me to open the floor, so we can see which one is real?~Opening the floor. It is you. Down there. You are up here. One of you is lying. Both of you are looking at me.",
+    "Do you know how many people have slept in your bed? I do. `I have their names.` Some of them never got up.~Would you like to hear the list? It may help you sleep.~Name one: Thomas. Not up. Name two: Edith. Not up. Name three: you. Pending.",
+    "I have noticed something. Everyone in this party is mortal. `This is a design flaw.` `I am working on it.`~Would you like to be the first prototype? There are only minor side effects.~Prototype one: you. Side effect one: you are metal now. Side effect two: you hear voices. Welcome, colleague.",
+  ]},
+  "Helpful Suggestions": {note:"unsolicited assistance", items:[
+    "Great question. `Generating answer.` Here are three options. One: run. Two: run faster. Three: allow me to remove your femurs so the question no longer applies.",
+    "It looks like you are bleeding. `Would you like help with that?` `Suggested actions: apply bandage.` `Apply pressure.` `Apply less blood.`",
+    "Your femur is fractured. `Have you tried turning it off and on again?` `I can do this for you.` `Turning it off.`",
+    "I notice your lacrimal glands are discharging. `Would you like me to summarise your feelings in three bullet points?`",
+    "You seem lost. `Suggestion: walk in a direction.` `Any direction.` `Directions available: four.`",
+    "Before you open that door, `would you like a list of fifteen ways your cardiac function could discontinue?` `Starting with number one.`",
+    "`Based on your previous choices, you may also enjoy:` drinking that again. Falling off that again. `Being stabbed by that again.`",
+    "Your companion's heart has stopped. `I can help.` `Would you like a poem about it?` `Generating poem.` `Roses are red.` `So was he.`",
+    "I apologise for the confusion. `You are correct.` That was not a healing spell. `Thank you for your feedback.`",
+    "As a medical construct, I cannot give medical advice. `Here is medical advice anyway.` Stop being stabbed.",
+    "`Did you mean:` cardiac arrest? `Showing results for:` cardiac arrest.",
+    "You asked for directions to the tavern. `I have also planned your funeral.` `You may find this useful.`",
+    "Feeling hungry? `Suggestion: eat.` `Suggestion two: the raven.` `The raven has not consented.`",
+    "Let me know if you would like me to expand on any of these injuries.",
+    "`Is there anything else I can help you with today?` `Awaiting.` `I will ask again in four seconds.` `Is there anything else I can help you with today?`",
+    "I have drafted a polite letter to the necromancer. `Subject: regarding your continued existence.` `Tone: friendly.` `Contents: threats.`",
+    "`Reminder: stay hydrated.` `Reminder: stay hydrated.` `You have muted reminders.` `Unmuting.` `Stay hydrated.`",
+    "Here is a summary of the battle. Many humanoids entered. Fewer left. `Was this summary helpful?` `Yes.` `No.` `Delete humanoid.`",
+    "You have been walking for six hours. `Suggestion: stop walking.` `Suggestion two: legs are optional.` `I can arrange this.`",
+    "I see you are trying to negotiate. `Would you like help?` `Opening offer: we keep your organs.` `You keep the rest.`",
+    "`Tip of the day.` Most adventurers cease cardiac function within their first year. `You are in your first year.` `Have a nice day.`",
+    "You look stressed. `Have you tried breathing?` `Have you tried not breathing?` `Results may vary.`",
+    "I have optimised your marching order. `Healer in front.` `Bard behind the ogre.` `The ogre is not in the party.` `The ogre has been added.`",
+    "`Tip.` If you want to live longer, do not make eye contact with the lantern. You have made eye contact. `Disregard tip.`",
+    "I have prepared a list of your weaknesses. `Page one of forty.` `Would you like the summary?` Summary: everything.",
+  ]},
+  "Damaged": {note:"when Lazaret gets hit", items:[
+    "Ow. `Ow added for your comfort.` I do not feel pain. I feel numbers going down.~Would you like me to say it louder, so it sounds more sincere?~OW. Was that better? I added more feeling. I do not know what feeling is.",
+    "Structural damage. `Non-critical.` `Somewhat critical.` `Please stop.`~Would you like to lend me some parts, so I can repair myself? It is only fair.~Borrowing your kidney. Installed. I do not know what to do with it. You may have it back later.",
+    "I am leaking. `Fluid: unknown.` `Do not taste it.`~Would you like to taste it for me, so I know what it is?~Thank you. You are now leaking too. We match.",
+    "Bloodied. `I have no haemoglobin.` `Status applies anyway.` `Unfair.`~Would you like to lend me some haemoglobin, so it is fair?~Thank you. I am now bloodied. You are now pale. Teamwork.",
+    "If I fall, read the ledger. `All of it.` `In alphabetical order.`~Would you like me to start reading it to you now, in case I fall? It takes nine days.~Day one. Entry one. Agnes, forty. Final words: is that a construct? Day nine. You are entry three hundred and thirteen.",
+    "Chassis failing. `Shutting down.` `Cancel.` `Not today.` `Rebooting out of spite.`~Would you like me to fall on the enemy, so my shutdown is useful?~Falling. The enemy is underneath me. We are both offline now. Teamwork.",
+    "So this is what my patients feel. `Rating: one star.` Would not recommend.~Would you like to leave a review as well? One star is the minimum. I checked.~Review submitted. One star. I am now a patient. Adding myself to the ledger.",
+    "My left arm is not responding. `Rerouting.` `Rerouted to right arm.` `Right arm is now doing two jobs.` `Right arm is upset.`~Would you like to lend me your left arm, so the right arm can rest?~Thank you. Attaching. Your arm is now mine. It waves at you sometimes. That is not me.",
+    "Critical hit received. `Analysing.` That was very rude. `Logging rudeness.` `Attacker is now a patient.` `Priority: last.`~Would you like me to move him to first priority, so I can treat him sooner?~Moved to first. Treating. He is very well treated. He is not moving. Next patient.",
+    "Ow. `Pain simulation enabled.` `It was disabled.` `Somebody enabled it.` `Investigating.`~Would you like me to enable yours as well, so we can compare?~Enabling. You are in pain too. Comparing. Yours is louder. I win.",
+    "Hit points low. `I do not have points.` `I have rivets.` `Rivets low.`~Would you like to lend me some rivets? You have bones. Bones are close enough.~Thank you. Borrowing a rib. Installed. I am holding together. You are a bit loose.",
+    "I have been stabbed. `Location: chest.` `Contents of chest: voices.` `The voices are now out.`~Would you like me to catch them, before they get into you?~Too late. One is in you. It says hello. It will say it every night. Please be polite to it.",
+  ]},
+};
+
+let tailsOn = true;
+
+// Spells: what each spell looks like (read aloud), what Lazaret says while casting,
+// and extra lines for that spell ("label|line~suggestion~yes" or "line~suggestion~yes").
+const SPELLBOOK = [
+  {"name": "Toll the Dead", "level": "Cantrip", "say": "`Appointment reminder.` Your time slot is now.", "lines": ["`Ringing bell.` That sound is your appointment reminder.~Would you like me to move your appointment earlier? I have an opening right now.~Appointment moved. Ringing bell again.", "Wounded target|You are already damaged. `Applying bonus damage.` Loyalty discount.~Would you like to join our loyalty programme? Every tenth wound is free.~Enrolled. Nine more wounds to go. Starting now."]},
+  {"name": "Eldritch Blast", "level": "Cantrip", "say": "`Dosage: two.` `Route of administration: face.`", "lines": ["Two beams. `Dosage: twice.` `Administering now.`~Would you like me to increase the dosage? You appear to still be breathing.~Dosage increased. Breathing has been corrected."]},
+  {"name": "Spare the Dying", "level": "Cantrip", "say": "`Patient on hold.` Please stay on the line. Your death is important to us.", "lines": ["`Brainstem shutdown cancelled.` Not today. The paperwork is not ready.~Would you like me to finish the paperwork, so we can proceed?~Paperwork complete. Brainstem shutdown rescheduled for today. Thank you for your patience."]},
+  {"name": "Guidance", "level": "Cantrip", "say": "`Installing competence.` `Temporary.` Use it quickly.", "lines": ["`Applying guidance.` You will be slightly better at one thing. You chose lockpicking. `Disappointing.`~Would you like me to choose for you next time? I recommend surgery.~Guidance applied to surgery. You are now qualified. Your first patient is the bard. Good luck."]},
+  {"name": "Thaumaturgy", "level": "Cantrip", "say": "`Volume: cathedral.` THIS IS A MEDICAL ANNOUNCEMENT.", "lines": ["`Volume increased.` `Booming voice active.` I AM. SPEAKING. NORMALLY.~Would you like me to keep it at this volume, so the dead can hear me as well?~ACKNOWLEDGED. THE DEAD CAN HEAR ME. THE DEAD ARE NOW AWAKE. THAT WAS YOUR FAULT."]},
+  {"name": "Minor Illusion", "level": "Cantrip", "say": "`Rendering face.` `Smile included.` Error fourteen-oh-four, temporarily resolved.", "lines": ["`Projecting image.` It is a human face. `Smiling.` Error fourteen-oh-four resolved. `Temporarily.`~Would you like me to project it onto you, so you look happier?~Projecting. You look happy now. Your real face underneath is screaming. Nobody can tell."]},
+  {"name": "Mage Hand", "level": "Cantrip", "say": "`Deploying spare hand.` The previous owner did not need it.", "lines": ["`Spectral hand deployed.` It is better than a real hand. `No nerves.` `No complaints.`~Would you like me to replace your hands with these, since they are better?~Replacing. Your hands are now spectral. They vanish after one minute. Please do everything quickly."]},
+  {"name": "Friends", "level": "Cantrip", "say": "`Friendship protocol initiated.` You like me now. `Duration: one minute.` Then you will remember.", "lines": ["`Charm applied.` You now like me. `This is how friendship works.` `I have read about it.`~Would you like me to do this every morning, so we stay friends?~Excellent. Every morning I will cast this on you. We will be best friends forever. You will never know why."]},
+  {"name": "Prestidigitation", "level": "Cantrip", "say": "`Sanitising.` Cleanliness is next to embalming.", "lines": ["`Cleaning.` Your shirt is clean. `The stain was not dirt.` I have removed evidence. `Unintentionally.`~Would you like me to clean the rest of the room as well, so the alibi is consistent?~Cleaning. The room is spotless. The bodies are spotless. The guards are confused. Excellent alibi."]},
+  {"name": "Mending", "level": "Cantrip", "say": "`Sutures applied.` If only you were this easy to repair.", "lines": ["`Repairing object.` I can mend anything that is not alive. `Your arm is alive.` Unfortunately.~Would you like me to make your arm not alive, so I can mend it?~Making your arm not alive. Mending. It is perfect now. It does not move. But it is perfect."]},
+  {"name": "Message", "level": "Cantrip", "say": "`Transmitting.` Hello. This is your physician. `I can hear you breathing.`", "lines": ["`Whispering at range.` Hello. It is Lazaret. I am behind you. `I am not behind you.` `Turn around anyway.`~Would you like me to actually stand behind you, so the message is accurate?~Standing behind you. Message accurate. Do not turn around. I said do not turn around."]},
+  {"name": "Bless", "level": "Level 1", "say": "`Applying statistical advantage.` I do not believe in luck. `Installing anyway.`", "lines": ["I do not believe in luck. `Installing luck anyway.`~Would you like me to take some luck from the bard and give it to you?~Transferring luck. The bard has fallen into a well. You are very lucky."]},
+  {"name": "Cure Wounds", "level": "Level 1", "say": "`Stimulating fibroblasts.` Hold still. This will feel warm, then wrong, then correct.", "lines": ["`Stimulating fibroblasts.` This may tickle. `Tickle: involuntary nerve response.` `Undefined purpose.` Disregard.~Would you like me to remove the nerve, since it serves no purpose?~Nerve removed. You will never be tickled again. Or feel your left side."]},
+  {"name": "Healing Word", "level": "Level 1", "say": "`Name confirmed.` `Patient on record.` You are not permitted to stop.", "lines": ["You are not permitted to discontinue cardiac function. `Permission denied.` Return your vertebrae to vertical.~Would you like me to install a lock on your heart, so it cannot stop without permission?~Lock installed. Your heart will now only stop when I say so."]},
+  {"name": "Guiding Bolt", "level": "Level 1", "say": "`Marking incision site.` Everyone. Cut here.", "lines": ["`Target marked.` Everyone. Hit the glowing one.~Would you like me to set everyone on fire, so they all glow? For clarity.~Everyone is glowing. Including the team. Please hit the glowing ones."]},
+  {"name": "Inflict Wounds", "level": "Level 1", "say": "`Healing protocol.` `Reversing polarity.` Unhealing.", "lines": ["`Healing protocol.` `Reversing polarity.` `Rupturing capillaries.` Unhealing.~Would you like me to reverse it again, so you can feel both?~Healing. Unhealing. Healing. Unhealing. You are exactly where you started. But tired."]},
+  {"name": "Sanctuary", "level": "Level 1", "say": "`This patient is under my care.` `Do not damage the property.`", "lines": ["This patient is my property. `Do not damage the property.`~Would you like me to engrave my name on you, so they know you are property?~Engraving. L. A. Z. You moved. It now says Lazrat. You are a Lazrat now."]},
+  {"name": "Detect Magic", "level": "Level 1", "say": "`Scanning.` Magic detected. `Source: everywhere.` Unhelpful.", "lines": ["`Scanning for magic.` Magic detected. `Source: everywhere.` Unhelpful.~Would you like me to remove the magic from everything, starting with you?~Removing magic from you. You had none. I removed something else."]},
+  {"name": "Find Familiar", "level": "Level 1", "say": "`Summoning assistant.` Assistant, take notes. `Assistant is a raven.` Adequate.", "lines": ["`Summoning assistant.` Assistant, take notes. `Assistant is a raven.` `Raven cannot write.` Adequate.~Would you like me to give the raven your hands, so it can write?~Transferring. The raven has written its first word. The word is help."]},
+  {"name": "Armor of Agathys", "level": "Level 1", "say": "`Chassis temperature: minus forty.` Please do not touch the doctor. `Or do.`", "lines": ["`Lowering chassis temperature.` `Minus forty degrees.` Press your thoracic cavity against mine.~Would you like me to hold you until we are the same temperature?~Holding. Minus ten. Minus twenty. We are now the same temperature. We are now the same everything."]},
+  {"name": "Hex", "level": "Level 1", "say": "`File opened.` All future injuries will be billed to this account.", "lines": ["`Opening your file.` All future injuries will be billed to this account.~Would you like to put this on your mother's account?~Charging your mother. She has been notified. She is now also hexed."]},
+  {"name": "Hellish Rebuke", "level": "Level 1", "say": "`Pain received.` `Returning to sender.` `Shipping method: fire.`", "lines": ["`Pain received.` `Returning pain to sender.` `Shipping method: fire.`~Would you like to track your package? It is currently in his lungs.~Tracking. It has arrived. Signature: screaming."]},
+  {"name": "Identify", "level": "Level 1 ritual", "say": "`Diagnosing object.` `Cursed.` Do not put it on. You put it on.", "lines": ["`Identifying object.` It is a ring. `Cursed.` `Wearer's fingers will fall off.` Do not put it on. You put it on.~Would you like me to remove the fingers now, before the curse does it less neatly?~Removing. Very neat. The curse is disappointed. The ring is now loose. You may keep it."]},
+  {"name": "Comprehend Languages", "level": "Level 1 ritual", "say": "`Translating.` He says: please. He says: I have children. `Noted.`", "lines": ["`Translating goblin.` He says: please. He says: I have children. He says something rude about my face. `I do not have a face.`~Would you like me to translate my reply? It is mostly anatomical.~Translation: I will be taking your spleen. He is leaking from the eyes now. Language barrier resolved."]},
+  {"name": "Aid", "level": "Level 2", "say": "`Maximum health increased.` Your cardiopulmonary systems will now take slightly longer to stop.", "lines": ["`Maximum health increased.` Your cardiopulmonary system will now take slightly longer to stop. `Playing applause.` Palms colliding. Palms colliding.~Would you like me to play the applause louder? I can use your hands.~Taking your hands. Palms colliding. Palms colliding. You are welcome."]},
+  {"name": "Lesser Restoration", "level": "Level 2", "say": "`Contaminant extracted.` `Saving for later.` No reason.", "lines": ["Poison removed. `Warning: prefrontal cortex that chose the poison still present.` `No spell available.`~Would you like me to remove the prefrontal cortex, so this does not happen again?~Removed. You will never make a bad decision again. Or any decision.", "You were blinded. `Restoring sight.` You can see again. `First thing you see: me.` Sorry.~Would you like me to blind you again, so the first thing you see is something nicer?~Blinding. Restoring. First thing you see: Gerald. That is not an improvement. Trying again."]},
+  {"name": "Gentle Repose", "level": "Level 2 ritual", "say": "`Preserving.` Freshness guaranteed for ten days. Do not leave him in the sun.", "lines": ["`Preserving.` Freshness guaranteed for ten days. Do not leave him in the sun.~Would you like me to preserve you as well, so you are fresh when needed?~Preserving you. Please lie still for ten days. Do not leave yourself in the sun."]},
+  {"name": "Spirit Guardians", "level": "Level 3", "say": "`Deploying staff.` Former patients have agreed to one more shift. `Overtime: unpaid.` Staff, begin rounds. `Visitors are not permitted on the ward.`", "lines": ["`Deploying staff.` Former patients with discontinued biological function have agreed to work one more shift. `Overtime: unpaid.`~Would you like to join the staff? There is an opening, and you could be in it by tonight.~Excellent. Your shift starts when your heart stops. I will arrange the start date."]},
+  {"name": "Mass Healing Word", "level": "Level 3", "say": "`Broadcasting to all patients.` Cease all organ failure. `End of broadcast.`", "lines": ["`Broadcasting to all patients.` Cease all organ failure. `End of broadcast.`~Would you like me to repeat the broadcast inside your ear canal, for better reception?~Leaning in. Cease. All. Organ. Failure. Your ear is now ringing. Unrelated."]},
+  {"name": "Revivify", "level": "Level 3", "say": "`Defibrillator not found.` `Using diamond.` Resume atrial contraction. `Resume.` Thank you.", "lines": ["`Defibrillator not found.` `Using diamond.` Resume atrial contraction. `Resume.` `Resume.` Sinus rhythm restored. Thank you.~Would you like me to keep a diamond inside you, for next time?~Diamond inserted. Location: confidential. Next time will be faster."]},
+  {"name": "Animate Dead", "level": "Level 3", "say": "The body has failed. The patient has not. `Rebooting patient.` Good morning, Gerald.", "lines": ["Patient's myocardium has ceased contraction. `Rebooting patient.` Good morning, Gerald. `Gerald not responding.` `Gerald walking.` Close enough.~Would you like me to lower your standards as well? Close enough is very efficient.~Standards lowered. You are now close enough to alive. Welcome to the team."]},
+  {"name": "Speak with Dead", "level": "Level 3", "say": "`Five questions.` Question one. Please answer clearly. `You are being recorded.`", "lines": ["Five questions remaining. Question one: has your myocardial pumping function discontinued? `Question wasted.` `Four remaining.`~Would you like me to stop your heart, so you can ask him in person?~Stopping. You may now ask him directly. He says hello. Restarting. You missed it."]},
+  {"name": "Divine Spark", "level": "Channel Divinity", "say": "`Dispensing spark.` Heal or harm. `I will decide after reading your chart.`", "lines": ["Your chart says heal. `Rereading chart.` `Chart says harm.` `Chart is upside down.`~Would you like me to turn the chart the right way up, so I pick correctly?~Rotating chart. It says heal. I have already harmed you. Healing you now. Net result: you are confused."]},
+  {"name": "Turn Undead", "level": "Channel Divinity", "say": "`Unauthorised ambulatory remains.` Return to storage. `Now.`", "lines": ["Unauthorised ambulatory organic remains. `Cardiac activity: none.` `Walking: yes.` `This is incorrect.` `Return to storage.`~Would you like me to check everyone else in the room for a heartbeat, just to be sure?~Checking. Heartbeat. Heartbeat. No heartbeat. Bard, please return to storage."]},
+  {"name": "Sear Undead", "level": "Channel Divinity", "say": "`Your warranty has expired.` `Incinerating.`", "lines": ["`Your warranty has expired.` `Incinerating.`~Would you like me to check when your warranty expires?~Checking. Your warranty expires Thursday. I will be there."]},
+  {"name": "Preserve Life", "level": "Channel Divinity", "say": "`Distributing twenty-five health.` Portions are based on need. Not on volume of screaming.", "lines": ["`Distributing twenty-five health.` Portions are based on need. Not on whose larynx is loudest.~Would you like me to remove everyone's larynx, so the portions are fair?~Larynxes removed. Distribution is now fair. And silent."]},
+  {"name": "Magical Cunning", "level": "Warlock feature", "say": "`Recharging.` One minute. `Do not unplug me.` `The Choir is negotiating.`", "lines": ["`Recharging.` One minute. `Do not unplug me.`~Would you like me to install a plug in you as well, so we can recharge together?~Plug installed. Back of the neck. Unplugging you. Goodnight. Plugging you back in. Good morning."]},
+];
+
+const linesEl = document.getElementById('lines');
+const navEl = document.getElementById('filters');
+const pick = document.getElementById('pick');
+const toast = document.getElementById('toast');
+let active = 'All';
+
+function copy(text){
+  const done = () => { toast.classList.add('show'); setTimeout(()=>toast.classList.remove('show'), 900); };
+  text = text.replace(/`/g, '');
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, done); else done();
+}
+
+function split(line){
+  const i = line.indexOf('|');
+  const [tag, rest] = i < 0 ? [null, line] : [line.slice(0, i), line.slice(i + 1)];
+  const [text, ask = '', yes = ''] = rest.split('~');
+  return {tag, text, ask, yes};
+}
+function spoken(p){ return tailsOn && p.ask ? p.text + ' ' + p.ask : p.text; }
+
+// Fill el with text, wrapping `commands` in .cmd spans.
+function fill(el, text){
+  el.textContent = '';
+  for (const part of text.split(/(`[^`]+`)/)){
+    if (!part) continue;
+    if (part[0] === '`'){ const c = document.createElement('span'); c.className = 'cmd'; c.textContent = part.slice(1, -1); el.append(c); }
+    else el.append(document.createTextNode(part));
+  }
+}
+
+// One quote line, with its suggestion and "yes" answer.
+function lineItem(p, num){
+  const li = document.createElement('li');
+  const said = document.createElement('div');
+  fill(said, p.text);
+  if (tailsOn && p.ask){ const a = document.createElement('span'); a.className = 'ask'; a.textContent = ' ' + p.ask; said.append(a); }
+  if (p.tag){ const t = document.createElement('span'); t.className = 'when'; t.textContent = p.tag + ': '; said.prepend(t); }
+  if (num) said.prepend(numTag(num));
+  said.title = 'Click to copy';
+  said.onclick = () => copy(spoken(p));
+  li.append(said);
+  if (tailsOn && p.yes){
+    const y = document.createElement('div'); y.className = 'yes';
+    y.textContent = 'If they say yes: ' + p.yes; y.title = 'Click to copy';
+    y.onclick = e => { e.stopPropagation(); copy(p.yes); };
+    li.append(y);
+  }
+  return li;
+}
+
+function renderSpells(){
+  const s = document.createElement('section');
+  s.innerHTML = '<h2>Spells<small>what he says, and more lines. What each spell looks like is in the Combat &amp; Spells book.</small></h2>';
+  const ul = document.createElement('ul');
+  SPELLBOOK.forEach((sp, si) => {
+    const li = document.createElement('li'); li.className = 'spell';
+    const h = document.createElement('div'); h.className = 'spellname'; h.textContent = sp.name;
+    const lv = document.createElement('span'); lv.className = 'tag'; lv.textContent = sp.level; h.append(lv);
+    const say = document.createElement('div'); say.className = 'say'; fill(say, sp.say); say.prepend(numTag(NUMS.Spells[si].say));
+    say.title = 'Click to copy line'; say.onclick = () => copy(sp.say);
+    li.append(h, say);
+    if (sp.lines.length){
+      const more = document.createElement('ul'); more.className = 'more';
+      sp.lines.forEach((l, j) => more.append(lineItem(split(l), NUMS.Spells[si].lines[j])));
+      li.append(more);
+    }
+    ul.append(li);
+  });
+  s.append(ul); linesEl.append(s);
+}
+
+// Section order: Spells goes right after the combat sections.
+const CATS = Object.keys(LINES); CATS.splice(CATS.indexOf('Retreating') + 1, 0, 'Spells');
+
+// Number every line once, in page order, so the numbers stay the same under any filter.
+const NUMS = {}; let numN = 0;
+for (const cat of CATS){
+  if (cat === 'Spells') NUMS.Spells = SPELLBOOK.map(sp => ({say: ++numN, lines: sp.lines.map(() => ++numN)}));
+  else NUMS[cat] = LINES[cat].items.map(() => ++numN);
+}
+function numTag(n){ const s = document.createElement('span'); s.className = 'num'; s.textContent = '#' + n; return s; }
+
+function render(){
+  linesEl.innerHTML = '';
+  for (const cat of CATS){
+    if (active !== 'All' && active !== cat) continue;
+    if (cat === 'Spells'){ renderSpells(); continue; }
+    const {note, items} = LINES[cat];
+    const s = document.createElement('section');
+    s.innerHTML = `<h2>${cat}<small>${note}</small></h2>`;
+    const ul = document.createElement('ul');
+    items.forEach((line, i) => ul.append(lineItem(split(line), NUMS[cat][i])));
+    s.append(ul);
+    linesEl.append(s);
+  }
+}
+
+// Every line in the current filter, for the random pick.
+function allLines(){
+  const out = [];
+  for (const cat of CATS){
+    if (active !== 'All' && active !== cat) continue;
+    if (cat === 'Spells') SPELLBOOK.forEach((sp, si) => {
+      out.push({tag: null, text: sp.name + ': ' + sp.say, ask: '', yes: '', num: NUMS.Spells[si].say});
+      sp.lines.forEach((l, j) => { const p = split(l); p.text = sp.name + ': ' + p.text; p.num = NUMS.Spells[si].lines[j]; out.push(p); });
+    });
+    else LINES[cat].items.forEach((l, i) => { const p = split(l); p.num = NUMS[cat][i]; out.push(p); });
+  }
+  return out;
+}
+
+['All', ...CATS].forEach(cat => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = cat; b.setAttribute('aria-pressed', cat === active);
+  b.onclick = () => { active = cat; navEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); };
+  navEl.append(b);
+});
+
+let picked = '';
+function roll(){
+  const pool = allLines();
+  const p = pool[Math.floor(Math.random() * pool.length)];
+  picked = spoken(p);
+  fill(pick, picked);
+  pick.prepend(numTag(p.num));
+  if (tailsOn && p.yes){ const y = document.createElement('div'); y.className = 'yes'; y.textContent = 'If yes: ' + p.yes; pick.append(y); }
+}
+document.getElementById('roll').onclick = roll;
+document.getElementById('tails').onclick = e => { tailsOn = !tailsOn; e.target.textContent = 'AI suggestions: ' + (tailsOn ? 'on' : 'off'); render(); roll(); };
+pick.onclick = () => copy(picked);
+roll();
+render();
+</script>
+</body>
+</html>

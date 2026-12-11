@@ -1,0 +1,27 @@
+# How to use this book {.unnumbered}
+
+![](cover.png){width=140 fig-align="center"}
+
+This is Lazaret's playbook: how to take a good turn, which spells work well together, and what each spell looks like when he casts it.
+
+- **[Your turn](turn.qmd)**: the rules that shape every turn (one slot per turn, Concentration, slot budget).
+- **[Combos](combos.qmd)**: ready-made turn sequences.
+- **[Situations](situations.qmd)**: what to do against undead, crowds, brutes, casters, when an ally is down, and when you're out of slots.
+- **Spells**: every spell he has, with what it looks like, the 2024 rules in short, and interesting ways to use it.
+
+Also see the **[character sheet](../Lazaret_sheet.html)** and **[the things he says](../Lazaret_lines.html)**.
+
+## Quick numbers
+
+| | |
+|---|---|
+| Level | Cleric 5 (Life) / Warlock 2 (Pact of the Tome), character level 7 |
+| HP / AC / Speed | 59 / 17 / 30 ft |
+| Cleric spells (Wisdom 18) | Save DC **15**, attack **+7** |
+| Warlock spells (Charisma 13) | Save DC **12**, attack **+4** |
+| Cleric slots | 4 × L1, 3 × L2, 2 × L3 (Long Rest) |
+| Pact slots | 2 × L1 (Short Rest) |
+| Channel Divinity | 2 (1 back on a Short Rest, all on a Long Rest) |
+| Concentration saves | CON +3, **Advantage** (Eldritch Mind) |
+
+Only spells Lazaret has are covered, using the 2024 Player's Handbook rules. See [Sources](sources.qmd).

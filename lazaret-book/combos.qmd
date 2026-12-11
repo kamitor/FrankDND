@@ -1,0 +1,98 @@
+# Combos
+
+Every combo follows the 2024 rules: only one spell slot per turn, and one Concentration spell at a time. **BA** = bonus action.
+
+## 1. The Ward Round (signature) {#ward-round}
+
+[Cost: 1 pact slot + 1 level 3 slot · Concentration: Spirit Guardians]{.combo-cost}
+
+| When | Action | Bonus action | Move |
+|---|---|---|---|
+| Before the door | | Armor of Agathys (pact slot) | |
+| Round 1 | **Spirit Guardians** | | Walk into the enemy group |
+| Round 2+ | Toll the Dead on the most wounded | | Keep enemies in the 15 ft |
+
+**Why it works.** Spirit Guardians triggers a save when the Emanation **enters a creature's space**, so walking through a group hits each of them. Their Speed is halved, and anyone who hits you in melee takes 5 Cold. Eldritch Mind gives you Advantage on Concentration saves.
+
+## 2. Cold Reception (bodyguard) {#cold-reception}
+
+[Cost: 2 level 3 slots (your whole level 3 budget) · Concentration: Spirit Guardians]{.combo-cost}
+
+Armor of Agathys **at level 3** (15 Temp HP, 15 Cold per melee hit), then Spirit Guardians, then **Dodge** every turn. Enemies attack you with Disadvantage, take 15 Cold when they hit, and take the Spirit Guardians save every turn they stay near you. Use it when the party needs you to hold a doorway or a bridge.
+
+## 3. Return to Sender {#return-to-sender}
+
+[Cost: 1-2 pact slots]{.combo-cost}
+
+With Armor of Agathys up, when a melee attacker hits you, use **Hellish Rebuke** (reaction, pact slot). The attacker takes 5 Cold and 2d10 Fire on a failed Dexterity save. Your Warlock DC is only 12, so use it on clumsy brutes.
+
+## 4. The Billing Department (single target) {#billing}
+
+[Cost: 1 pact slot · Concentration: Hex]{.combo-cost}
+
+| When | Action | Bonus action |
+|---|---|---|
+| Round 1 | Eldritch Blast (cantrip, allowed) | **Hex** (pact slot) |
+| Round 2+ | Eldritch Blast: 2 × (1d10 + 1 + 1d6) | (move Hex when the target drops) |
+
+Use it against a single target at range with **low AC** (+4 to hit). Against armoured targets, Toll the Dead is better, and Hex doesn't add to it.
+
+## 5. Mark for Surgery (team) {#mark}
+
+[Cost: 1 level 1 slot]{.combo-cost}
+
+Cast **Guiding Bolt** right before your hardest-hitting ally's turn. 4d6 Radiant, and their next attack has **Advantage**. Agree on the order out loud: "Marking incision site. Everyone. Cut here."
+
+## 6. Triage {#triage}
+
+[Cost: 1 pact slot + 1 Channel Divinity]{.combo-cost}
+
+**Healing Word** (BA, pact slot) on the ally at 0 HP, plus **Divine Spark** (action, not a spell) to heal a second ally, or to hit an enemy for 1d8 + 4. You get two heals in one turn and stay within the slot rule.
+
+## 7. Code Blue (party collapsing) {#code-blue}
+
+[Cost: 1 level 3 slot + 1 Channel Divinity]{.combo-cost}
+
+**Preserve Life** (action) spreads 25 HP among the Bloodied, then **Mass Healing Word** (BA, level 3) heals up to six for 2d4 + 4 + 5 each. That's about 25 + 6 × 14 HP in one turn. Only one slot is spent, so it's legal.
+
+## 8. Grave Shift (undead horde) {#grave-shift}
+
+[Cost: 1 Channel Divinity]{.combo-cost}
+
+**Turn Undead** with **Sear Undead**: every undead that fails takes 4d8 Radiant and is still turned. Then focus whatever didn't fail. Don't hit the turned ones with Spirit Guardians unless you want them back: damage ends the Turn (Sear damage doesn't).
+
+## 9. House Call (familiar) {#house-call}
+
+[Cost: 1 slot · uses the familiar's Reaction]{.combo-cost}
+
+Send the raven up to 100 ft away. Cast **Inflict Wounds** or **Cure Wounds**, and the familiar delivers the touch. You heal the fighter on the far side of the room, or put 4d10 Necrotic (level 3) into an enemy, without leaving the back line.
+
+## 10. Do Not Disturb {#do-not-disturb}
+
+[Cost: 1 slot]{.combo-cost}
+
+An ally is at 0 HP and enemies keep hitting the body. **Sanctuary** (BA) on them makes attackers pass a Wisdom save (DC 15) or pick someone else, and **Spare the Dying** (action, cantrip, 30 ft) stops the death saves. Next turn, Healing Word them back up.
+
+## 11. Morning Rounds (start of day) {#morning-rounds}
+
+[Cost: 1 level 2 or 3 slot]{.combo-cost}
+
+**Aid** on three people (including yourself): +5 max and current HP for 8 hours, or +10 at level 3. Recast **Find Familiar** if needed (free once per Long Rest). Check **Animate Dead**: recasting keeps Gerald under control for another 24 hours.
+
+## 12. Hex the Liar (interrogation) {#hex-the-liar}
+
+[Cost: 1 pact slot · Concentration: Hex]{.combo-cost}
+
+**Hex** the suspect and pick **Charisma**: their Deception checks have Disadvantage against your Insight. Add **Thaumaturgy** (booming voice, altered eyes) for the mood. If they died before talking: **Gentle Repose**, then **Speak with Dead**.
+
+## 13. Quiet Ward (sneaking) {#quiet-ward}
+
+[Cost: 1 pact slot · Concentration: Hex]{.combo-cost}
+
+**Hex** the guard and pick **Wisdom**, so its Perception checks have Disadvantage. Then **Minor Illusion** (a sound) somewhere else to pull its attention away. Guidance won't work here, because you're already concentrating on Hex.
+
+## 14. Gerald Goes First (dungeon crawling) {#gerald}
+
+[Cost: Animate Dead, already running]{.combo-cost}
+
+Send the skeleton or zombie first down suspicious corridors. Use **Mage Hand** for levers and chests within 30 ft, and **Detect Magic** (ritual) on anything that glows.

@@ -1,0 +1,14 @@
+# Sources {.unnumbered}
+
+All rules summaries follow the **2024 D&D Player's Handbook** and cover only spells and features Lazaret actually has. No new or homebrew spells. The text was checked against D&D Beyond's free 2024 Basic Rules:
+
+- Spell descriptions: <https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions>
+- Character classes (Cleric, Warlock, invocations): <https://www.dndbeyond.com/sources/dnd/br-2024/character-classes>
+- Spellcasting rules (one slot per turn): <https://www.dndbeyond.com/sources/dnd/br-2024/spells>
+- Multiclassing: <https://www.dndbeyond.com/sources/dnd/br-2024/creating-a-character>
+
+**Check in your PHB:** **Toll the Dead**, **Armor of Agathys** and **Friends** aren't in the free Basic Rules, so their summaries here follow the 2024 Player's Handbook from memory and weren't checked against the text.
+
+**DM calls** are marked in the text, for example whether Gentle Repose extends Revivify's 1-minute window.
+
+The descriptive "what it looks like" passages are flavour written for Lazaret. They describe how *he* casts each spell and don't change the rules.
