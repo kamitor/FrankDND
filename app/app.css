@@ -65,3 +65,7 @@ body.lz{background:var(--bg);margin:0;padding:16px;color:var(--ink);font-family:
 .ov tbody tr:nth-child(even){background:#00000008}
 .b-magic{background:#2f6f6a;color:#fff}
 .b-feature{background:#fff3d6;color:#7a4b00;border:1px dashed #b5651d}
+.lz-page table.nums{display:table;font-size:.85rem;margin:2px 0 10px}
+.nums td{padding:3px 6px}
+.nums td:last-child{white-space:nowrap}
+.note{font-size:.85rem;color:var(--muted);border-left:2px solid var(--rule);padding-left:8px}

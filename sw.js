@@ -1,5 +1,5 @@
 // Offline support: show the cached copy right away, fetch a fresh one in the background.
-const CACHE = 'lazaret-v4';
+const CACHE = 'lazaret-v5';
 const FILES = ['./', 'index.html', 'Lazaret_sheet.html', 'Lazaret_lines.html', 'spells.html', 'combos.html', 'rules.html',
   'app/app.css', 'app/nav.js', 'app/page.js', 'app/marked.min.js', 'app/spells.js', 'app/playbook.js',
   'art/lazaret_token.png', 'app/icon-192.png', 'manifest.webmanifest'];

@@ -2,6 +2,7 @@
 // Quick-overview fields: cast (Action / Magic action / Bonus Action / Reaction / 1 minute / 1 hour / Passive), save, conc (true/false),
 // kind (only for things that are NOT spells: Channel Divinity, Warlock feature, Invocation),
 // ritual (true/false), range, effect (one line), tags (heal, damage, buff, control, utility).
+// numbers: [{slot, value, average}] = Lazaret's own numbers with class bonuses; numbersNote = rule caveat.
 // Each spell: name, group, meta, look (what it looks like), rules, when, ideas[], says.
 window.SPELL_GROUPS = {
  "Cantrips": "Unlimited casts. They need no slot, so you can always cast one on the same turn as a bonus-action spell.",
@@ -32,6 +33,18 @@ window.SPELLS = [
    "It's a saving throw, so a high Armor Class doesn't matter. Use it on the knight in plate.",
    "Cover adds to AC and Dexterity saves only. A Wisdom save ignores half and three-quarters cover, so the archer behind the wall still has to roll.",
    "It has no attack roll, so you don't get Disadvantage for casting it while an enemy is next to you."
+  ],
+  "numbers": [
+   {
+    "slot": "Target unhurt",
+    "value": "2d8 Necrotic (WIS save DC 15, none on success)",
+    "average": "avg 9"
+   },
+   {
+    "slot": "Target missing HP",
+    "value": "2d12 Necrotic",
+    "average": "avg 13"
+   }
   ]
  },
  {
@@ -55,6 +68,23 @@ window.SPELLS = [
    "Split the beams: finish one wounded enemy with the first and hit another with the second.",
    "With Hex up, each beam that hits adds 1d6 Necrotic. That's two Hex dice per turn.",
    "120 ft range lets you hit flyers and casters at the back of a large room."
+  ],
+  "numbers": [
+   {
+    "slot": "Per beam (2 beams, +4 to hit each)",
+    "value": "1d10 + 1 (Agonizing Blast) Force",
+    "average": "avg 6.5"
+   },
+   {
+    "slot": "Both beams hit",
+    "value": "2 × (1d10 + 1)",
+    "average": "avg 13"
+   },
+   {
+    "slot": "Both hit, with Hex",
+    "value": "2 × (1d10 + 1 + 1d6 Necrotic)",
+    "average": "avg 20"
+   }
   ]
  },
  {
@@ -78,7 +108,8 @@ window.SPELLS = [
    "Stabilise a dying enemy so you can question it after the fight.",
    "30 ft range: you don't have to walk into the fight to stop death saves.",
    "Use it on a downed ally, then put Sanctuary on them (see Do Not Disturb in Combos)."
-  ]
+  ],
+  "numbersNote": "Spare the Dying makes the creature Stable but restores no HP, so Disciple of Life doesn't apply (and it's a cantrip, with no slot)."
  },
  {
   "name": "Guidance",
@@ -293,6 +324,23 @@ window.SPELLS = [
    "Choose Bless or Spirit Guardians as your Concentration, not both. Bless wins when the party does the damage. Spirit Guardians wins when you're in the middle of the fight.",
    "Cast it from a pact slot when the fight is likely to be short. Pact slots come back on a Short Rest.",
    "The d4 also applies to death saving throws, because those are saving throws."
+  ],
+  "numbers": [
+   {
+    "slot": "Level 1 (Cleric or Pact slot)",
+    "value": "3 creatures, +1d4 to attacks & saves",
+    "average": "–"
+   },
+   {
+    "slot": "Level 2 (Cleric slot)",
+    "value": "4 creatures",
+    "average": "–"
+   },
+   {
+    "slot": "Level 3 (Cleric slot)",
+    "value": "5 creatures",
+    "average": "–"
+   }
   ]
  },
  {
@@ -303,7 +351,7 @@ window.SPELLS = [
   "conc": false,
   "ritual": false,
   "range": "Touch",
-  "effect": "Heal 2d8+7 (L1)",
+  "effect": "Heal 2d8+7 (L1) · avg 16 / 26 / 36 at L1/L2/L3",
   "tags": [
    "heal"
   ],
@@ -316,6 +364,23 @@ window.SPELLS = [
    "Your familiar can deliver it: it flies up to 100 ft away, and you cast as if touching through it (it uses its Reaction).",
    "Disciple of Life adds a flat 2 + slot level, so low-level slots are the most efficient.",
    "It costs your action. When someone is at 0 HP mid-combat, Healing Word usually does the same job for a bonus action."
+  ],
+  "numbers": [
+   {
+    "slot": "Level 1 (Cleric or Pact slot)",
+    "value": "2d8 + 4 (WIS) + 3 (Disciple of Life)",
+    "average": "avg 16"
+   },
+   {
+    "slot": "Level 2 (Cleric slot)",
+    "value": "4d8 + 4 (WIS) + 4 (Disciple of Life)",
+    "average": "avg 26"
+   },
+   {
+    "slot": "Level 3 (Cleric slot)",
+    "value": "6d8 + 4 (WIS) + 5 (Disciple of Life)",
+    "average": "avg 36"
+   }
   ]
  },
  {
@@ -326,7 +391,7 @@ window.SPELLS = [
   "conc": false,
   "ritual": false,
   "range": "60 ft",
-  "effect": "Heal 2d4+7 (L1)",
+  "effect": "Heal 2d4+7 (L1) · avg 12 / 18 / 24 at L1/L2/L3",
   "tags": [
    "heal"
   ],
@@ -339,6 +404,23 @@ window.SPELLS = [
    "Cast it from a pact slot first. Those come back on a Short Rest.",
    "Use your action for a cantrip or Divine Spark on the same turn. Neither uses a slot, so the one-slot-per-turn rule doesn't stop it.",
    "You only need to see them within 60 ft, so you can stay out of melee."
+  ],
+  "numbers": [
+   {
+    "slot": "Level 1 (Cleric or Pact slot)",
+    "value": "2d4 + 4 (WIS) + 3 (Disciple of Life)",
+    "average": "avg 12"
+   },
+   {
+    "slot": "Level 2 (Cleric slot)",
+    "value": "4d4 + 4 (WIS) + 4 (Disciple of Life)",
+    "average": "avg 18"
+   },
+   {
+    "slot": "Level 3 (Cleric slot)",
+    "value": "6d4 + 4 (WIS) + 5 (Disciple of Life)",
+    "average": "avg 24"
+   }
   ]
  },
  {
@@ -362,6 +444,23 @@ window.SPELLS = [
    "Cast it right before the rogue's or the fighter's turn so their Advantage counts.",
    "It doesn't need to be your attack that benefits. Anyone's next attack roll gets Advantage.",
    "With Hex on the target, the hit adds 1d6 Necrotic."
+  ],
+  "numbers": [
+   {
+    "slot": "Level 1 (Cleric or Pact slot)",
+    "value": "4d6 Radiant (+7 to hit)",
+    "average": "avg 14"
+   },
+   {
+    "slot": "Level 2 (Cleric slot)",
+    "value": "5d6 Radiant",
+    "average": "avg 17.5"
+   },
+   {
+    "slot": "Level 3 (Cleric slot)",
+    "value": "6d6 Radiant",
+    "average": "avg 21"
+   }
   ]
  },
  {
@@ -385,6 +484,23 @@ window.SPELLS = [
    "Have your familiar fly next to the enemy and deliver it within 100 ft (it uses its Reaction), and you don't have to walk up yourself.",
    "Cast at level 3: 4d10, half even on a success.",
    "It's a save, not an attack, so being next to the enemy doesn't give you Disadvantage."
+  ],
+  "numbers": [
+   {
+    "slot": "Level 1 (Cleric or Pact slot)",
+    "value": "2d10 Necrotic (CON save DC 15, half on success)",
+    "average": "avg 11"
+   },
+   {
+    "slot": "Level 2 (Cleric slot)",
+    "value": "3d10 Necrotic",
+    "average": "avg 16.5"
+   },
+   {
+    "slot": "Level 3 (Cleric slot)",
+    "value": "4d10 Necrotic",
+    "average": "avg 22"
+   }
   ]
  },
  {
@@ -481,6 +597,23 @@ window.SPELLS = [
    "Pairs well with Spirit Guardians and the Dodge action. Enemies have to come close, and hitting you hurts them.",
    "The Cold damage stops once the Temp HP run out, so later attackers take nothing. Whether the hit that removes the last Temp HP still takes the Cold is a DM call. Ask before it comes up.",
    "Ranged attacks and spells don't trigger it. Only melee attack rolls do."
+  ],
+  "numbers": [
+   {
+    "slot": "Level 1 (Cleric or Pact slot)",
+    "value": "5 Temp HP, 5 Cold to melee attackers",
+    "average": "–"
+   },
+   {
+    "slot": "Level 2 (Cleric slot)",
+    "value": "10 Temp HP, 10 Cold",
+    "average": "–"
+   },
+   {
+    "slot": "Level 3 (Cleric slot)",
+    "value": "15 Temp HP, 15 Cold",
+    "average": "–"
+   }
   ]
  },
  {
@@ -505,6 +638,23 @@ window.SPELLS = [
    "Pick Charisma while interrogating someone: their Deception checks have Disadvantage against your Insight.",
    "Pick Strength before an ally grapples it, or Dexterity before it tries to escape.",
    "It only adds damage to attack rolls, so it does nothing for Toll the Dead, Inflict Wounds or Spirit Guardians."
+  ],
+  "numbers": [
+   {
+    "slot": "Level 1 (Cleric or Pact slot)",
+    "value": "+1d6 Necrotic per hit, up to 1 hour",
+    "average": "avg 3.5 per hit"
+   },
+   {
+    "slot": "Level 2 (Cleric slot)",
+    "value": "Same, up to 4 hours",
+    "average": "–"
+   },
+   {
+    "slot": "Level 3 (Cleric slot)",
+    "value": "Same, up to 8 hours",
+    "average": "–"
+   }
   ]
  },
  {
@@ -527,6 +677,23 @@ window.SPELLS = [
   "ideas": [
    "With Armor of Agathys up, the attacker takes Cold and Fire.",
    "Your Warlock DC is only 12, so save it for clumsy enemies like ogres and zombies."
+  ],
+  "numbers": [
+   {
+    "slot": "Level 1 (Cleric or Pact slot)",
+    "value": "2d10 Fire (DEX save DC 12, half on success)",
+    "average": "avg 11"
+   },
+   {
+    "slot": "Level 2 (Cleric slot)",
+    "value": "3d10 Fire",
+    "average": "avg 16.5"
+   },
+   {
+    "slot": "Level 3 (Cleric slot)",
+    "value": "4d10 Fire",
+    "average": "avg 22"
+   }
   ]
  },
  {
@@ -596,7 +763,20 @@ window.SPELLS = [
    "It raises current HP as well, so it can pick up three allies at 0 HP at once.",
    "Cast at level 3: +10 to three people for 8 hours.",
    "Include yourself as one of the three. Your HP is your Concentration buffer for Spirit Guardians."
-  ]
+  ],
+  "numbers": [
+   {
+    "slot": "Level 2 (Cleric slot)",
+    "value": "+5 max & current HP to 3 creatures",
+    "average": "–"
+   },
+   {
+    "slot": "Level 3 (Cleric slot)",
+    "value": "+10 max & current HP to 3 creatures",
+    "average": "–"
+   }
+  ],
+  "numbersNote": "Disciple of Life applies when a spell \"restores Hit Points\". Aid raises maximum and current HP instead, so whether Disciple of Life adds to it is a DM call. The numbers above don't include it."
  },
  {
   "name": "Lesser Restoration",
@@ -666,6 +846,13 @@ window.SPELLS = [
    "Their Speed is halved, so they struggle to get away from you and to reach the back line.",
    "Eldritch Mind gives you Advantage on Concentration saves. Pair it with Armor of Agathys and Dodge and you're very hard to shut down.",
    "It lasts 10 minutes, so you can cast it before the door and walk in already running."
+  ],
+  "numbers": [
+   {
+    "slot": "Level 3 (Cleric slot)",
+    "value": "3d8 Radiant (WIS save DC 15, half on success), once per creature per turn",
+    "average": "avg 13.5"
+   }
   ]
  },
  {
@@ -676,7 +863,7 @@ window.SPELLS = [
   "conc": false,
   "ritual": false,
   "range": "60 ft",
-  "effect": "Up to 6 heal 2d4+9",
+  "effect": "Up to 6 heal 2d4+9 · avg 14 each",
   "tags": [
    "heal"
   ],
@@ -688,6 +875,13 @@ window.SPELLS = [
   "ideas": [
    "Keep one level 3 slot back for it in long fights.",
    "Use your action for Preserve Life on the same turn (see Code Blue in Combos)."
+  ],
+  "numbers": [
+   {
+    "slot": "Level 3 (Cleric slot), up to 6 creatures",
+    "value": "2d4 + 4 (WIS) + 5 (Disciple of Life) each",
+    "average": "avg 14 each"
+   }
   ]
  },
  {
@@ -711,7 +905,8 @@ window.SPELLS = [
    "Carry a diamond at all times. Without one, the spell can't be cast.",
    "If the fight is still going, kill or drive off the threat first. A 1 HP ally in melee won't stay up long.",
    "Once the diamond is used, buying a new one is the first stop in town."
-  ]
+  ],
+  "numbersNote": "Revivify returns the creature with 1 HP. Whether Disciple of Life adds 2 + slot level to that is a DM call, because the text says the creature \"returns to life with 1 Hit Point\"."
  },
  {
   "name": "Animate Dead",
@@ -736,6 +931,13 @@ window.SPELLS = [
    "A sentry at camp while the living sleep (Lazaret doesn't need to, but the others do).",
    "Recasting every 24 hours costs a level 3 slot. Decide each morning whether Gerald is worth it.",
    "Casting it takes 1 minute or longer, so you take the Magic action every turn and must keep Concentration while casting. It ends Spirit Guardians, Bless or Hex."
+  ],
+  "numbers": [
+   {
+    "slot": "Level 3 (Cleric slot)",
+    "value": "1 new undead, or reassert control of up to 4",
+    "average": "–"
+   }
   ]
  },
  {
@@ -783,7 +985,15 @@ window.SPELLS = [
    "Healing Word (bonus action, slot) on one ally plus Divine Spark (Magic action, not a spell) on another: two heals in one turn without breaking the slot rule.",
    "Damage a target with a high Armor Class. It's a Constitution save, so armour doesn't help."
   ],
-  "kind": "Channel Divinity"
+  "kind": "Channel Divinity",
+  "numbers": [
+   {
+    "slot": "Channel Divinity (no slot, no Disciple of Life)",
+    "value": "1d8 + 4 (WIS) heal, or damage (CON save DC 15, half)",
+    "average": "avg 8.5"
+   }
+  ],
+  "numbersNote": "Divine Spark and Preserve Life are not spells, so Disciple of Life (spells cast with a slot only) doesn't add to them."
  },
  {
   "name": "Turn Undead",
@@ -829,7 +1039,14 @@ window.SPELLS = [
   "ideas": [
    "Every failed save takes about 18 damage and is still out of the fight. Against a horde of zombies and skeletons, that alone can finish many of them."
   ],
-  "kind": "Channel Divinity"
+  "kind": "Channel Divinity",
+  "numbers": [
+   {
+    "slot": "With Turn Undead",
+    "value": "4d8 Radiant (one d8 per point of WIS modifier) to each undead that fails",
+    "average": "avg 18"
+   }
+  ]
  },
  {
   "name": "Preserve Life",
@@ -851,7 +1068,14 @@ window.SPELLS = [
   "ideas": [
    "Pair it with Mass Healing Word on the same turn (Code Blue). Preserve Life tops everyone up to about half, and Mass Healing Word adds about 14 each on top."
   ],
-  "kind": "Channel Divinity"
+  "kind": "Channel Divinity",
+  "numbers": [
+   {
+    "slot": "Channel Divinity (no slot, no Disciple of Life)",
+    "value": "25 HP (5 × Cleric level) split among Bloodied, max half their HP",
+    "average": "–"
+   }
+  ]
  },
  {
   "name": "Magical Cunning",

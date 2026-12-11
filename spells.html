@@ -71,6 +71,8 @@ function card(s){
     <p class="m">${esc(s.meta)}</p>
     ${s.look ? `<div class="look">${esc(s.look)}</div>` : ''}
     ${s.rules ? `<p><span class="label">Rules (2024).</span> ${esc(s.rules)}</p>` : ''}
+    ${s.numbers ? `<p class="label">Your numbers (with class bonuses)</p><table class="nums"><tbody>${s.numbers.map(r => `<tr><td>${esc(r.slot)}</td><td>${esc(r.value)}</td><td><b>${esc(r.average)}</b></td></tr>`).join('')}</tbody></table>` : ''}
+    ${s.numbersNote ? `<p class="note">${esc(s.numbersNote)}</p>` : ''}
     ${s.when ? `<p><span class="label">Use it when.</span> ${esc(s.when)}</p>` : ''}
     ${s.ideas.length ? `<p class="label">Interesting ways to use it</p><ul>${s.ideas.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}
     ${s.says ? `<span class="says" title="Tap to copy">${esc(s.says)}</span>` : ''}</div>`;
