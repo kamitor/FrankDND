@@ -3,6 +3,7 @@
 // kind (only for things that are NOT spells: Channel Divinity, Warlock feature, Invocation),
 // ritual (true/false), range, effect (one line), tags (heal, damage, buff, control, utility).
 // numbers: [{slot, value, average}] = Lazaret's own numbers with class bonuses; numbersNote = rule caveat.
+// full = verbatim SRD 5.2.1 text (CC-BY-4.0, see attribution on the page); fullMissing = not in the free SRD.
 // Each spell: name, group, meta, look (what it looks like), rules, when, ideas[], says.
 window.SPELL_GROUPS = {
  "Cantrips": "Unlimited casts. They need no slot, so you can always cast one on the same turn as a bonus-action spell.",
@@ -45,7 +46,8 @@ window.SPELLS = [
     "value": "2d12 Necrotic",
     "average": "avg 13"
    }
-  ]
+  ],
+  "fullMissing": true
  },
  {
   "name": "Eldritch Blast",
@@ -85,7 +87,19 @@ window.SPELLS = [
     "value": "2 × (1d10 + 1 + 1d6 Necrotic)",
     "average": "avg 20"
    }
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Evocation Cantrip (Warlock)",
+   "casting": "Action",
+   "range": "120 feet",
+   "components": "V, S",
+   "duration": "Instantaneous",
+   "text": [
+    "You hurl a beam of crackling energy. Make a ranged spell attack against one creature or object in range. On a hit, the target takes 1d10 Force damage.",
+    "**Cantrip Upgrade.** The spell creates two beams at level 5, three beams at level 11, and four beams at level 17. You can direct the beams at the same target or at different ones. Make a separate attack roll for each beam."
+   ]
+  }
  },
  {
   "name": "Spare the Dying",
@@ -109,7 +123,19 @@ window.SPELLS = [
    "30 ft range: you don't have to walk into the fight to stop death saves.",
    "Use it on a downed ally, then put Sanctuary on them (see Do Not Disturb in Combos)."
   ],
-  "numbersNote": "Spare the Dying makes the creature Stable but restores no HP, so Disciple of Life doesn't apply (and it's a cantrip, with no slot)."
+  "numbersNote": "Spare the Dying makes the creature Stable but restores no HP, so Disciple of Life doesn't apply (and it's a cantrip, with no slot).",
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Necromancy Cantrip (Cleric, Druid)",
+   "casting": "Action",
+   "range": "15 feet",
+   "components": "V, S",
+   "duration": "Instantaneous",
+   "text": [
+    "Choose a creature within range that has 0 Hit Points and isn’t dead. The creature becomes Stable.",
+    "**Cantrip Upgrade.** The range doubles when you reach levels 5 (30 feet), 11 (60 feet), and 17 (120 feet)."
+   ]
+  }
  },
  {
   "name": "Guidance",
@@ -132,7 +158,18 @@ window.SPELLS = [
    "Pick the skill when you cast it, so ask what's about to be rolled first (Persuasion before the talk, Athletics before the climb).",
    "It counts toward your Concentration, so drop it before a fight starts.",
    "It only covers skills, not tool checks."
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Divination Cantrip (Cleric, Druid)",
+   "casting": "Action",
+   "range": "Touch",
+   "components": "",
+   "duration": "Concentration, up to 1 minute",
+   "text": [
+    "You touch a willing creature and choose a skill. Until the spell ends, the creature adds 1d4 to any ability check using the chosen skill."
+   ]
+  }
  },
  {
   "name": "Thaumaturgy",
@@ -154,9 +191,26 @@ window.SPELLS = [
   "ideas": [
    "Slam a door shut behind fleeing enemies, or make a door fly open to fake a draft.",
    "Booming voice from the lantern before Speak with Dead. The table will love it.",
-   "Make your eyes change while interrogating someone, then ask for an Intimidation roll. Your DM decides any bonus.",
+   "Booming Voice gives you Advantage on Charisma (Intimidation) checks for 1 minute. Use it before you interrogate someone, and change your eyes (Altered Eyes) for the look.",
    "Make tremors or eerie sounds in another room to draw guards away."
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Transmutation Cantrip (Cleric)",
+   "casting": "Action",
+   "range": "30 feet",
+   "components": "V",
+   "duration": "Up to 1 minute",
+   "text": [
+    "You manifest a minor wonder within range. You create one of the effects below within range. If you cast this spell multiple times, you can have up to three of its 1-minute effects active at a time.",
+    "**Altered Eyes.** You alter the appearance of your eyes for 1 minute.",
+    "**Booming Voice.** Your voice booms up to three times as loud as normal for 1 minute. For the duration, you have Advantage on Charisma (Intimidation) checks.",
+    "**Fire Play.** You cause flames to flicker, brighten, dim, or change color for 1 minute.",
+    "**Invisible Hand.** You instantaneously cause an unlocked door or window to fly open or slam shut.",
+    "**Phantom Sound.** You create an instantaneous sound that originates from a point of your choice within range, such as a rumble of thunder, the cry of a raven, or ominous whispers.",
+    "**Tremors.** You cause harmless tremors in the ground for 1 minute."
+   ]
+  }
  },
  {
   "name": "Minor Illusion",
@@ -180,7 +234,20 @@ window.SPELLS = [
    "Footsteps or voices around the corner to pull guards away.",
    "A fake wall or pile of rubble over a corridor you just ran down.",
    "A patient-shaped lump under a blanket in the cart, so someone thinks Gerald has company."
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Illusion Cantrip (Bard, Sorcerer, Warlock, Wizard)",
+   "casting": "Action",
+   "range": "30 feet",
+   "components": "S, M (a bit of fleece)",
+   "duration": "1 minute",
+   "text": [
+    "You create a sound or an image of an object within range that lasts for the duration. See the descriptions below for the effects of each. The illusion ends if you cast this spell again. If a creature takes a Study action to examine the sound or image, the creature can determine that it is an illusion with a successful Intelligence (Investigation) check against your spell save DC. If a creature discerns the illusion for what it is, the illusion becomes faint to the creature.",
+    "**Sound.** If you create a sound, its volume can range from a whisper to a scream. It can be your voice, someone else’s voice, a lion’s roar, a beating of drums, or any other sound you choose. The sound continues unabated throughout the duration, or you can make discrete sounds at different times before the spell ends.",
+    "**Image.** If you create an image of an object—such as a chair, muddy footprints, or a small chest—it must be no larger than a 5-foot Cube. The image can’t create sound, light, smell, or any other sensory effect. Physical interaction with the image reveals it to be an illusion, since things can pass through it."
+   ]
+  }
  },
  {
   "name": "Mage Hand",
@@ -204,7 +271,18 @@ window.SPELLS = [
    "Pull a lever, or press a pressure plate you'd rather not stand next to.",
    "Pass a vial or small item to an ally across a gap.",
    "Hold the lantern up high to light a ledge you're not on."
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Conjuration Cantrip (Bard, Sorcerer, Warlock, Wizard)",
+   "casting": "Action",
+   "range": "30 feet",
+   "components": "V, S",
+   "duration": "1 minute",
+   "text": [
+    "A spectral, floating hand appears at a point you choose within range. The hand lasts for the duration. The hand vanishes if it is ever more than 30 feet away from you or if you cast this spell again. When you cast the spell, you can use the hand to manipulate an object, open an unlocked door or container, stow or retrieve an item from an open container, or pour the contents out of a vial. As a Magic action on your later turns, you can control the hand thus again. As part of that action, you can move the hand up to 30 feet. The hand can’t attack, activate magic items, or carry more than 10 pounds."
+   ]
+  }
  },
  {
   "name": "Friends",
@@ -230,7 +308,8 @@ window.SPELLS = [
    "One try per target per day. If they make the save, you can't cast it on them again for 24 hours.",
    "Any damage, attack roll or saving throw you cause ends it, so keep Armor of Agathys and Toll the Dead out of the conversation.",
    "It uses Concentration, so casting it ends Spirit Guardians, Bless or Hex."
-  ]
+  ],
+  "fullMissing": true
  },
  {
   "name": "Prestidigitation",
@@ -254,7 +333,24 @@ window.SPELLS = [
    "Mark a symbol on each door you've already checked in a dungeon. It lasts 1 hour.",
    "Make bad tavern food taste like whatever Lazaret thinks food should taste like.",
    "Snuff the candles in a room before an ambush."
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Transmutation Cantrip (Bard, Sorcerer, Warlock, Wizard)",
+   "casting": "Action",
+   "range": "10 feet",
+   "components": "V, S",
+   "duration": "Up to 1 hour",
+   "text": [
+    "You create a magical effect within range. Choose the effect from the options below. If you cast this spell multiple times, you can have up to three of its non-instantaneous effects active at a time.",
+    "**Sensory Effect.** You create an instantaneous, harmless sensory effect, such as a shower of sparks, a puff of wind, faint musical notes, or an odd odor.",
+    "**Fire Play.** You instantaneously light or snuff out a candle, a torch, or a small campfire.",
+    "**Clean or Soil.** You instantaneously clean or soil an object no larger than 1 cubic foot.",
+    "**Minor Sensation.** You chill, warm, or flavor up to 1 cubic foot of nonliving material for 1 hour.",
+    "**Magic Mark.** You make a color, a small mark, or a symbol appear on an object or a surface for 1 hour.",
+    "**Minor Creation.** You create a nonmagical trinket or an illusory image that can fit in your hand. It lasts until the end of your next turn. A trinket can deal no damage and has no monetary worth."
+   ]
+  }
  },
  {
   "name": "Mending",
@@ -278,7 +374,18 @@ window.SPELLS = [
    "Repair a torn map or a ripped letter so you can read it, then use Comprehend Languages on it.",
    "Patch the lantern or your shield strap after a rough fight.",
    "Casting it takes 1 minute or longer, so you take the Magic action every turn and must keep Concentration while casting. It ends Spirit Guardians, Bless or Hex."
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Transmutation Cantrip (Bard, Cleric, Druid, Sorcerer, Wizard)",
+   "casting": "1 minute",
+   "range": "Touch",
+   "components": "V, S, M (two lodestones)",
+   "duration": "Instantaneous",
+   "text": [
+    "This spell repairs a single break or tear in an object you touch, such as a broken chain link, two halves of a broken key, a torn cloak, or a leaking wineskin. As long as the break or tear is no larger than 1 foot in any dimension, you mend it, leaving no trace of the former damage. This spell can physically repair a magic item, but it can’t restore magic to such an object."
+   ]
+  }
  },
  {
   "name": "Message",
@@ -301,7 +408,18 @@ window.SPELLS = [
    "Tell the scout to come back without shouting across the dungeon.",
    "Warn an ally during a negotiation (\"He is lying. Pulse elevated.\").",
    "Check whether someone behind a door is still alive."
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Transmutation Cantrip (Bard, Druid, Sorcerer, Wizard)",
+   "casting": "Action",
+   "range": "120 feet",
+   "components": "S, M (a copper wire)",
+   "duration": "1 round",
+   "text": [
+    "You point toward a creature within range and whisper a message. The target (and only the target) hears the message and can reply in a whisper that only you can hear. You can cast this spell through solid objects if you are familiar with the target and know it is beyond the barrier. Magical silence; 1 foot of stone, metal, or wood; or a thin sheet of lead blocks the spell."
+   ]
+  }
  },
  {
   "name": "Bless",
@@ -341,7 +459,19 @@ window.SPELLS = [
     "value": "5 creatures",
     "average": "–"
    }
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Level 1 Enchantment (Cleric, Paladin)",
+   "casting": "Action",
+   "range": "30 feet",
+   "components": "V, S, M (a Holy Symbol worth 5+ GP)",
+   "duration": "Concentration, up to 1 minute",
+   "text": [
+    "You bless up to three creatures within range. Whenever a target makes an attack roll or a saving throw before the spell ends, the target adds 1d4 to the attack roll or save.",
+    "**Using a Higher-Level Spell Slot.** You can target one additional creature for each spell slot level above 1."
+   ]
+  }
  },
  {
   "name": "Cure Wounds",
@@ -381,7 +511,19 @@ window.SPELLS = [
     "value": "6d8 + 4 (WIS) + 5 (Disciple of Life)",
     "average": "avg 36"
    }
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Level 1 Abjuration (Bard, Cleric, Druid, Paladin, Ranger)",
+   "casting": "Action",
+   "range": "Touch",
+   "components": "V, S",
+   "duration": "Instantaneous",
+   "text": [
+    "A creature you touch regains a number of Hit Points equal to 2d8 plus your spellcasting ability modifier.",
+    "**Using a Higher-Level Spell Slot.** The healing increases by 2d8 for each spell slot level above 1."
+   ]
+  }
  },
  {
   "name": "Healing Word",
@@ -421,7 +563,19 @@ window.SPELLS = [
     "value": "6d4 + 4 (WIS) + 5 (Disciple of Life)",
     "average": "avg 24"
    }
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Level 1 Abjuration (Bard, Cleric, Druid)",
+   "casting": "Bonus Action",
+   "range": "60 feet",
+   "components": "V",
+   "duration": "Instantaneous",
+   "text": [
+    "A creature of your choice that you can see within range regains Hit Points equal to 2d4 plus your spellcasting ability modifier.",
+    "**Using a Higher-Level Spell Slot.** The healing increases by 2d4 for each spell slot level above 1."
+   ]
+  }
  },
  {
   "name": "Guiding Bolt",
@@ -461,7 +615,19 @@ window.SPELLS = [
     "value": "6d6 Radiant",
     "average": "avg 21"
    }
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Level 1 Evocation (Cleric)",
+   "casting": "Action",
+   "range": "120 feet",
+   "components": "V, S",
+   "duration": "1 round",
+   "text": [
+    "You hurl a bolt of light toward a creature within range. Make a ranged spell attack against the target. On a hit, it takes 4d6 Radiant damage, and the next attack roll made against it before the end of your next turn has Advantage.",
+    "**Using a Higher-Level Spell Slot.** The damage increases by 1d6 for each spell slot level above 1."
+   ]
+  }
  },
  {
   "name": "Inflict Wounds",
@@ -501,7 +667,19 @@ window.SPELLS = [
     "value": "4d10 Necrotic",
     "average": "avg 22"
    }
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Level 1 Necromancy (Cleric)",
+   "casting": "Action",
+   "range": "Touch",
+   "components": "V, S",
+   "duration": "Instantaneous",
+   "text": [
+    "A creature you touch makes a Constitution saving throw, taking 2d10 Necrotic damage on a failed save or half as much damage on a successful one.",
+    "**Using a Higher-Level Spell Slot.** The damage increases by 1d10 for each spell slot level above 1."
+   ]
+  }
  },
  {
   "name": "Sanctuary",
@@ -524,7 +702,18 @@ window.SPELLS = [
    "Ward the downed ally, then use your action on Spare the Dying.",
    "Ward the party's non-fighter (the bard?) during an escape.",
    "Don't use it on yourself if you plan to cast anything. It ends the moment you do."
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Level 1 Abjuration (Cleric)",
+   "casting": "Bonus Action",
+   "range": "30 feet",
+   "components": "V, S, M (a shard of glass from a mirror)",
+   "duration": "1 minute",
+   "text": [
+    "You ward a creature within range. Until the spell ends, any creature who targets the warded creature with an attack roll or a damaging spell must succeed on a Wisdom saving throw or either choose a new target or lose the attack or spell. This spell doesn’t protect the warded creature from areas of effect. The spell ends if the warded creature makes an attack roll, casts a spell, or deals damage."
+   ]
+  }
  },
  {
   "name": "Detect Magic",
@@ -547,7 +736,18 @@ window.SPELLS = [
    "Sweep a room before anyone touches anything.",
    "Spot which of five identical items is the magic one, then use Identify on it.",
    "Check whether the friendly noble is under an Enchantment effect."
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Level 1 Divination (Bard, Cleric, Druid, Paladin, Ranger, Sorcerer, Warlock, Wizard)",
+   "casting": "Action or Ritual",
+   "range": "Self",
+   "components": "V, S",
+   "duration": "Concentration, up to 10 minutes",
+   "text": [
+    "For the duration, you sense the presence of magical effects within 30 feet of yourself. If you sense such effects, you can take the Magic action to see a faint aura around any visible creature or object in the area that bears the magic, and if an effect was created by a spell, you learn the spell’s school of magic. The spell is blocked by 1 foot of stone, dirt, or wood; 1 inch of metal; or a thin sheet of lead."
+   ]
+  }
  },
  {
   "name": "Find Familiar",
@@ -572,7 +772,22 @@ window.SPELLS = [
    "Help action: it can give an ally Advantage on an attack.",
    "Dismiss it into its pocket dimension before area attacks hit it.",
    "Casting it takes 1 minute or longer, so you take the Magic action every turn and must keep Concentration while casting. It ends Spirit Guardians, Bless or Hex."
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Level 1 Conjuration (Wizard)",
+   "casting": "1 hour or Ritual",
+   "range": "10 feet",
+   "components": "V, S, M (burning incense worth 10+ GP, which the spell consumes)",
+   "duration": "Instantaneous",
+   "text": [
+    "You gain the service of a familiar, a spirit that takes an animal form you choose: Bat, Cat, Frog, Hawk, Lizard, Octopus, Owl, Rat, Raven, Spider, Weasel, or another Beast that has a Challenge Rating of 0. Appearing in an unoccupied space within range, the familiar has the statistics of the chosen form (see “Monsters”), though it is a Celestial, Fey, or Fiend (your choice) instead of a Beast. Your familiar acts independently of you, but it obeys your commands.",
+    "**Telepathic Connection.** While your familiar is within 100 feet of you, you can communicate with it telepathically. Additionally, as a Bonus Action, you can see through the familiar’s eyes and hear what it hears until the start of your next turn, gaining the benefits of any special senses it has. Finally, when you cast a spell with a range of touch, your familiar can deliver the touch. Your familiar must be within 100 feet of you, and it must take a Reaction to deliver the touch when you cast the spell.",
+    "**Combat.** The familiar is an ally to you and your allies. It rolls its own Initiative and acts on its own turn. A familiar can’t attack, but it can take other actions as normal.",
+    "**Disappearance of the Familiar.** When the familiar drops to 0 Hit Points, it disappears. It reappears after you cast this spell again. As a Magic action, you can temporarily dismiss the familiar to a pocket dimension. Alternatively, you can dismiss it forever. As a Magic action while it is temporarily dismissed, you can cause it to reappear in an unoccupied space within 30 feet of you. Whenever the familiar drops to 0 Hit Points or disappears into the pocket dimension, it leaves behind in its space anything it was wearing or carrying.",
+    "**One Familiar Only.** You can’t have more than one familiar at a time. If you cast this spell while you have a familiar, you instead cause it to adopt a new eligible form."
+   ]
+  }
  },
  {
   "name": "Armor of Agathys",
@@ -614,7 +829,8 @@ window.SPELLS = [
     "value": "15 Temp HP, 15 Cold",
     "average": "–"
    }
-  ]
+  ],
+  "fullMissing": true
  },
  {
   "name": "Hex",
@@ -655,7 +871,19 @@ window.SPELLS = [
     "value": "Same, up to 8 hours",
     "average": "–"
    }
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Level 1 Enchantment (Warlock)",
+   "casting": "Bonus Action",
+   "range": "90 feet",
+   "components": "V, S, M (the petrified eye of a newt)",
+   "duration": "Concentration, up to 1 hour",
+   "text": [
+    "You place a curse on a creature that you can see within range. Until the spell ends, you deal an extra 1d6 Necrotic damage to the target whenever you hit it with an attack roll. Also, choose one ability when you cast the spell. The target has Disadvantage on ability checks made with the chosen ability. If the target drops to 0 Hit Points before this spell ends, you can take a Bonus Action on a later turn to curse a new creature.",
+    "**Using a Higher-Level Spell Slot.** Your Concentration can last longer with a spell slot of level 2 (up to 4 hours), 3–4 (up to 8 hours), or 5+ (24 hours)."
+   ]
+  }
  },
  {
   "name": "Hellish Rebuke",
@@ -694,7 +922,19 @@ window.SPELLS = [
     "value": "4d10 Fire",
     "average": "avg 22"
    }
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Level 1 Evocation (Warlock)",
+   "casting": "Reaction, which you take in response to taking damage from a creature that you can see within 60 feet of yourself",
+   "range": "60 feet",
+   "components": "V, S",
+   "duration": "Instantaneous",
+   "text": [
+    "The creature that damaged you is momentarily surrounded by green flames. It makes a Dexterity saving throw, taking 2d10 Fire damage on a failed save or half as much damage on a successful one.",
+    "**Using a Higher-Level Spell Slot.** The damage increases by 1d10 for each spell slot level above 1."
+   ]
+  }
  },
  {
   "name": "Identify",
@@ -717,7 +957,18 @@ window.SPELLS = [
    "Touch a person to see which spells are on them, such as a charm or a curse.",
    "Combine it with Detect Magic: find the magic item, then identify it.",
    "Casting it takes 1 minute or longer, so you take the Magic action every turn and must keep Concentration while casting. It ends Spirit Guardians, Bless or Hex."
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Level 1 Divination (Bard, Wizard)",
+   "casting": "1 minute or Ritual",
+   "range": "Touch",
+   "components": "V, S, M (a pearl worth 100+ GP)",
+   "duration": "Instantaneous",
+   "text": [
+    "You touch an object throughout the spell’s casting. If the object is a magic item or some other magical object, you learn its properties and how to use them, whether it requires Attunement, and how many charges it has, if any. You learn whether any ongoing spells are affecting the item and what they are. If the item was created by a spell, you learn that spell’s name. If you instead touch a creature throughout the casting, you learn which ongoing spells, if any, are currently affecting it."
+   ]
+  }
  },
  {
   "name": "Comprehend Languages",
@@ -740,7 +991,18 @@ window.SPELLS = [
    "Listen to enemies who think nobody understands them.",
    "Read a letter found on a body, after Mending fixes it.",
    "It lets you understand a language, not speak it."
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Level 1 Divination (Bard, Sorcerer, Warlock, Wizard)",
+   "casting": "Action or Ritual",
+   "range": "Self",
+   "components": "V, S, M (a pinch of soot and salt)",
+   "duration": "1 hour",
+   "text": [
+    "For the duration, you understand the literal meaning of any language that you hear or see signed. You also understand any written language that you see, but you must be touching the surface on which the words are written. It takes about 1 minute to read one page of text. This spell doesn’t decode symbols or secret messages."
+   ]
+  }
  },
  {
   "name": "Aid",
@@ -776,7 +1038,19 @@ window.SPELLS = [
     "average": "–"
    }
   ],
-  "numbersNote": "Disciple of Life applies when a spell \"restores Hit Points\". Aid raises maximum and current HP instead, so whether Disciple of Life adds to it is a DM call. The numbers above don't include it."
+  "numbersNote": "Disciple of Life applies when a spell \"restores Hit Points\". Aid raises maximum and current HP instead, so whether Disciple of Life adds to it is a DM call. The numbers above don't include it.",
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Level 2 Abjuration (Bard, Cleric, Druid, Paladin, Ranger)",
+   "casting": "Action",
+   "range": "30 feet",
+   "components": "V, S, M (a strip of white cloth)",
+   "duration": "8 hours",
+   "text": [
+    "Choose up to three creatures within range. Each target’s Hit Point maximum and current Hit Points increase by 5 for the duration.",
+    "**Using a Higher-Level Spell Slot.** Each target’s Hit Points increase by 5 for each spell slot level above 2."
+   ]
+  }
  },
  {
   "name": "Lesser Restoration",
@@ -798,7 +1072,18 @@ window.SPELLS = [
   "ideas": [
    "A Paralyzed ally gets automatically critted in melee. Fix it immediately.",
    "It's a bonus action, but it uses a slot. That turn your action can only be a cantrip or Divine Spark."
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Level 2 Abjuration (Bard, Cleric, Druid, Paladin, Ranger)",
+   "casting": "Bonus Action",
+   "range": "Touch",
+   "components": "V, S",
+   "duration": "Instantaneous",
+   "text": [
+    "You touch a creature and end one condition on it: Blinded, Deafened, Paralyzed, or Poisoned."
+   ]
+  }
  },
  {
   "name": "Gentle Repose",
@@ -822,7 +1107,18 @@ window.SPELLS = [
    "Keep a fallen ally fresh until you can pay a temple for Raise Dead.",
    "Stop the necromancer from raising the village dead.",
    "The spell names Raise Dead. Whether it also extends Revivify's 1-minute window is up to your DM, so ask first."
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Level 2 Necromancy (Cleric, Paladin, Wizard)",
+   "casting": "Action or Ritual",
+   "range": "Touch",
+   "components": "V, S, M (2 Copper Pieces, which the spell consumes)",
+   "duration": "10 days",
+   "text": [
+    "You touch a corpse or other remains. For the duration, the target is protected from decay and can’t become Undead. The spell also effectively extends the time limit on raising the target from the dead, since days spent under the influence of this spell don’t count against the time limit of spells such as Raise Dead."
+   ]
+  }
  },
  {
   "name": "Spirit Guardians",
@@ -853,7 +1149,19 @@ window.SPELLS = [
     "value": "3d8 Radiant (WIS save DC 15, half on success), once per creature per turn",
     "average": "avg 13.5"
    }
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Level 3 Conjuration (Cleric)",
+   "casting": "Action",
+   "range": "Self",
+   "components": "V, S, M (a prayer scroll)",
+   "duration": "Concentration, up to 10 minutes",
+   "text": [
+    "Protective spirits flit around you in a 15-foot Emanation for the duration. If you are good or neutral, their spectral form appears angelic or fey (your choice). If you are evil, they appear fiendish. When you cast this spell, you can designate creatures to be unaffected by it. Any other creature’s Speed is halved in the Emanation, and whenever the Emanation enters a creature’s space and whenever a creature enters the Emanation or ends its turn there, the creature must make a Wisdom saving throw. On a failed save, the creature takes 3d8 Radiant damage (if you are good or neutral) or 3d8 Necrotic damage (if you are evil). On a successful save, the creature takes half as much damage. A creature makes this save only once per turn.",
+    "**Using a Higher-Level Spell Slot.** The damage increases by 1d8 for each spell slot level above 3."
+   ]
+  }
  },
  {
   "name": "Mass Healing Word",
@@ -882,7 +1190,19 @@ window.SPELLS = [
     "value": "2d4 + 4 (WIS) + 5 (Disciple of Life) each",
     "average": "avg 14 each"
    }
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Level 3 Abjuration (Bard, Cleric)",
+   "casting": "Bonus Action",
+   "range": "60 feet",
+   "components": "V",
+   "duration": "Instantaneous",
+   "text": [
+    "Up to six creatures of your choice that you can see within range regain Hit Points equal to 2d4 plus your spellcasting ability modifier.",
+    "**Using a Higher-Level Spell Slot.** The healing increases by 1d4 for each spell slot level above 3."
+   ]
+  }
  },
  {
   "name": "Revivify",
@@ -906,7 +1226,18 @@ window.SPELLS = [
    "If the fight is still going, kill or drive off the threat first. A 1 HP ally in melee won't stay up long.",
    "Once the diamond is used, buying a new one is the first stop in town."
   ],
-  "numbersNote": "Revivify returns the creature with 1 HP. Whether Disciple of Life adds 2 + slot level to that is a DM call, because the text says the creature \"returns to life with 1 Hit Point\"."
+  "numbersNote": "Revivify returns the creature with 1 HP. Whether Disciple of Life adds 2 + slot level to that is a DM call, because the text says the creature \"returns to life with 1 Hit Point\".",
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Level 3 Necromancy (Cleric, Druid, Paladin, Ranger)",
+   "casting": "Action",
+   "range": "Touch",
+   "components": "V, S, M (a diamond worth 300+ GP, which the spell consumes)",
+   "duration": "Instantaneous",
+   "text": [
+    "You touch a creature that has died within the last minute. That creature revives with 1 Hit Point. This spell can’t revive a creature that has died of old age, nor does it restore any missing body parts."
+   ]
+  }
  },
  {
   "name": "Animate Dead",
@@ -938,7 +1269,19 @@ window.SPELLS = [
     "value": "1 new undead, or reassert control of up to 4",
     "average": "–"
    }
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Level 3 Necromancy (Cleric, Wizard)",
+   "casting": "1 minute",
+   "range": "10 feet",
+   "components": "V, S, M (a drop of blood, a piece of flesh, and a pinch of bone dust)",
+   "duration": "Instantaneous",
+   "text": [
+    "Choose a pile of bones or a corpse of a Medium or Small Humanoid within range. The target becomes an Undead creature: a Skeleton if you chose bones or a Zombie if you chose a corpse (see “Monsters” for the stat blocks). On each of your turns, you can take a Bonus Action to mentally command any creature you made with this spell if the creature is within 60 feet of you (if you control multiple creatures, you can command any of them at the same time, issuing the same command to each one). You decide what action the creature will take and where it will move on its next turn, or you can issue a general command, such as to guard a chamber or corridor. If you issue no commands, the creature takes the Dodge action and moves only to avoid harm. Once given an order, the creature continues to follow it until its task is complete. The creature is under your control for 24 hours, after which it stops obeying any command you’ve given it. To maintain control of the creature for another 24 hours, you must cast this spell on the creature again before the current 24-hour period ends. This use of the spell reasserts your control over up to four creatures you have animated with this spell rather than animating a new creature.",
+    "**Using a Higher-Level Spell Slot.** You animate or reassert control over two additional Undead creatures for each spell slot level above 3. Each of the creatures must come from a different corpse or pile of bones."
+   ]
+  }
  },
  {
   "name": "Speak with Dead",
@@ -961,7 +1304,18 @@ window.SPELLS = [
    "Plan the five questions with the party before casting.",
    "Use Comprehend Languages first if the corpse spoke a language you don't know. It lets you understand the answers, and you still need a shared language to ask.",
    "Use Gentle Repose on the body to keep its mouth intact for a later conversation."
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Level 3 Necromancy (Bard, Cleric, Wizard)",
+   "casting": "Action",
+   "range": "10 feet",
+   "components": "V, S, M (burning incense)",
+   "duration": "10 minutes",
+   "text": [
+    "You grant the semblance of life to a corpse of your choice within range, allowing it to answer questions you pose. The corpse must have a mouth, and this spell fails if the deceased creature was Undead when it died. The spell also fails if the corpse was the target of this spell within the past 10 days. Until the spell ends, you can ask the corpse up to five questions. The corpse knows only what it knew in life, including the languages it knew. Answers are usually brief, cryptic, or repetitive, and the corpse is under no compulsion to offer a truthful answer if you are antagonistic toward it or it recognizes you as an enemy. This spell doesn’t return the creature’s soul to its body, only its animating spirit. Thus, the corpse can’t learn new information, doesn’t comprehend anything that has happened since it died, and can’t speculate about future events."
+   ]
+  }
  },
  {
   "name": "Divine Spark",
@@ -971,19 +1325,20 @@ window.SPELLS = [
   "conc": false,
   "ritual": false,
   "range": "30 ft",
-  "effect": "Heal or harm 1d8+4",
+  "effect": "Heal or harm another creature 1d8+4",
   "tags": [
    "heal",
    "damage"
   ],
   "meta": "Channel Divinity · Magic action · 30 ft",
   "look": "Lazaret opens his palm. A single spark leaps out of the lantern, white or black depending on what the patient's file says, and either knits the wound shut or burns it deeper.",
-  "rules": "Roll 1d8 + 4. Either a creature regains that many hit points, or it makes a Constitution save (DC 15) and takes that much Radiant or Necrotic damage on a fail, half on a success. It becomes 2d8 at Cleric level 7.",
+  "rules": "Roll 1d8 + 4. Either another creature (not you) regains that many hit points, or it makes a Constitution save (DC 15) and takes that much Radiant or Necrotic damage on a fail, half on a success. It becomes 2d8 at Cleric level 7.",
   "when": "You need a second heal on the same turn as Healing Word, or a bit of guaranteed damage.",
   "says": "Dispensing spark. Heal or harm. I will decide after reading your chart.",
   "ideas": [
    "Healing Word (bonus action, slot) on one ally plus Divine Spark (Magic action, not a spell) on another: two heals in one turn without breaking the slot rule.",
-   "Damage a target with a high Armor Class. It's a Constitution save, so armour doesn't help."
+   "Damage a target with a high Armor Class. It's a Constitution save, so armour doesn't help.",
+   "You can't target yourself: the feature says \"another creature\". To heal yourself, use Healing Word, Mass Healing Word, Cure Wounds or Preserve Life."
   ],
   "kind": "Channel Divinity",
   "numbers": [
@@ -993,7 +1348,16 @@ window.SPELLS = [
     "average": "avg 8.5"
    }
   ],
-  "numbersNote": "Divine Spark and Preserve Life are not spells, so Disciple of Life (spells cast with a slot only) doesn't add to them."
+  "numbersNote": "Divine Spark and Preserve Life are not spells, so Disciple of Life (spells cast with a slot only) doesn't add to them.",
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Cleric level 2: Channel Divinity option",
+   "text": [
+    "As a Magic action, you point your Holy Symbol at another creature you can see within 30 feet of yourself and focus divine energy at it. Roll 1d8 and add your Wisdom modifier. You either restore Hit Points to the creature equal to that total or force the creature to make a Constitution saving throw. On a failed save, the creature takes Necrotic or Radiant damage (your choice) equal to that total. On a successful save, the creature takes half as much damage (round down).",
+    "You roll an additional d8 when you reach Cleric levels 7 (2d8), 13 (3d8), and 18 (4d8).",
+    "**Channel Divinity.** You can use this class’s Channel Divinity twice. You regain one of its expended uses when you finish a Short Rest, and you regain all expended uses when you finish a Long Rest. You gain additional uses when you reach certain Cleric levels, as shown in the Channel Divinity column of the Cleric Features table. If a Channel Divinity effect requires a saving throw, the DC equals the spell save DC from this class’s Spellcasting feature."
+   ]
+  }
  },
  {
   "name": "Turn Undead",
@@ -1017,7 +1381,15 @@ window.SPELLS = [
    "Turned undead flee. Turn them out of a doorway, then close it (Thaumaturgy can slam it).",
    "Watch out: Spirit Guardians, area spells and your allies' attacks end the Turn on a creature they damage."
   ],
-  "kind": "Channel Divinity"
+  "kind": "Channel Divinity",
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Cleric level 2: Channel Divinity option",
+   "text": [
+    "As a Magic action, you present your Holy Symbol and censure Undead creatures. Each Undead of your choice within 30 feet of you must make a Wisdom saving throw. If the creature fails its save, it has the Frightened and Incapacitated conditions for 1 minute. For that duration, it tries to move as far from you as it can on its turns. This effect ends early on the creature if it takes any damage, if you have the Incapacitated condition, or if you die.",
+    "**Channel Divinity.** You can use this class’s Channel Divinity twice. You regain one of its expended uses when you finish a Short Rest, and you regain all expended uses when you finish a Long Rest. You gain additional uses when you reach certain Cleric levels, as shown in the Channel Divinity column of the Cleric Features table. If a Channel Divinity effect requires a saving throw, the DC equals the spell save DC from this class’s Spellcasting feature."
+   ]
+  }
  },
  {
   "name": "Sear Undead",
@@ -1046,7 +1418,14 @@ window.SPELLS = [
     "value": "4d8 Radiant (one d8 per point of WIS modifier) to each undead that fails",
     "average": "avg 18"
    }
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Cleric level 5 feature",
+   "text": [
+    "Whenever you use Turn Undead, you can roll a number of d8s equal to your Wisdom modifier (minimum of 1d8) and add the rolls together. Each Undead that fails its saving throw against that use of Turn Undead takes Radiant damage equal to the roll’s total. This damage doesn’t end the turn effect."
+   ]
+  }
  },
  {
   "name": "Preserve Life",
@@ -1075,7 +1454,14 @@ window.SPELLS = [
     "value": "25 HP (5 × Cleric level) split among Bloodied, max half their HP",
     "average": "–"
    }
-  ]
+  ],
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Life Domain level 3 feature (Channel Divinity)",
+   "text": [
+    "As a Magic action, you present your Holy Symbol and expend a use of your Channel Divinity to evoke healing energy that can restore a number of Hit Points equal to five times your Cleric level. Choose Bloodied creatures within 30 feet of yourself (which can include you), and divide those Hit Points among them. This feature can restore a creature to no more than half its Hit Point maximum."
+   ]
+  }
  },
  {
   "name": "Magical Cunning",
@@ -1095,7 +1481,14 @@ window.SPELLS = [
   "when": "After a fight, when there's no time for a Short Rest. One minute is enough to get Armor of Agathys back for the next door.",
   "says": "Recharging. One minute. Do not unplug me. The Choir is negotiating.",
   "ideas": [],
-  "kind": "Warlock feature"
+  "kind": "Warlock feature",
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Warlock level 2 feature",
+   "text": [
+    "You can perform an esoteric rite for 1 minute. At the end of it, you regain expended Pact Magic spell slots but no more than a number equal to half your maximum (round up). Once you use this feature, you can’t do so again until you finish a Long Rest."
+   ]
+  }
  },
  {
   "name": "Eldritch Mind",
@@ -1115,6 +1508,13 @@ window.SPELLS = [
   "when": "",
   "says": "",
   "ideas": [],
-  "kind": "Invocation"
+  "kind": "Invocation",
+  "full": {
+   "source": "SRD 5.2.1",
+   "type": "Eldritch Invocation",
+   "text": [
+    "You have Advantage on Constitution saving throws that you make to maintain Concentration."
+   ]
+  }
  }
 ];

@@ -69,3 +69,11 @@ body.lz{background:var(--bg);margin:0;padding:16px;color:var(--ink);font-family:
 .nums td{padding:3px 6px}
 .nums td:last-child{white-space:nowrap}
 .note{font-size:.85rem;color:var(--muted);border-left:2px solid var(--rule);padding-left:8px}
+.official{background:#fffaf0;border:1px solid var(--rule);border-radius:6px;padding:4px 12px 6px;margin:8px 0}
+.official .otitle{font-weight:bold;font-variant:small-caps;letter-spacing:.04em;color:var(--accent);margin:4px 0;cursor:pointer}
+.official .otitle span{font-variant:normal;font-weight:normal;color:var(--muted);font-size:.8rem}
+.official .otype{font-style:italic;margin:2px 0 4px}
+.official .ohead{font-size:.9rem;margin:4px 0 8px}
+.official p{margin:.45em 0}
+.official.missing{border-style:dashed}
+.attrib{font-size:.75rem;color:var(--muted);margin-top:24px;border-top:1px solid var(--rule);padding-top:8px}

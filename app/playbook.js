@@ -242,7 +242,11 @@ All rules summaries follow the **2024 D&D Player's Handbook** and cover only spe
 - Spellcasting rules (one slot per turn): <https://www.dndbeyond.com/sources/dnd/br-2024/spells>
 - Multiclassing: <https://www.dndbeyond.com/sources/dnd/br-2024/creating-a-character>
 
-**Toll the Dead**, **Armor of Agathys** and **Friends** aren't in the free Basic Rules. They were checked against the 2024 Player's Handbook text as reproduced on the fan-run 2024 wiki:
+The **full official text** on the Spells tab (29 spells and 6 class features) is copied verbatim from the **SRD 5.2.1**, Wizards of the Coast's free 2024 rules reference:
+
+> This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards of the Coast LLC, available at <https://www.dndbeyond.com/srd>. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at <https://creativecommons.org/licenses/by/4.0/legalcode>.
+
+**Toll the Dead**, **Armor of Agathys** and **Friends** aren't in the SRD or the free Basic Rules, so their full text isn't on the site. They were checked against the 2024 Player's Handbook text as reproduced on the fan-run 2024 wiki:
 
 - <http://dnd2024.wikidot.com/spell:toll-the-dead>
 - <http://dnd2024.wikidot.com/spell:armor-of-agathys>

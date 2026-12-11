@@ -5,7 +5,7 @@
 <script src="app/nav.js"></script>
 </head><body class="lz"><main class="lz-page">
 <h1>Spells</h1>
-<p class="lz-sub">Tap a spell for what it looks like, the rules and ideas. "Overview" shows everything in one table.</p>
+<p class="lz-sub">Tap a spell for what it looks like, the full official text, your numbers and ideas. "Overview" shows everything in one table.</p>
 <div class="viewbar" role="tablist">
   <button type="button" class="chip" id="v-cards" aria-pressed="true">Cards</button>
   <button type="button" class="chip" id="v-table" aria-pressed="false">Overview</button>
@@ -15,6 +15,7 @@
 <div class="lz-toc" id="groups" aria-label="Filter by level"></div>
 <div class="legend"><span class="b b-action">Action (spell)</span><span class="b b-magic">Magic action (not a spell)</span><span class="b b-bonus">Bonus</span><span class="b b-reaction">Reaction</span><span class="b b-long">1 min+ / ritual</span><span class="b b-conc">Conc.</span><span class="b b-save">Save / attack</span></div>
 <div id="list"></div>
+<p class="attrib">This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at <a href="https://www.dndbeyond.com/srd">https://www.dndbeyond.com/srd</a>. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at <a href="https://creativecommons.org/licenses/by/4.0/legalcode">https://creativecommons.org/licenses/by/4.0/legalcode</a>.</p>
 </main>
 <script src="app/page.js"></script><script src="app/spells.js"></script>
 <script>
@@ -65,12 +66,24 @@ function badges(s){
     + (s.save ? `<span class="b b-save">${esc(s.save)}</span>` : '')
     + `<span class="b b-range">${esc(s.range)}</span>`;
 }
+// Official text: SRD 5.2.1 (CC-BY-4.0), or a pointer to the PHB when the SRD doesn't include it.
+function md(s){ return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
+function official(s){
+  if (s.fullMissing) return '<div class="official missing"><p class="otitle">Official text</p><p>This spell is not in the free SRD, so its full text can\'t be reproduced here. Read it in the 2024 Player\'s Handbook or on <a href="https://www.dndbeyond.com/spells?filter-search=' + encodeURIComponent(s.name) + '" target="_blank" rel="noopener">D&amp;D Beyond</a>. The summary below was checked against the 2024 text.</p></div>';
+  if (!s.full) return '';
+  const f = s.full, rows = [['Casting Time', f.casting], ['Range', f.range], ['Components', f.components], ['Duration', f.duration]].filter(r => r[1]);
+  return '<details class="official" open><summary class="otitle">Official text <span>(' + esc(f.source) + ')</span></summary>'
+    + '<p class="otype">' + esc(f.type) + '</p>'
+    + (rows.length ? '<p class="ohead">' + rows.map(r => '<b>' + r[0] + ':</b> ' + esc(r[1])).join('<br>') + '</p>' : '')
+    + f.text.map(x => '<p>' + md(x) + '</p>').join('') + '</details>';
+}
 function card(s){
   const d = document.createElement('details'); d.className = 'spell'; d.id = slug(s.name);
   d.innerHTML = `<summary><b>${esc(s.name)}</b><span class="badges">${badges(s)}</span><span class="fx">${esc(s.effect)}</span></summary><div class="body">
     <p class="m">${esc(s.meta)}</p>
     ${s.look ? `<div class="look">${esc(s.look)}</div>` : ''}
-    ${s.rules ? `<p><span class="label">Rules (2024).</span> ${esc(s.rules)}</p>` : ''}
+    ${official(s)}
+    ${s.rules ? `<p><span class="label">In short.</span> ${esc(s.rules)}</p>` : ''}
     ${s.numbers ? `<p class="label">Your numbers (with class bonuses)</p><table class="nums"><tbody>${s.numbers.map(r => `<tr><td>${esc(r.slot)}</td><td>${esc(r.value)}</td><td><b>${esc(r.average)}</b></td></tr>`).join('')}</tbody></table>` : ''}
     ${s.numbersNote ? `<p class="note">${esc(s.numbersNote)}</p>` : ''}
     ${s.when ? `<p><span class="label">Use it when.</span> ${esc(s.when)}</p>` : ''}
